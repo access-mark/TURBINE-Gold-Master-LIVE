@@ -1,0 +1,41 @@
+{
+  "source": "9c6d5203e488fd936a0efc706b224b879bdf73ba",
+  "baseline": "10a569d896043acc40f9c850676d7fb217dae996",
+  "run": 47448872962,
+  "completedJobEvidence": [
+    {
+      "job": 145445233828,
+      "viewport": "2560x1440",
+      "renderedPairs": 196,
+      "failures": 5,
+      "computedDifferencePairs": 2,
+      "screenshotOnlyDifferences": 3
+    },
+    {
+      "job": 145445234117,
+      "viewport": "1920x1080",
+      "renderedPairs": 196,
+      "failures": 3,
+      "computedDifferencePairs": 2,
+      "screenshotOnlyDifferences": 1
+    },
+    {
+      "job": 145445234236,
+      "viewport": "1280x720",
+      "renderedPairs": 196,
+      "failures": 34,
+      "computedDifferencePairs": 2,
+      "screenshotOnlyDifferences": 32
+    }
+  ],
+  "computedRegression": {
+    "selector": ".f500-timeline .f500-panel",
+    "property": "border-top-color",
+    "expected": "#405464",
+    "observed": "#64768c",
+    "observedAffectedCardsPerPair": 3,
+    "correction": "replace color in existing rule; preserve 2px top border and second card gold"
+  },
+  "status": "CORRECTION_CANDIDATE_NOT_YET_REQUALIFIED",
+  "screenshotOnly": "36 unexplained hashes across the three completed jobs; no computed differences in those pairs; investigation remains open"
+}
