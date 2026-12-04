@@ -1,0 +1,367 @@
+{
+  "sourceCommit": "c41f79f4c535bf6d0b9157e6e9e8744cd4e62753",
+  "metadata": {
+    "pagesReadBack": 98,
+    "revisedCumulative": 93,
+    "utilityRetained": 5,
+    "titleDescriptionSocialAndWebPageSchemaChecks": 98,
+    "canonicalSelfChecks": 97,
+    "expectedCanonicalDirectoryException": "occupation.html",
+    "noindexPreserved": 98,
+    "readbackErrorsAfterException": 0
+  },
+  "css": {
+    "sourceRules": 430,
+    "candidateRules": 427,
+    "merged": [
+      "@media(max-width:410px)|.f500 .f500-mini-waves a",
+      "|.f500-emblem img",
+      "@media(max-width:410px)|.f500 .f500-mini-waves a:first-child"
+    ],
+    "remainingSplitSelectorGroups": 22,
+    "blocked": [
+      {
+        "selector": "|.f500",
+        "blockers": [
+          {
+            "property": "overflow-wrap",
+            "intervening": ".f500-hero"
+          },
+          {
+            "property": "overflow-wrap",
+            "intervening": ".f500-kit-art"
+          },
+          {
+            "property": "background",
+            "intervening": ".f500-kit-art"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-btn",
+        "blockers": [
+          {
+            "property": "background",
+            "intervening": ".f500 .f500-status"
+          },
+          {
+            "property": "border-color",
+            "intervening": ".f500 .f500-status"
+          },
+          {
+            "property": "background",
+            "intervening": ".f500-display .f500-number"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-hero",
+        "blockers": [
+          {
+            "property": "padding-block",
+            "intervening": ".f500-section"
+          },
+          {
+            "property": "background",
+            "intervening": ".f500-kit-art"
+          },
+          {
+            "property": "background",
+            "intervening": ".f500"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-hero .f500-top",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500-hero .f500-meta"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500-hero .f500-display"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500-hero .f500-mini-waves"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-hero .f500-mini-waves",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500-mini-waves .f500-wave-top"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-grid"
+          },
+          {
+            "property": "grid-template-columns",
+            "intervening": ".f500 .f500-grid"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-section",
+        "blockers": [
+          {
+            "property": "padding",
+            "intervening": ".f500-hero"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-section-title",
+        "blockers": [
+          {
+            "property": "letter-spacing",
+            "intervening": ".f500-wave-grid .f500-discount"
+          },
+          {
+            "property": "line-height",
+            "intervening": ".f500-wave-grid .f500-discount"
+          },
+          {
+            "property": "line-height",
+            "intervening": ".f500-wave-grid .f500-btn"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-panel",
+        "blockers": [
+          {
+            "property": "border-color",
+            "intervening": ".f500-timeline .f500-panel"
+          },
+          {
+            "property": "border-color",
+            "intervening": ".f500-timeline .f500-panel:nth-child(2)"
+          },
+          {
+            "property": "border-color",
+            "intervening": ".f500 .f500-schedule"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-wall",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500-wall .f500-cells"
+          },
+          {
+            "property": "margin-top",
+            "intervening": ".f500-wall .f500-cells"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-offer"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-wall .f500-cells",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-offer"
+          },
+          {
+            "property": "margin",
+            "intervening": ".f500 .f500-offer"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-field"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-quote",
+        "blockers": [
+          {
+            "property": "box-shadow",
+            "intervening": ".f500 .f500-panel"
+          },
+          {
+            "property": "box-shadow",
+            "intervening": ".f500 .f500-btn"
+          },
+          {
+            "property": "box-shadow",
+            "intervening": ".f500 .f500-btn-secondary"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-final",
+        "blockers": [
+          {
+            "property": "padding",
+            "intervening": ".f500 .f500-short"
+          },
+          {
+            "property": "padding",
+            "intervening": ".f500-hero .f500-display"
+          },
+          {
+            "property": "padding",
+            "intervening": ".f500-wall .f500-panel"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-emblem",
+        "blockers": [
+          {
+            "property": "border-radius",
+            "intervening": ".f500-section"
+          },
+          {
+            "property": "box-shadow",
+            "intervening": ".f500 .f500-kit-art,.f500-art-panel"
+          },
+          {
+            "property": "border-radius",
+            "intervening": ".f500 .f500-kit-art,.f500-art-panel"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-emblem:before",
+        "blockers": [
+          {
+            "property": "background",
+            "intervening": ".f500 .f500-kit-art figcaption,.f500-art-panel figcaption"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-emblem:after",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-kit-art img,.f500-art-panel img"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500-emblem figcaption",
+        "blockers": [
+          {
+            "property": "font-size",
+            "intervening": ".f500 .f500-kit-art figcaption,.f500-art-panel figcaption"
+          }
+        ]
+      },
+      {
+        "selector": "|.f500 .f500-kit-art img,.f500-art-panel img",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500 .f500-mini-waves a"
+          },
+          {
+            "property": "display",
+            "intervening": ".f500-emblem:after"
+          }
+        ]
+      },
+      {
+        "selector": "@media(max-width:760px)|.f500-emblem",
+        "blockers": [
+          {
+            "property": "aspect-ratio",
+            "intervening": ".f500-emblem"
+          }
+        ]
+      },
+      {
+        "selector": "@media(max-width:760px)|.f500-exec-hero .wrap",
+        "blockers": [
+          {
+            "property": "display",
+            "intervening": ".f500-exec-hero .f500-actions"
+          }
+        ]
+      },
+      {
+        "selector": "@media(max-width:760px)|.f500-exec-hero .f500-mini-waves",
+        "blockers": [
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-note"
+          },
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-headline,.f500-landing .f500-exec-hero .f500-headline"
+          },
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-tagline"
+          }
+        ]
+      },
+      {
+        "selector": "@media(max-width:760px)|.f500-exec-hero .f500-note",
+        "blockers": [
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-headline,.f500-landing .f500-exec-hero .f500-headline"
+          },
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-tagline"
+          },
+          {
+            "property": "margin-top",
+            "intervening": ".f500-exec-hero .f500-actions"
+          }
+        ]
+      },
+      {
+        "selector": "@media(max-width:760px)|.f500-exec-hero .f500-exec-stage",
+        "blockers": [
+          {
+            "property": "padding-bottom",
+            "intervening": ".f500-exec-hero .f500-exec-facts"
+          },
+          {
+            "property": "padding-right",
+            "intervening": ".f500-exec-hero .f500-exec-facts"
+          },
+          {
+            "property": "grid-row",
+            "intervening": ".f500-exec-hero .f500-actions"
+          }
+        ]
+      }
+    ],
+    "exactSelectorPropertyValueMultisetPreserved": true,
+    "important": 0,
+    "qualification": "static only; browser-computed style equivalence not established"
+  },
+  "indexing": {
+    "currentSitemapUrls": 95,
+    "uniqueCurrentSitemapUrls": 95,
+    "proposedCounts": {
+      "retain-noindex": 2,
+      "eligible-informational-after-founder-indexing-approval": 91,
+      "hold-until-qualified-capture-and-founder-release": 3,
+      "hold-until-approved-production-policy": 2
+    },
+    "policy": "proposal only, no indexing or sitemap activation"
+  },
+  "holds": [
+    "Browser full-page rendering and interactive qualification outstanding",
+    "No registration/trial activation",
+    "No search volume or GSC performance data",
+    "No deployment without Founder approval"
+  ]
+}
