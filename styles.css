@@ -1,9 +1,23 @@
-/* TURBINE BusinessOS | V4 GOLD R12 | Consolidated component stylesheet */
+/* TURBINE BusinessOS | V4 GOLD R20 | Shared design system */
 /* Brand tokens, layout primitives, component styles and responsive conditions. */
 /* The shared header adapts to text size using a named inline-size container. */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
 
 :root {
+  --type-caption: .75rem;
+  --type-label: .8125rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
   --bg: #081525;
   --panel: #12243a;
   --panel2: #192e47;
@@ -94,7 +108,7 @@ button {
   color: #c9d8e9;
   text-align: center;
   padding: 9px 20px 5px;
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .09em;
 }
 .notice i {
@@ -494,7 +508,7 @@ html:has(:is(input,select,textarea,[contenteditable=true]):focus) .trial-launch:
 }
 .eyebrow {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .17em;
   text-transform: uppercase;
   font-weight: 600;
@@ -724,7 +738,7 @@ p {
   justify-content: space-between;
   gap: 30px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-caption);
 }
 .breadcrumb {
   font-size: 12px;
@@ -839,7 +853,7 @@ h3 {
 }
 .kicker {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -1024,7 +1038,7 @@ section[id] {
   line-height: 1.6;
 }
 .workflow-board .step-no {
-  font-size: 11px;
+  font-size: var(--type-caption);
   color: var(--accent);
   font-weight: 600;
   letter-spacing: .1em;
@@ -1151,7 +1165,7 @@ section[id] {
   transform: translateY(-2px);
 }
 .entry-grid a span {
-  font-size: 11px;
+  font-size: var(--type-caption);
   color: var(--accent);
   letter-spacing: .09em;
 }
@@ -1237,7 +1251,7 @@ section[id] {
 }
 .capability-steps .step-no {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   font-weight: 600;
   flex: none;
 }
@@ -1290,7 +1304,7 @@ section[id] {
 }
 .timeline-no {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .08em;
   flex: none;
   padding-top: 3px;
@@ -1315,7 +1329,7 @@ section[id] {
 }
 .role-story-callout span {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .12em;
 }
 .role-story-callout h3 {
@@ -1373,7 +1387,7 @@ section[id] {
 .stage-card .stage-result {
   border-top: 1px solid var(--line);
   padding: 16px 0 0;
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .08em;
   color: var(--accent);
 }
@@ -1497,7 +1511,7 @@ section[id] {
 }
 .occupation-category {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   line-height: 1.5;
   letter-spacing: .055em;
   text-transform: uppercase;
@@ -1673,7 +1687,7 @@ section[id] {
 }
 .website-guide-head span {
   display: block;
-  font-size: 10px;
+  font-size: var(--type-caption);
   color: var(--accent);
   letter-spacing: .11em;
 }
@@ -1719,7 +1733,7 @@ section[id] {
   font-weight: 500;
 }
 .guide-options span {
-  font-size: 11px;
+  font-size: var(--type-caption);
   color: var(--muted);
 }
 .guide-foot {
@@ -1730,10 +1744,10 @@ section[id] {
   border-top: 1px solid var(--line);
   padding-top: 15px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--type-caption);
 }
 .website-guide-panel>.guide-disclaimer {
-  font-size: 11px;
+  font-size: var(--type-caption);
   margin-top: 15px;
   margin-bottom: 0;
 }
@@ -1942,7 +1956,7 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
   align-items: center;
   gap: 12px 24px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .02em;
   border-bottom: 1px solid var(--line);
   padding: 0 0 21px;
@@ -1998,7 +2012,7 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
   padding: 26px 18px 22px;
 }
 .business-step-count {
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .12em;
   color: var(--accent);
   display: block;
@@ -2024,7 +2038,7 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
 }
 .business-day-outcome span {
   color: var(--accent);
-  font-size: 11px;
+  font-size: var(--type-caption);
   letter-spacing: .12em;
 }
 .business-day-outcome p {
@@ -2101,7 +2115,7 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
 }
 .business-next-grid a span {
   color: var(--accent);
-  font-size: 10px;
+  font-size: var(--type-caption);
   letter-spacing: .1em;
 }
 .business-next-grid a h3 {
@@ -2496,7 +2510,7 @@ html[data-theme=light] .screen {
   display: inline-block;
   color: var(--accent);
   letter-spacing: .12em;
-  font-size: 11px;
+  font-size: var(--type-caption);
   margin-bottom: 8px;
 }
 .belief-heading {
@@ -2557,7 +2571,7 @@ html[data-theme=light] .screen {
   padding-left: 8px;
 }
 .aside .chapter-label {
-  font-size: 10px;
+  font-size: var(--type-caption);
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -3576,7 +3590,7 @@ summary:focus-visible {
   .notice {
     padding-inline: 11px;
     letter-spacing: .055em;
-    font-size: 10px;
+    font-size: var(--type-caption);
   }
 }
 

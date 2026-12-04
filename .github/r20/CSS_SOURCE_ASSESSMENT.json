@@ -1,0 +1,118 @@
+{
+  "baseline": "4f16fd0942a60e0e675e0accc945abf00f5d470b",
+  "branch": "r20-no-touch-seo-visual-excellence",
+  "stylesheet": "founding-500.css",
+  "originalRules": 444,
+  "candidateRules": 430,
+  "shadowedExactScopeDeclarationsRemoved": 58,
+  "nonconflictingDeclarationsConsolidated": 9,
+  "identicalSelectorPropertyDuplicates": 0,
+  "remainingSplitSelectorGroups": 25,
+  "remainingSplitSelectorKeys": [
+    {
+      "selectorScope": "|.f500",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-btn",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-hero",
+      "blocks": 3
+    },
+    {
+      "selectorScope": "|.f500-hero .f500-top",
+      "blocks": 3
+    },
+    {
+      "selectorScope": "|.f500-hero .f500-mini-waves",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-section",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-section-title",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-panel",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-wall",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-wall .f500-cells",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-quote",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-final",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:410px)|.f500 .f500-mini-waves a",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-emblem",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-emblem img",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-emblem:before",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-emblem:after",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500-emblem figcaption",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "|.f500 .f500-kit-art img,.f500-art-panel img",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:760px)|.f500-emblem",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:410px)|.f500 .f500-mini-waves a:first-child",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:760px)|.f500-exec-hero .wrap",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:760px)|.f500-exec-hero .f500-mini-waves",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:760px)|.f500-exec-hero .f500-note",
+      "blocks": 2
+    },
+    {
+      "selectorScope": "@media(max-width:760px)|.f500-exec-hero .f500-exec-stage",
+      "blocks": 2
+    }
+  ],
+  "campaignMinimumTypeChanges": 33,
+  "sharedMinimumTypeChanges": 22,
+  "importantDeclarations": 0,
+  "qualification": "Static parse and selector/property fingerprint only; visual and cross-selector computed-style verification outstanding",
+  "holds": "Indexing, forms, provider access and deployment unchanged"
+}
