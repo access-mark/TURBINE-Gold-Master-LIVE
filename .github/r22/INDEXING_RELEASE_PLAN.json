@@ -1,0 +1,419 @@
+{
+  "status": "PROPOSED_ONLY_DO_NOT_APPLY",
+  "base": "f37484f0ab250708958691eb1ba4f9bbcf62a952",
+  "approvalRequired": "Explicit founder indexing approval bound to a qualified source commit; independent source and live checks",
+  "groups": {
+    "core": [
+      {
+        "path": "about.html",
+        "url": "https://www.turbine-os.com/about.html"
+      },
+      {
+        "path": "accessibility.html",
+        "url": "https://www.turbine-os.com/accessibility.html"
+      },
+      {
+        "path": "adoption.html",
+        "url": "https://www.turbine-os.com/adoption.html"
+      },
+      {
+        "path": "assets-and-field-service.html",
+        "url": "https://www.turbine-os.com/assets-and-field-service.html"
+      },
+      {
+        "path": "business-foundation.html",
+        "url": "https://www.turbine-os.com/business-foundation.html"
+      },
+      {
+        "path": "business-intelligence.html",
+        "url": "https://www.turbine-os.com/business-intelligence.html"
+      },
+      {
+        "path": "business-types.html",
+        "url": "https://www.turbine-os.com/business-types.html"
+      },
+      {
+        "path": "capabilities.html",
+        "url": "https://www.turbine-os.com/capabilities.html"
+      },
+      {
+        "path": "command.html",
+        "url": "https://www.turbine-os.com/command.html"
+      },
+      {
+        "path": "commerce-and-orders.html",
+        "url": "https://www.turbine-os.com/commerce-and-orders.html"
+      },
+      {
+        "path": "commercial-adoption.html",
+        "url": "https://www.turbine-os.com/commercial-adoption.html"
+      },
+      {
+        "path": "customer-communications.html",
+        "url": "https://www.turbine-os.com/customer-communications.html"
+      },
+      {
+        "path": "customer-service.html",
+        "url": "https://www.turbine-os.com/customer-service.html"
+      },
+      {
+        "path": "digital-advertising.html",
+        "url": "https://www.turbine-os.com/digital-advertising.html"
+      },
+      {
+        "path": "documents-and-approvals.html",
+        "url": "https://www.turbine-os.com/documents-and-approvals.html"
+      },
+      {
+        "path": "experience.html",
+        "url": "https://www.turbine-os.com/experience.html"
+      },
+      {
+        "path": "faq.html",
+        "url": "https://www.turbine-os.com/faq.html"
+      },
+      {
+        "path": "finance-and-banking.html",
+        "url": "https://www.turbine-os.com/finance-and-banking.html"
+      },
+      {
+        "path": "getting-started.html",
+        "url": "https://www.turbine-os.com/getting-started.html"
+      },
+      {
+        "path": "guide.html",
+        "url": "https://www.turbine-os.com/guide.html"
+      },
+      {
+        "path": "index.html",
+        "url": "https://www.turbine-os.com/"
+      },
+      {
+        "path": "industries.html",
+        "url": "https://www.turbine-os.com/industries.html"
+      },
+      {
+        "path": "integrations.html",
+        "url": "https://www.turbine-os.com/integrations.html"
+      },
+      {
+        "path": "journeys.html",
+        "url": "https://www.turbine-os.com/journeys.html"
+      },
+      {
+        "path": "manufacturing.html",
+        "url": "https://www.turbine-os.com/manufacturing.html"
+      },
+      {
+        "path": "marketing-automation.html",
+        "url": "https://www.turbine-os.com/marketing-automation.html"
+      },
+      {
+        "path": "marketing-intelligence.html",
+        "url": "https://www.turbine-os.com/marketing-intelligence.html"
+      },
+      {
+        "path": "marketing.html",
+        "url": "https://www.turbine-os.com/marketing.html"
+      },
+      {
+        "path": "migration.html",
+        "url": "https://www.turbine-os.com/migration.html"
+      },
+      {
+        "path": "my-business.html",
+        "url": "https://www.turbine-os.com/my-business.html"
+      },
+      {
+        "path": "occupations.html",
+        "url": "https://www.turbine-os.com/occupations.html"
+      },
+      {
+        "path": "platform.html",
+        "url": "https://www.turbine-os.com/platform.html"
+      },
+      {
+        "path": "pricing.html",
+        "url": "https://www.turbine-os.com/pricing.html"
+      },
+      {
+        "path": "procurement-and-inventory.html",
+        "url": "https://www.turbine-os.com/procurement-and-inventory.html"
+      },
+      {
+        "path": "product-stack.html",
+        "url": "https://www.turbine-os.com/product-stack.html"
+      },
+      {
+        "path": "projects-and-delivery.html",
+        "url": "https://www.turbine-os.com/projects-and-delivery.html"
+      },
+      {
+        "path": "sales-and-crm.html",
+        "url": "https://www.turbine-os.com/sales-and-crm.html"
+      },
+      {
+        "path": "search-and-seo.html",
+        "url": "https://www.turbine-os.com/search-and-seo.html"
+      },
+      {
+        "path": "security.html",
+        "url": "https://www.turbine-os.com/security.html"
+      },
+      {
+        "path": "social-marketing.html",
+        "url": "https://www.turbine-os.com/social-marketing.html"
+      },
+      {
+        "path": "solutions.html",
+        "url": "https://www.turbine-os.com/solutions.html"
+      },
+      {
+        "path": "startups.html",
+        "url": "https://www.turbine-os.com/startups.html"
+      },
+      {
+        "path": "website-studio.html",
+        "url": "https://www.turbine-os.com/website-studio.html"
+      },
+      {
+        "path": "why-turbine.html",
+        "url": "https://www.turbine-os.com/why-turbine.html"
+      },
+      {
+        "path": "workflow-and-automation.html",
+        "url": "https://www.turbine-os.com/workflow-and-automation.html"
+      },
+      {
+        "path": "workforce.html",
+        "url": "https://www.turbine-os.com/workforce.html"
+      }
+    ],
+    "industries": [
+      {
+        "path": "industry-01.html",
+        "url": "https://www.turbine-os.com/industry-01.html"
+      },
+      {
+        "path": "industry-02.html",
+        "url": "https://www.turbine-os.com/industry-02.html"
+      },
+      {
+        "path": "industry-03.html",
+        "url": "https://www.turbine-os.com/industry-03.html"
+      },
+      {
+        "path": "industry-04.html",
+        "url": "https://www.turbine-os.com/industry-04.html"
+      },
+      {
+        "path": "industry-05.html",
+        "url": "https://www.turbine-os.com/industry-05.html"
+      },
+      {
+        "path": "industry-06.html",
+        "url": "https://www.turbine-os.com/industry-06.html"
+      },
+      {
+        "path": "industry-07.html",
+        "url": "https://www.turbine-os.com/industry-07.html"
+      },
+      {
+        "path": "industry-08.html",
+        "url": "https://www.turbine-os.com/industry-08.html"
+      },
+      {
+        "path": "industry-09.html",
+        "url": "https://www.turbine-os.com/industry-09.html"
+      },
+      {
+        "path": "industry-10.html",
+        "url": "https://www.turbine-os.com/industry-10.html"
+      },
+      {
+        "path": "industry-11.html",
+        "url": "https://www.turbine-os.com/industry-11.html"
+      },
+      {
+        "path": "industry-12.html",
+        "url": "https://www.turbine-os.com/industry-12.html"
+      },
+      {
+        "path": "industry-13.html",
+        "url": "https://www.turbine-os.com/industry-13.html"
+      },
+      {
+        "path": "industry-14.html",
+        "url": "https://www.turbine-os.com/industry-14.html"
+      },
+      {
+        "path": "industry-15.html",
+        "url": "https://www.turbine-os.com/industry-15.html"
+      },
+      {
+        "path": "industry-16.html",
+        "url": "https://www.turbine-os.com/industry-16.html"
+      }
+    ],
+    "occupations": [
+      {
+        "path": "roles/accountant.html",
+        "url": "https://www.turbine-os.com/roles/accountant.html"
+      },
+      {
+        "path": "roles/architect.html",
+        "url": "https://www.turbine-os.com/roles/architect.html"
+      },
+      {
+        "path": "roles/bookkeeper.html",
+        "url": "https://www.turbine-os.com/roles/bookkeeper.html"
+      },
+      {
+        "path": "roles/business-consultant.html",
+        "url": "https://www.turbine-os.com/roles/business-consultant.html"
+      },
+      {
+        "path": "roles/car-mechanic.html",
+        "url": "https://www.turbine-os.com/roles/car-mechanic.html"
+      },
+      {
+        "path": "roles/chief-executive-officer.html",
+        "url": "https://www.turbine-os.com/roles/chief-executive-officer.html"
+      },
+      {
+        "path": "roles/cleaning-company-owner.html",
+        "url": "https://www.turbine-os.com/roles/cleaning-company-owner.html"
+      },
+      {
+        "path": "roles/commercial-farmer.html",
+        "url": "https://www.turbine-os.com/roles/commercial-farmer.html"
+      },
+      {
+        "path": "roles/construction-company-owner.html",
+        "url": "https://www.turbine-os.com/roles/construction-company-owner.html"
+      },
+      {
+        "path": "roles/dentist-practice-owner.html",
+        "url": "https://www.turbine-os.com/roles/dentist-practice-owner.html"
+      },
+      {
+        "path": "roles/electrician.html",
+        "url": "https://www.turbine-os.com/roles/electrician.html"
+      },
+      {
+        "path": "roles/estate-agent.html",
+        "url": "https://www.turbine-os.com/roles/estate-agent.html"
+      },
+      {
+        "path": "roles/garden-services-business-owner.html",
+        "url": "https://www.turbine-os.com/roles/garden-services-business-owner.html"
+      },
+      {
+        "path": "roles/gardener.html",
+        "url": "https://www.turbine-os.com/roles/gardener.html"
+      },
+      {
+        "path": "roles/hair-salon-owner.html",
+        "url": "https://www.turbine-os.com/roles/hair-salon-owner.html"
+      },
+      {
+        "path": "roles/logistics-company-owner.html",
+        "url": "https://www.turbine-os.com/roles/logistics-company-owner.html"
+      },
+      {
+        "path": "roles/managed-service-provider-owner.html",
+        "url": "https://www.turbine-os.com/roles/managed-service-provider-owner.html"
+      },
+      {
+        "path": "roles/manufacturing-business-owner.html",
+        "url": "https://www.turbine-os.com/roles/manufacturing-business-owner.html"
+      },
+      {
+        "path": "roles/marketing-agency-owner.html",
+        "url": "https://www.turbine-os.com/roles/marketing-agency-owner.html"
+      },
+      {
+        "path": "roles/mining-services-owner.html",
+        "url": "https://www.turbine-os.com/roles/mining-services-owner.html"
+      },
+      {
+        "path": "roles/nonprofit-director.html",
+        "url": "https://www.turbine-os.com/roles/nonprofit-director.html"
+      },
+      {
+        "path": "roles/plumber.html",
+        "url": "https://www.turbine-os.com/roles/plumber.html"
+      },
+      {
+        "path": "roles/property-manager.html",
+        "url": "https://www.turbine-os.com/roles/property-manager.html"
+      },
+      {
+        "path": "roles/qse-finance-manager.html",
+        "url": "https://www.turbine-os.com/roles/qse-finance-manager.html"
+      },
+      {
+        "path": "roles/qse-owner.html",
+        "url": "https://www.turbine-os.com/roles/qse-owner.html"
+      },
+      {
+        "path": "roles/real-estate-agency-owner.html",
+        "url": "https://www.turbine-os.com/roles/real-estate-agency-owner.html"
+      },
+      {
+        "path": "roles/restaurant-owner.html",
+        "url": "https://www.turbine-os.com/roles/restaurant-owner.html"
+      },
+      {
+        "path": "roles/retail-store-owner.html",
+        "url": "https://www.turbine-os.com/roles/retail-store-owner.html"
+      },
+      {
+        "path": "roles/school-principal.html",
+        "url": "https://www.turbine-os.com/roles/school-principal.html"
+      }
+    ]
+  },
+  "held": [
+    {
+      "path": "404.html",
+      "url": "https://www.turbine-os.com/404.html",
+      "reason": "retain-noindex"
+    },
+    {
+      "path": "contact.html",
+      "url": "https://www.turbine-os.com/contact.html",
+      "reason": "hold-until-qualified-capture-and-founder-release"
+    },
+    {
+      "path": "founding-500.html",
+      "url": "https://www.turbine-os.com/founding-500.html",
+      "reason": "hold-until-qualified-capture-and-founder-release"
+    },
+    {
+      "path": "occupation.html",
+      "url": "https://www.turbine-os.com/occupation.html",
+      "reason": "retain-noindex"
+    },
+    {
+      "path": "privacy.html",
+      "url": "https://www.turbine-os.com/privacy.html",
+      "reason": "hold-until-approved-production-policy"
+    },
+    {
+      "path": "terms.html",
+      "url": "https://www.turbine-os.com/terms.html",
+      "reason": "hold-until-approved-production-policy"
+    },
+    {
+      "path": "trial.html",
+      "url": "https://www.turbine-os.com/trial.html",
+      "reason": "hold-until-qualified-capture-and-founder-release"
+    }
+  ],
+  "expectedPublicIndexableCount": 91,
+  "expectedHeldCount": 7,
+  "proposedRobots": "User-agent: *\\nAllow: /\\n\\nSitemap: https://www.turbine-os.com/sitemap.xml\\n",
+  "lastmod": "Populate from verified substantive content changes only; omit if unreliable",
+  "currentRootSitemapFilesUnchanged": true
+}

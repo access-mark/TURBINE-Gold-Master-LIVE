@@ -1,0 +1,17 @@
+name: R22 SEO source and crawl qualification
+on:
+  push:
+    branches:
+      - r22-search-authority-launch-readiness
+permissions:
+  contents: read
+jobs:
+  seo-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read-only search launch qualification
+        run: python3 .github/r22/seo_qualification.py
