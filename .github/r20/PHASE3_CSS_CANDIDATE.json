@@ -1,0 +1,130 @@
+{
+  "baseline": "10a569d896043acc40f9c850676d7fb217dae996",
+  "sourceRules": 427,
+  "candidateRules": 403,
+  "splitGroupsBefore": 22,
+  "splitGroupsAfter": 0,
+  "exactDeclarationMultisetPreserved": true,
+  "important": 0,
+  "moved": [
+    {
+      "selector": "|.f500",
+      "sourceOrderRiskScore": 21,
+      "targetOriginalPosition": 7
+    },
+    {
+      "selector": "|.f500 .f500-btn",
+      "sourceOrderRiskScore": 55,
+      "targetOriginalPosition": 20
+    },
+    {
+      "selector": "|.f500-hero",
+      "sourceOrderRiskScore": 50,
+      "targetOriginalPosition": 26
+    },
+    {
+      "selector": "|.f500-hero .f500-top",
+      "sourceOrderRiskScore": 34,
+      "targetOriginalPosition": 138
+    },
+    {
+      "selector": "|.f500-hero .f500-mini-waves",
+      "sourceOrderRiskScore": 45,
+      "targetOriginalPosition": 148
+    },
+    {
+      "selector": "|.f500-section",
+      "sourceOrderRiskScore": 16,
+      "targetOriginalPosition": 152
+    },
+    {
+      "selector": "|.f500 .f500-section-title",
+      "sourceOrderRiskScore": 81,
+      "targetOriginalPosition": 50
+    },
+    {
+      "selector": "|.f500 .f500-panel",
+      "sourceOrderRiskScore": 33,
+      "targetOriginalPosition": 53
+    },
+    {
+      "selector": "|.f500 .f500-wall",
+      "sourceOrderRiskScore": 27,
+      "targetOriginalPosition": 162
+    },
+    {
+      "selector": "|.f500-wall .f500-cells",
+      "sourceOrderRiskScore": 26,
+      "targetOriginalPosition": 164
+    },
+    {
+      "selector": "|.f500 .f500-quote",
+      "sourceOrderRiskScore": 20,
+      "targetOriginalPosition": 89
+    },
+    {
+      "selector": "|.f500 .f500-final",
+      "sourceOrderRiskScore": 7,
+      "targetOriginalPosition": 171
+    },
+    {
+      "selector": "|.f500-emblem",
+      "sourceOrderRiskScore": 25,
+      "targetOriginalPosition": 143
+    },
+    {
+      "selector": "|.f500-emblem:before",
+      "sourceOrderRiskScore": 12,
+      "targetOriginalPosition": 202
+    },
+    {
+      "selector": "|.f500-emblem:after",
+      "sourceOrderRiskScore": 9,
+      "targetOriginalPosition": 146
+    },
+    {
+      "selector": "|.f500-emblem figcaption",
+      "sourceOrderRiskScore": 11,
+      "targetOriginalPosition": 204
+    },
+    {
+      "selector": "|.f500 .f500-kit-art img,.f500-art-panel img",
+      "sourceOrderRiskScore": 7,
+      "targetOriginalPosition": 205
+    },
+    {
+      "selector": "@media(max-width:760px)|.f500-emblem",
+      "sourceOrderRiskScore": 0,
+      "targetOriginalPosition": 208
+    },
+    {
+      "selector": "@media(max-width:760px)|.f500-exec-hero .wrap",
+      "sourceOrderRiskScore": 2,
+      "targetOriginalPosition": 315
+    },
+    {
+      "selector": "@media(max-width:760px)|.f500-exec-hero .f500-mini-waves",
+      "sourceOrderRiskScore": 6,
+      "targetOriginalPosition": 317
+    },
+    {
+      "selector": "@media(max-width:760px)|.f500-exec-hero .f500-note",
+      "sourceOrderRiskScore": 5,
+      "targetOriginalPosition": 319
+    },
+    {
+      "selector": "@media(max-width:760px)|.f500-exec-hero .f500-exec-stage",
+      "sourceOrderRiskScore": 11,
+      "targetOriginalPosition": 320
+    }
+  ],
+  "disposition": "UNQUALIFIED_CSS_CANDIDATE",
+  "browserMatrix": {
+    "pages": 98,
+    "viewports": 10,
+    "themes": 2,
+    "candidateRenders": 1960,
+    "pairedBaselineRenders": 1960
+  },
+  "limitations": "All merges retain values but may change cascade precedence. Browser comparison required. No deployment; no change to search indexing, registration, or approved commercial controls."
+}

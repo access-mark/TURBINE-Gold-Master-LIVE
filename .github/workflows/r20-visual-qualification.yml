@@ -1,0 +1,42 @@
+name: R20 isolated visual qualification
+on:
+  push:
+    branches:
+      - r20-phase3-visual-qualification
+permissions:
+  contents: read
+concurrency:
+  group: r20-visual-qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  css-equivalence:
+    name: CSS equivalence ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        viewport:
+          - {width: 2560, height: 1440}
+          - {width: 1920, height: 1080}
+          - {width: 1440, height: 900}
+          - {width: 1280, height: 720}
+          - {width: 1024, height: 768}
+          - {width: 768, height: 1024}
+          - {width: 430, height: 932}
+          - {width: 390, height: 844}
+          - {width: 360, height: 800}
+          - {width: 320, height: 568}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install isolated test dependencies
+        run: |
+          python3 -m venv /tmp/r20-venv
+          /tmp/r20-venv/bin/pip install playwright==1.65.3
+          /tmp/r20-venv/bin/python -m playwright install --with-deps chromium
+      - name: Compare candidate with accepted Phase 2 CSS
+        run: /tmp/r20-venv/bin/python .github/r20/visual_qualification.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }}
