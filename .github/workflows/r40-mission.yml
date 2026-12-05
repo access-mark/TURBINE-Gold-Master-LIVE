@@ -1,0 +1,26 @@
+name: R40 South African mission content
+on:
+  push:
+    branches: [r40-south-african-mission]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r40/source_proof.py
+          python3 .github/r22/seo_qualification.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r40-source
+          path: /tmp/r40-r41-source.json
+          retention-days: 14

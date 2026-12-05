@@ -1,0 +1,75 @@
+{
+  "baseline": "22cc798e2f26e387a2b520c2d2469642a55349ba",
+  "edits": [
+    {
+      "path": "index.html",
+      "before": "<div class=\"eyebrow\">TURBINE FOR STARTUPS</div>",
+      "after": "<div class=\"eyebrow\">BUILT FOR SOUTH AFRICA · START. RESTART. GROW.</div>"
+    },
+    {
+      "path": "index.html",
+      "before": "Build the next big thing.<br/><span class=\"startup-accent\">Not another software stack.</span>",
+      "after": "A business can be<br/><span class=\"startup-accent\">a way forward.</span>"
+    },
+    {
+      "path": "index.html",
+      "before": "Every new business has a choice. Start with disconnected subscriptions and spend years joining them together, or start with one operating system designed to work as one.",
+      "after": "Leaving school or college, graduating, or starting again after retrenchment? Your skills deserve a practical business foundation, not a collection of disconnected subscriptions."
+    },
+    {
+      "path": "index.html",
+      "before": "From AI and technology ventures to online stores, agencies and ambitious founders, TURBINE is being built to give the business behind your idea a complete operating foundation. Focus on your product, your customers and your next milestone.",
+      "after": "TURBINE is being built for South Africans turning a skill, experience or an idea into a business. From a first quotation to the first payment and beyond, give a new business the operating backbone of an established one."
+    },
+    {
+      "path": "index.html",
+      "before": "Explore TURBINE for startups →",
+      "after": "Explore your starting point →"
+    },
+    {
+      "path": "startups.html",
+      "before": "BUILT FOR FOUNDERS. READY FOR GROWTH.",
+      "after": "BUILT FOR SOUTH AFRICA. READY FOR GROWTH."
+    },
+    {
+      "path": "startups.html",
+      "before": "You are building something that matters. The last thing you need is a second project just to run the business behind it.",
+      "after": "You may be starting out after school, college, university or TVET, or starting again after retrenchment. A business can be a way forward."
+    },
+    {
+      "path": "startups.html",
+      "before": "Whether you are launching an AI company, a technology venture, an online business or your first service enterprise, start with one complete operating system instead of accumulating disconnected subscriptions.",
+      "after": "Whether you are turning a trade into an independent business, launching a technology venture or growing your first service enterprise, TURBINE is designed to help you organise the business behind your skills and ambition."
+    },
+    {
+      "path": "startups.html",
+      "before": "Established businesses replace complexity.<br/><span class=\"startup-accent\">Startups can avoid it.</span>",
+      "after": "Give a new business the backbone<br/><span class=\"startup-accent\">of an established one.</span>"
+    },
+    {
+      "path": "startups.html",
+      "before": "Your website, customers, commitments, people and money should belong to the same business context. TURBINE is designed to connect that work natively, so you do not have to assemble a different operating system as you grow.",
+      "after": "Start with a clear offer, your first customer, a quotation and a payment. TURBINE is designed to connect your website, customers, commitments and money as you grow, without assembling a different operating system at each stage."
+    },
+    {
+      "path": "my-business.html",
+      "before": "There is plenty to think about when you are getting started. You need a way to look after your first customers, deliver what you promised and know where your money stands.",
+      "after": "Starting out after school or training, or starting again after retrenchment? Begin with your skills and a clear offer. The intended journey helps you organise your first customers, commitments and payments."
+    },
+    {
+      "path": "about.html",
+      "before": "TURBINE BusinessOS is being developed around a practical proposition: growing businesses need a coherent operational system, not an ever-expanding collection of disconnected applications.",
+      "after": "TURBINE BusinessOS is being developed around a South African purpose: give people starting out, starting again or growing a business the operating foundation they deserve."
+    },
+    {
+      "path": "about.html",
+      "before": "Make customer commitments, work, purchasing, money and decisions easier to understand in context. Give owners and teams a clearer operational picture and more deliberate next actions.",
+      "after": "A business can be a way forward. We want to help school and college leavers, graduates, retrenched professionals and independent business owners turn skills and experience into organised, sustainable enterprises. The goal is better tools and guidance, not a promise of income or employment."
+    },
+    {
+      "path": "about.html",
+      "before": "The initial market focus is South African small and medium-sized businesses across service, commercial and operational sectors. Regulatory, industry and geographic expansion claims require separate validation.",
+      "after": "Our starting point is South Africa: people creating their first enterprise, rebuilding a livelihood or growing an established SME across service, commercial and operational sectors. Regulatory, industry and geographic expansion claims require separate validation."
+    }
+  ]
+}
