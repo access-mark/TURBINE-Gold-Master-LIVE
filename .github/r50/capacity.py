@@ -1,0 +1,95 @@
+"""R50: preserve the fixed commercial catalogue and remove customer-built capacity."""
+import argparse, functools, http.server, json, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[2]
+PLANS=[("sole-proprietor","Sole Proprietor","R499"),("startup","Startup","R599"),("small-business","Small Business","R999"),("growing-business","Growing Business","R2,499"),("enterprise","Large Enterprise","R4,999")]
+PACKS=["Storage Mini · R199/mo","Storage Standard · R699/mo","Compute Mini · R299/mo","Compute Standard · R999/mo","Scale Mini · R449/mo","Scale Standard · R1,499/mo"]
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+def require(ok,msg):
+    if not ok:raise AssertionError(msg)
+def static_guard():
+    require(not (ROOT/"capacity-pricing.js").exists(),"removed configurator script still present")
+    for path in ROOT.rglob("*.html"):
+        if ".git" in path.parts:continue
+        html=path.read_text(encoding="utf-8").lower()
+        for token in ("capacity-estimator","capacity-pricing.js","build the subscription that fits you","data-capacity-pack","capacity-to-savings"):
+            require(token not in html,str(path.relative_to(ROOT))+": stale configurator reference "+token)
+def run(browser,origin,w,h,theme,out):
+    c=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,reduced_motion="reduce",service_workers="block")
+    unexpected=[];errors=[]
+    def route(r):
+        from urllib.parse import urlsplit
+        u=urlsplit(r.request.url)
+        if r.request.method in ("GET","HEAD") and (r.request.url.startswith(origin+"/") or (u.scheme=="https" and u.hostname in ("fonts.googleapis.com","fonts.gstatic.com"))):r.continue_()
+        else:unexpected.append((r.request.method,u.hostname,u.path));r.abort()
+    c.route("**/*",route)
+    c.add_init_script("try{localStorage.setItem('turbine-theme',"+json.dumps(theme)+")}catch(e){}")
+    p=c.new_page();p.on("pageerror",lambda e:errors.append(str(e)));p.set_default_timeout(15000)
+    def load(path):
+        r=p.goto(origin+"/"+path,wait_until="domcontentloaded",timeout=30000)
+        require(r and r.status==200,"navigation: "+path)
+    try:
+        load("pricing.html")
+        expect(p.locator(".price-segment-grid > .price-plan")).to_have_count(5)
+        for slug,name,price in PLANS:
+            card=p.locator("#"+slug+"-plan")
+            expect(card.locator("h2")).to_have_text(name)
+            expect(card.locator(".price-figure strong")).to_have_text(price)
+            expect(card.locator(".value-checks li")).to_have_count(3)
+        section=p.locator("#capacity-packs")
+        expect(section.locator(".three > article")).to_have_count(3)
+        require(section.locator(".capacity-pack-option h4").all_text_contents()==PACKS,"pack catalogue changed")
+        expect(section.locator("input,select,textarea,button,form")).to_have_count(0)
+        expect(section).to_contain_text("packs are not stacked")
+        expect(section).to_contain_text("Customers approve paid changes")
+        expect(p.locator("#capacity-estimator,[data-capacity-estimator],[data-capacity-pack],script[src='capacity-pricing.js']")).to_have_count(0)
+        require(p.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1"),"horizontal overflow")
+        if w in (1920,390):
+            section.screenshot(path=str(out/f"packs-{w}-{theme}.png"),animations="disabled",timeout=20000)
+        # Preserve the existing software-cost comparison, not a capacity purchasing tool.
+        p.locator("#enterprise-plan [data-price-amount]").click()
+        expect(p.locator("#cost-turbine")).to_have_value("4999")
+        p.locator("#savings-reset").click()
+        expect(p.locator("#cost-turbine")).to_have_value("499")
+        for path in ("enterprise.html","faq.html","getting-started.html","contact.html"):
+            load(path)
+            require(p.locator('main a[href="pricing.html#capacity-packs"]').count()>=1,"missing fixed catalogue link: "+path)
+        load("founding-500.html")
+        require(p.locator("#f500-tier option").evaluate_all("els=>els.map(e=>e.value)")==["499","599","999","2499"],"founding scope changed")
+        form=p.locator("#f500-registration-form")
+        fields=form.locator("#f500-registration-fields")
+        expect(fields).to_have_attribute("disabled","")
+        require(fields.evaluate("e=>e instanceof HTMLFieldSetElement && e.disabled && e.matches(':disabled')"),"native fieldset not disabled")
+        controls=form.locator("input,select,textarea,button")
+        require(set(controls.evaluate_all("els=>els.map(e=>e.id)"))=={"f500-reg-name","f500-reg-email","f500-reg-business","f500-reg-stage","f500-reg-consent","f500-reg-submit"} and controls.count()==6,"registration inventory changed")
+        for control in controls.all():
+            expect(control).to_be_disabled()
+            require(control.evaluate("e=>e.matches(':disabled')"),"registration control enabled")
+        require(form.evaluate("e=>Array.from(new FormData(e).entries()).length===0"),"registration data submittable")
+        require(not unexpected and not errors,"unexpected requests/errors "+str((unexpected,errors)))
+        return {"viewport":[w,h],"theme":theme,"pass":True}
+    finally:c.close()
+def main():
+    a=argparse.ArgumentParser();a.add_argument("--engine",choices=("chromium","firefox","webkit"),required=True);a.add_argument("--output",type=Path,required=True);args=a.parse_args()
+    static_guard()
+    out=args.output.resolve();require(ROOT not in out.parents and out!=ROOT,"external evidence required");out.mkdir(parents=True,exist_ok=True)
+    rows=[]
+    with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT))) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        origin="http://127.0.0.1:"+str(server.server_port)
+        try:
+            with sync_playwright() as pw:
+                browser=getattr(pw,args.engine).launch(headless=True)
+                for w,h in [(1920,1080),(768,1024),(390,844),(320,900)]:
+                    for theme in ["dark","light"]:
+                        try:row=run(browser,origin,w,h,theme,out)
+                        except Exception as e:row={"viewport":[w,h],"theme":theme,"pass":False,"error":str(e)}
+                        rows.append(row);print("R50_CASE "+json.dumps(row),flush=True);(out/"result.json").write_text(json.dumps(rows,indent=2))
+                browser.close()
+        finally:server.shutdown()
+    require(len(rows)==8 and all(r["pass"] for r in rows),"fixed capacity catalogue qualification failed")
+if __name__=="__main__":main()
