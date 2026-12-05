@@ -107,6 +107,68 @@
     });
     const chapterLinks=[...links.querySelectorAll('a[href^="#"]')];
     const sections=chapterLinks.map(a=>document.getElementById(a.hash.slice(1)));
+    // R27: enhance only the existing chapter navigation, without altering links.
+    let chapterPositionCount=null, chapterPositionFill=null;
+    if(chapterNav.matches('nav.aside[data-chapters]')&&chapterLinks.length){
+      chapterNav.classList.add('chapter-neural');
+      // Use chapter-specific glyphs only for the six known Difference-page links.
+      const differenceHashes=['#section-1','#section-2','#section-3','#section-4','#section-5','#growth-first'];
+      const differenceGlyphs=[
+        'M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
+        'M12 12c-2-3-3.5-5-6-5a5 5 0 0 0 0 10c2.5 0 4-2 6-5s3.5-5 6-5a5 5 0 0 1 0 10c-2.5 0-4-2-6-5Z',
+        'm13 2-9 12h7l-1 8 10-12h-7l1-8Z',
+        'M6 3v4m12-4v4M4 10h16M4 5h16v16H4zM8 15l3 3 5-5',
+        'M4 20v-5m5 5v-8m5 8V9m5 11V5M4 10l6-3 4 1 6-5m-5 0h5v5',
+        'M12 8v4m-6 5 6-5 6 5M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'
+      ];
+      if(chapterLinks.length===differenceHashes.length&&chapterLinks.every((a,i)=>a.hash===differenceHashes[i])){
+        chapterLinks.forEach((a,i)=>{
+          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          svg.setAttribute('class','chapter-glyph');
+          svg.setAttribute('viewBox','0 0 24 24');
+          svg.setAttribute('aria-hidden','true');
+          svg.setAttribute('focusable','false');
+          const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+          path.setAttribute('d',differenceGlyphs[i]);
+          path.setAttribute('fill','none');
+          path.setAttribute('stroke','currentColor');
+          path.setAttribute('stroke-width','1.6');
+          path.setAttribute('stroke-linecap','round');
+          path.setAttribute('stroke-linejoin','round');
+          svg.append(path);
+          a.prepend(svg);
+          a.classList.add('has-chapter-glyph');
+        });
+      }
+      const position=document.createElement('div');
+      position.className='chapter-position';
+      // Decorative position indicator; aria-current remains the accessible source.
+      position.setAttribute('aria-hidden','true');
+      const label=document.createElement('div');
+      label.className='chapter-position-label';
+      const labelText=document.createElement('span');
+      labelText.textContent='SECTION';
+      chapterPositionCount=document.createElement('span');
+      chapterPositionCount.className='chapter-position-count';
+      label.append(labelText,chapterPositionCount);
+      const track=document.createElement('div');
+      track.className='chapter-position-track';
+      chapterPositionFill=document.createElement('span');
+      chapterPositionFill.className='chapter-position-fill';
+      track.append(chapterPositionFill);
+      position.append(label,track);
+      links.after(position);
+    }
+    function updateChapterPosition(index){
+      if(!chapterPositionCount||!chapterPositionFill)return;
+      const total=chapterLinks.length;
+      const format=value=>String(value).padStart(2,'0');
+      const label=format(index+1)+' / '+format(total);
+      if(chapterPositionCount.textContent!==label){
+        chapterPositionCount.textContent=label;
+        chapterPositionFill.style.setProperty('--chapter-position',String((index+1)/total));
+      }
+    }
     let scheduled=false;
     function updateCurrentChapter(){
       scheduled=false;
@@ -125,6 +187,7 @@
         if(i===current)a.setAttribute('aria-current','location');
         else a.removeAttribute('aria-current');
       });
+      updateChapterPosition(current);
       const selected=chapterLinks[current];
       if(selected&&selected!==previous&&!wasCompact){
         const lr=links.getBoundingClientRect(),ar=selected.getBoundingClientRect();
@@ -140,6 +203,7 @@
         if(i===j)other.setAttribute('aria-current','location');
         else other.removeAttribute('aria-current');
       });
+      updateChapterPosition(i);
       window.setTimeout(scheduleChapter,300);
     }));
     window.addEventListener('scroll',scheduleChapter,{passive:true});
