@@ -377,7 +377,7 @@
     }
     document.querySelectorAll('[data-price-amount]').forEach(link=>link.addEventListener('click',()=>{
       const value=link.dataset.priceAmount;
-      if(['499','599','999','2499'].includes(value)){find('cost-turbine').value=value;calculate();}
+      if(['499','599','999','2499','4999'].includes(value)){find('cost-turbine').value=value;calculate();}
     }));
     calculator.addEventListener('input',calculate);
     find('savings-reset').addEventListener('click',()=>{for(const input of inputs)input.value=input.defaultValue;calculate();});

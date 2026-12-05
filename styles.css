@@ -2885,7 +2885,7 @@ summary:focus-visible {
 }
 .price-segment-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,16.5rem),1fr));
+  grid-template-columns: minmax(0,1fr);
   gap: var(--grid-space);
   align-items: stretch;
   margin-bottom: var(--grid-space);
@@ -3760,10 +3760,42 @@ summary:focus-visible {
   }
 }
 
-@media (min-width: 44em) and (max-width: 76em) {
+@media (min-width: 44em) and (max-width: 93.749em) {
   .price-segment-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
+  .price-segment-grid > #enterprise-plan {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 93.75em) {
+  .price-segment-grid {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+  }
+}
+.capacity-pack-option {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.capacity-pack-option h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.capacity-pack-option .value-checks {
+  margin: 12px 0 0;
+}
+#capacity-plan {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
 }
 
 
