@@ -64,7 +64,22 @@ def run(browser,origin,w,h,theme,out):
         expect(p.locator('#enterprise-discovery a[href="pricing.html#capacity-estimator"]')).to_be_visible()
         load("founding-500.html")
         require(p.locator("#f500-tier option").evaluate_all("els=>els.map(e=>e.value)")==["499","599","999","2499"],"founding cohort scope changed")
-        expect(p.locator("#f500-registration-fields")).to_be_disabled()
+        # Playwright's ARIA-level disabled assertion is not defined for a fieldset/group.
+        # Preserve the stronger accepted native HTML guard and check every actual control.
+        form=p.locator("#f500-registration-form")
+        fields=form.locator("#f500-registration-fields")
+        expect(fields).to_have_count(1)
+        expect(fields).to_have_attribute("disabled","")
+        require(fields.evaluate("e=>e instanceof HTMLFieldSetElement && e.disabled && e.matches(':disabled')"),"native registration fieldset is not disabled")
+        controls=form.locator("input,select,textarea,button")
+        expected={"f500-reg-name","f500-reg-email","f500-reg-business","f500-reg-stage","f500-reg-consent","f500-reg-submit"}
+        actual=controls.evaluate_all("els=>els.map(e=>e.id)")
+        require(len(actual)==len(expected) and set(actual)==expected,"unexpected registration control inventory")
+        for control in controls.all():
+            expect(control).to_be_disabled()
+            require(control.evaluate("e=>e.matches(':disabled')"),"native registration control not disabled")
+        require(form.evaluate("e=>Array.from(new FormData(e).entries()).length===0"),"closed registration contains submittable data")
+        expect(p.locator("#f500-registration-status")).to_contain_text("Nothing can be submitted or stored")
         require(not unexpected and not errors,"unexpected requests/errors "+str((unexpected,errors)))
         return {"viewport":[w,h],"theme":theme,"pass":True}
     finally:c.close()
