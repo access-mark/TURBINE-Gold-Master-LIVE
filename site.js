@@ -72,12 +72,21 @@
   const header=document.querySelector('.header');
   const headerRow=header?.querySelector('.head-inner');
   if(headerRow&&typeof ResizeObserver==='function'){
-    const headerObserver=new ResizeObserver(()=>{
-      root.style.setProperty('--header-height',`${Math.ceil(headerRow.getBoundingClientRect().height+1)}px`);
+    let headerFrame=0;
+    function measureHeader(){
+      headerFrame=0;
+      const height=`${Math.ceil(headerRow.getBoundingClientRect().height+1)}px`;
+      if(root.style.getPropertyValue('--header-height')!==height){
+        root.style.setProperty('--header-height',height);
+      }
       syncHeaderMode();
-    });
+    }
+    // Never mutate layout from within ResizeObserver delivery.
+    function scheduleHeader(){if(!headerFrame)headerFrame=requestAnimationFrame(measureHeader)}
+    const headerObserver=new ResizeObserver(scheduleHeader);
     headerObserver.observe(headerRow);
     if(menu)headerObserver.observe(menu);
+    scheduleHeader();
   }
 
   // Page-chapter navigation: desktop remains visible; small layouts collapse.
@@ -295,7 +304,10 @@
       const fixed=getComputedStyle(trialLaunch).position==='fixed';
       const rect=trialLaunch.getBoundingClientRect();
       const inset=fixed?Math.max(0,window.innerHeight-rect.bottom):0;
-      root.style.setProperty('--trial-clearance',`${Math.ceil(rect.height+inset+22)}px`);
+      const clearance=`${Math.ceil(rect.height+inset+22)}px`;
+      if(root.style.getPropertyValue('--trial-clearance')!==clearance){
+        root.style.setProperty('--trial-clearance',clearance);
+      }
       const focus=document.activeElement;
       const box=focus?.getBoundingClientRect();
       const overlaps=Boolean(fixed&&focus&&focus!==document.body&&focus!==root&&focus!==trialLaunch&&box&&box.width&&box.height&&box.left<rect.right+6&&box.right>rect.left-6&&box.top<rect.bottom+6&&box.bottom>rect.top-6);
