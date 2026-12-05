@@ -1,7 +1,6 @@
 /* TURBINE BusinessOS | V4 GOLD R20 | Shared design system */
 /* Brand tokens, layout primitives, component styles and responsive conditions. */
 /* The shared header adapts to text size using a named inline-size container. */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
 
 :root {
   --type-caption: .75rem;
