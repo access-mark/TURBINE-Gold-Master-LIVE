@@ -1,0 +1,128 @@
+name: R39 clean CSS registration spacing
+on:
+  push:
+    branches: [r39-registration-spacing]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Two in-place CSS rules and frozen public source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r39/source_proof.py
+          python3 .github/r22/seo_qualification.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r39-source
+          path: /tmp/r39-source.json
+          retention-days: 14
+  visual:
+    name: Registration spacing and visual parity ${{ matrix.engine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r39-venv
+          /tmp/r39-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r39-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r39-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r39-venv/bin/python .github/r39/visual.py --engine ${{ matrix.engine }} --axe /tmp/r39-axe/node_modules/axe-core/axe.min.js --output /tmp/r39-visual
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r39-visual-${{ matrix.engine }}
+          path: /tmp/r39-visual
+          retention-days: 14
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r39-venv
+          /tmp/r39-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r39-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r39-venv/bin/python .github/r39/performance.py --profile ${{ matrix.profile }} --output /tmp/r39-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r39-performance-${{ matrix.profile }}
+          path: /tmp/r39-performance
+          retention-days: 14
+  render:
+    name: Full render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r39-venv
+          /tmp/r39-venv/bin/pip install playwright==1.65.3
+          /tmp/r39-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r39-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r39-venv/bin/python .github/r24/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r39-axe/node_modules/axe-core/axe.min.js --output /tmp/r39-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r39-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r39-render
+          retention-days: 14
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r39-venv
+          /tmp/r39-venv/bin/pip install playwright==1.65.3
+          /tmp/r39-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r39-venv/bin/python .github/r24/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r39-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r39-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r39-interactions
+          retention-days: 14
