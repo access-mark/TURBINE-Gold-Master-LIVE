@@ -1,0 +1,41 @@
+name: R25 accessibility remediation verification
+on:
+  push:
+    branches:
+      - r25-accessibility-remediation
+permissions:
+  contents: read
+jobs:
+  accessibility:
+    name: Full axe retest ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned test dependencies
+        run: |
+          python3 -m venv /tmp/r25-venv
+          /tmp/r25-venv/bin/pip install playwright==1.65.3
+          /tmp/r25-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r25-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - name: Scan all 98 pages in both themes
+        run: |
+          status=0
+          /tmp/r25-venv/bin/python .github/r24/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r25-axe/node_modules/axe-core/axe.min.js --output /tmp/r25-evidence || status=$?
+          python3 .github/r25/report_rules.py
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r25-accessibility-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r25-evidence
+          retention-days: 14

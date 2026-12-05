@@ -1,0 +1,55 @@
+{
+  "status": "REMEDIATION_CANDIDATE_AWAITING_RETEST",
+  "sourceRun": 47452135950,
+  "diagnosticRun": 47452805465,
+  "sourceCommit": "0d05eaafb4f9e8a0a2a116361af956b5a67115bc",
+  "diagnosticPopulation": {
+    "renderArtifacts": 5,
+    "rendered": 980,
+    "dmSansLoaded": 980,
+    "axeScans": 260
+  },
+  "findings": [
+    {
+      "id": "R25-A11Y-01",
+      "rule": "label-content-name-mismatch",
+      "observations": 260,
+      "target": "#website-guide-trigger",
+      "correction": "Existing accessible name includes exact visible phrase Guide me in both closed and open states.",
+      "file": "website-guide.js"
+    },
+    {
+      "id": "R25-A11Y-02",
+      "rule": "color-contrast",
+      "observations": 56,
+      "old": "#057a9e",
+      "proposed": "#056b89",
+      "computedContrastRatios": [
+        {
+          "background": "#deecf3",
+          "before": 4.06,
+          "after": 5.01
+        },
+        {
+          "background": "#e5f0f5",
+          "before": 4.23,
+          "after": 5.22
+        }
+      ],
+      "correction": "Replace single existing light-theme accent token; preserve dark theme; no added selectors or CSS override.",
+      "file": "styles.css"
+    }
+  ],
+  "manualReview": {
+    "clippedTextOccurrences": 20,
+    "compactTargetOccurrences": 30652,
+    "disposition": "Heuristic counts only; not independent WCAG failures. Review inline links, intentional clipping, actual spacing and focus separately."
+  },
+  "holds": [
+    "Indexing",
+    "Registration",
+    "Trials",
+    "Full manual visual and WCAG acceptance",
+    "Prior CSS equivalence discrepancies"
+  ]
+}
