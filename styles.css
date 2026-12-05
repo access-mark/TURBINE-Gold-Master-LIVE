@@ -2389,12 +2389,28 @@ main [id], .article section, section[id] {
 .section-head p:last-child {
   margin-bottom: 0;
 }
-.cta-row {
+.cta-row, .enterprise-scope-actions {
   display: flex;
   flex-wrap: wrap;
-  margin: 25px 0;
   gap: 12px;
+}
+.cta-row {
   margin-block: 18px;
+}
+.enterprise-scope-followup {
+  display: grid;
+  gap: var(--grid-space);
+  margin-block-start: var(--grid-space);
+  min-width: 0;
+}
+.enterprise-scope-note {
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+.enterprise-scope-actions > .btn {
+  max-width: 100%;
+  white-space: normal;
 }
 .proof {
   display: flex;
