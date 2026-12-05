@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "repository": "access-mark/TURBINE-Gold-Master-LIVE",
+  "status": "PREVIEW_FREEZE_CANDIDATE",
+  "publicBaseline": "22cc798e2f26e387a2b520c2d2469642a55349ba",
+  "component": "13a3dd640792b99bb30342b1f570f0b6dc4f05ce",
+  "authority": {
+    "production": "NOT_GRANTED",
+    "liveRegistration": "HOLD",
+    "email": "HOLD",
+    "crm": "HOLD",
+    "indexing": "HOLD",
+    "analytics": "HOLD",
+    "campaign": "HOLD",
+    "payments": "HOLD",
+    "tenantProvisioning": "HOLD",
+    "incrementalSpend": "NOT_AUTHORISED"
+  },
+  "packages": [
+    {
+      "id": "R40",
+      "scope": "South African mission",
+      "status": "CANDIDATE",
+      "evidence": "exact text edit manifest + integrated render and functional qualification"
+    },
+    {
+      "id": "R41",
+      "scope": "Preview disclosures and legal readiness",
+      "status": "CANDIDATE",
+      "evidence": "exact text edit manifest; no approved production legal policy",
+      "required": [
+        "Responsible-party legal identity and contact route",
+        "Qualified legal review of POPIA notice and commercial terms",
+        "Eligibility and children/minor safeguards approved and enforced before data collection",
+        "Approved terms, prices, VAT treatment, capacity and consent lifecycle",
+        "Hosting/provider disclosures and support process"
+      ]
+    },
+    {
+      "id": "R42",
+      "scope": "Secure registration integration",
+      "status": "HOLD",
+      "required": [
+        "Authoritative F500-01 accepted source and evidence, not isolated laboratory",
+        "Approved shared AWS runtime and PostgreSQL/RDS schema, migration and rollback",
+        "Production hosting allowed for intended commercial use; TLS, origin, private credentials and endpoint verified",
+        "Exact client/API compatibility; server-side eligibility, abuse, idempotency and recovery; independent security",
+        "Approved privacy notice version and separate exact Founder activation"
+      ]
+    },
+    {
+      "id": "R43",
+      "scope": "Verification, consent and governed prospect management",
+      "status": "HOLD",
+      "required": [
+        "Approved existing email relay or separately authorised usage cost",
+        "Verified sender, delivery, expiry, replay, withdrawal and suppression qualification",
+        "Purpose-bound consent evidence, retention and subject-rights handling",
+        "Authoritative Command/CRM contracts, verified prospect integration and audit/outbox readback"
+      ]
+    },
+    {
+      "id": "R44",
+      "scope": "Search and organic launch",
+      "status": "HOLD",
+      "required": [
+        "Verified Google and Bing ownership in official accounts",
+        "R35 rehearsal requalified against latest accepted public source",
+        "Separate approved 91/7 indexing release; Founding 500 held until separately authorised",
+        "R36 campaign claims and destination revalidation, channel/account permission; no budget or publication inferred"
+      ]
+    },
+    {
+      "id": "R45",
+      "scope": "Commercial GOLD acceptance",
+      "status": "HOLD",
+      "required": [
+        "Accepted R42-R44 and remaining commercial/legal hosting gates",
+        "Physical-device and independent accessibility/security acceptance",
+        "Operational support, recovery, availability and cost-envelope proof",
+        "Founder exact release authorisation; no activation inferred from preview merge"
+      ]
+    }
+  ],
+  "currentClient": {
+    "enabled": false,
+    "apiBase": "",
+    "privacyNoticeVersion": "",
+    "proposedOrigin": "https://www.turbine-os.com",
+    "proposedEndpoint": "https://api.turbine-os.com/v1/founding-500",
+    "statusContract": "GET /status: state=open and matching privacy_notice_version",
+    "registrationContract": "POST /registrations: HTTP 202 status=verification_pending; not allocation or subscription"
+  },
+  "reuse": {
+    "runtime": "Planned shared AWS EC2/ECS",
+    "database": "Planned RDS, governed logical schemas",
+    "email": "Existing authorised relay first; no provider configured",
+    "externalAI": false,
+    "newPaidServices": false
+  },
+  "historicalEvidence": {
+    "R33": "synthetic client only",
+    "R35": "exact older-source search rehearsal; not indexation",
+    "R36": "unpublished draft campaign",
+    "F500Lab": "114 local tests reported, not accepted native runtime or production service"
+  },
+  "references": [
+    "https://www.gov.za/documents/protection-personal-information-act",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  ]
+}
