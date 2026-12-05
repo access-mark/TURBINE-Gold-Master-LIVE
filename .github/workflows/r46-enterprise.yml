@@ -64,7 +64,7 @@ jobs:
           python3 -m venv /tmp/r46-venv
           /tmp/r46-venv/bin/pip install playwright==1.65.3
           /tmp/r46-venv/bin/python -m playwright install --with-deps chromium
-      - run: /tmp/r46-venv/bin/python .github/r33/commercial.py --output /tmp/r46-synthetic
+      - run: /tmp/r46-venv/bin/python .github/r46/commercial.py --output /tmp/r46-synthetic
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
