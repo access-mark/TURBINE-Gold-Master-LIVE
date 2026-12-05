@@ -1,0 +1,80 @@
+name: R24 rendered experience and interaction qualification
+on:
+  push:
+    branches:
+      - r24-rendered-experience-qualification
+permissions:
+  contents: read
+concurrency:
+  group: r24-experience-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rendered:
+    name: Render ${{ matrix.viewport.width }}x${{ matrix.viewport.height }} dark and light
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        viewport:
+          - {width: 2560, height: 1440, axe: sample}
+          - {width: 1920, height: 1080, axe: all}
+          - {width: 1440, height: 900, axe: sample}
+          - {width: 1280, height: 720, axe: sample}
+          - {width: 1024, height: 768, axe: sample}
+          - {width: 768, height: 1024, axe: sample}
+          - {width: 430, height: 932, axe: sample}
+          - {width: 390, height: 844, axe: all}
+          - {width: 360, height: 800, axe: sample}
+          - {width: 320, height: 568, axe: sample}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned test dependencies
+        run: |
+          python3 -m venv /tmp/r24-venv
+          /tmp/r24-venv/bin/pip install playwright==1.65.3
+          /tmp/r24-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r24-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - name: Render current source
+        run: |
+          flags=()
+          if [ "${{ matrix.viewport.axe }}" = all ]; then flags+=(--full-axe); fi
+          /tmp/r24-venv/bin/python .github/r24/experience_qualification.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r24-axe/node_modules/axe-core/axe.min.js --output /tmp/r24-evidence "${flags[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r24-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r24-evidence
+          retention-days: 3
+  interactions:
+    name: Interactive families ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+          - {width: 320, height: 568}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned browser
+        run: |
+          python3 -m venv /tmp/r24-venv
+          /tmp/r24-venv/bin/pip install playwright==1.65.3
+          /tmp/r24-venv/bin/python -m playwright install --with-deps chromium
+      - name: Qualify representative interactions
+        run: /tmp/r24-venv/bin/python .github/r24/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r24-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r24-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r24-evidence
+          retention-days: 3

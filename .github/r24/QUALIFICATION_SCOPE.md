@@ -1,0 +1,9 @@
+# R24 — rendered experience qualification
+
+Deployed predecessor: ff409663e1ba07e1387b6a39933cc4822e1cdfba. R23 source, indexing rehearsal, and 106 public resource identity checks passed. R21 six of ten viewport jobs passed; four failed. Previous failures are preserved, not waived.
+
+This increment adds test code only. No production CSS, HTML, JavaScript, sitemap, robots, domain, data capture or payment change. It uses standard public GitHub hosted runners, no repository secrets, read-only contents permissions, a branch-only trigger, and bounded timeouts. Browser traffic is loopback GET/HEAD plus the existing HTTPS Google Fonts hosts; every other request and every non-GET/HEAD is blocked. All form details are synthetic and local.
+
+Planned coverage: 1,960 rendered page/theme/viewport states (98 x 10 x 2), 520 axe scans (392 full desktop/mobile plus 128 representative other viewport scans), 160 actual full-page screenshots from eight page families, 30 interaction cases across desktop and two mobile widths. Save structured evidence and sampled PNGs for review. The automated accessibility checks cannot establish complete WCAG conformance; review small text, target sizing, clipping, contrast, keyboard and incomplete axe results separately. The interaction suite is representative rather than exhaustive. Screenshots are of the checked-out source, not a new public-site navigation test. Preserve original R20/R21 failures and classify differences before accepting prior CSS equivalence. Do not merge on the basis of a queued test run.
+
+Search Console and Bing ownership, actual search demand, explicit indexing release authority, qualified registration backend, and full browser/manual acceptance remain outstanding. All 98 noindex directives remain in force. No new collection or advertising is authorised.
