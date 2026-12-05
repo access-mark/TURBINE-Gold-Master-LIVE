@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0",
+  "status": "REVIEW_ONLY_NO_PUBLICATION",
+  "websiteBaseline": "dde5ed022a01e4ab225f0224cabf0483bff784ba",
+  "campaign": "TURBINE Founding 500",
+  "audience": "South African business owners and SMEs",
+  "primaryObjective": "Verified eligible interest after authorised opening; not beta allocation or subscription",
+  "creativeRule": "Use approved existing artwork or development screenshots labelled as such; do not invent live customers, sold places or product capabilities.",
+  "commercialTerms": "All proposed prices and discounts subject to final approval; no binding offers, no guaranteed availability, no payments.",
+  "channels": [
+    {
+      "id": "F500-01",
+      "channel": "website",
+      "phase": "PREVIEW",
+      "headline": "Your entire business. One operating system.",
+      "body": "Explore the planned Founding 500 programme, the development interface and illustrative subscription offers. Pre-registration is opening soon; no applications, allocations or payments are open.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/today-dark.webp",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-02",
+      "channel": "search-seo",
+      "phase": "PREVIEW",
+      "headline": "Explore the proposed TURBINE Founding 500 programme",
+      "body": "Editorial brief: explain the five planned waves, the illustrative offer calculator and the distinction between interest, application and membership. Keep the Founding 500 page noindex under the existing seven-page hold. Use the approved informational pages only after indexing authority.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-03",
+      "channel": "google-ads",
+      "phase": "PREVIEW",
+      "headlines": [
+        "Explore TURBINE BusinessOS",
+        "Founding 500 Preview",
+        "One Operating System"
+      ],
+      "descriptions": [
+        "Explore the proposed Founding 500 programme. Pre-registration is not yet open.",
+        "See development interfaces and illustrative pricing. No payments or allocations."
+      ],
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": null,
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-04",
+      "channel": "linkedin",
+      "phase": "PREVIEW",
+      "headline": "Build your business, not your software stack.",
+      "body": "South African business owners: TURBINE is designed to connect customers, work, marketing and finance in one operating environment. Explore the planned Founding 500 programme and actual development screens. Pre-registration is opening soon; no place is reserved.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/today-dark.webp",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-05",
+      "channel": "facebook",
+      "phase": "PREVIEW",
+      "headline": "One business. One operating system.",
+      "body": "Running a business should not mean juggling disconnected systems. Explore the proposed TURBINE Founding 500 programme and see what the illustrative offer could look like for your business. Pre-registration is not yet open.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-06",
+      "channel": "instagram",
+      "phase": "PREVIEW",
+      "headline": "THE FOUNDING 500 | Preview",
+      "body": "Five planned waves. One connected operating environment. Explore TURBINE BusinessOS and the illustrative Founding 500 offer. Pre-registration is not yet open. No payments or allocations.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-07",
+      "channel": "whatsapp",
+      "phase": "PREVIEW",
+      "headline": "Founding 500 programme preview",
+      "body": "We're preparing TURBINE BusinessOS for South African businesses. You can explore the planned Founding 500 programme and illustrative pricing now. Pre-registration is not yet open. Reply STOP if you do not wish to receive further marketing messages.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/founding-500-social.png",
+      "recipientRule": "Authorised marketing opt-in list only; no imported or scraped contacts; enforce suppression and withdrawal.",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-08",
+      "channel": "email",
+      "phase": "PREVIEW",
+      "headline": "Explore the proposed TURBINE Founding 500 programme",
+      "body": "TURBINE is designed around one connected operating environment for your business. The planned Founding 500 programme is structured around five waves, subject to qualification and final commercial terms. Explore the actual development interfaces and compare illustrative pricing. Pre-registration is not yet open and no place or price is guaranteed. Use the approved unsubscribe mechanism to stop marketing messages.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-offer",
+      "asset": "assets/founding-500-social.png",
+      "recipientRule": "Authorised marketing opt-in list only; approved sender identity and functioning unsubscribe/suppression required.",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-09",
+      "channel": "website",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "Register your interest in the Founding 500",
+      "body": "Explore the planned programme and submit your interest when the authorised registration service is open. Verify your email to complete interest registration. No payment, allocation, entitlement or guaranteed access is created.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-10",
+      "channel": "search-seo",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "TURBINE Founding 500 interest registration",
+      "body": "Editorial brief: explain verified interest, eligibility and later invitation separately. Publish only after both registration and separate Founding 500 page indexing authority. Do not claim live beta access, limited places remaining, guaranteed pricing or actual search performance.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-11",
+      "channel": "google-ads",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headlines": [
+        "Founding 500 Interest List",
+        "Explore TURBINE BusinessOS",
+        "Register Interest"
+      ],
+      "descriptions": [
+        "Register interest and verify your email. No payment or guaranteed beta place.",
+        "Explore the proposed programme. Eligibility and final terms apply."
+      ],
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": null,
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-12",
+      "channel": "linkedin",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "The Founding 500 interest list",
+      "body": "South African business owners can register their interest in TURBINE's planned Founding 500 programme when the authorised service opens. Verify your email to complete interest registration. This is not a beta application, membership, reserved place or subscription.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/today-dark.webp",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-13",
+      "channel": "facebook",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "Explore your next business operating environment",
+      "body": "Interested in the planned TURBINE Founding 500 programme? Register interest and verify your email. No payment or guaranteed place. Eligibility and final terms apply.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-14",
+      "channel": "instagram",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "FOUNDING 500 | Interest list",
+      "body": "Explore TURBINE BusinessOS. Register interest and verify your email when the service is authorised and open. No payment, allocation or guaranteed access. Eligibility applies.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-15",
+      "channel": "whatsapp",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "Founding 500 interest registration",
+      "body": "You can register interest in the planned TURBINE Founding 500 programme after the authorised service opens. Verify your email to complete the interest step. No payment or place is reserved. Reply STOP to stop marketing messages.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "recipientRule": "Authorised marketing opt-in list only; approved provider and suppression; registration consent is not blanket marketing permission.",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    },
+    {
+      "id": "F500-16",
+      "channel": "email",
+      "phase": "AFTER_AUTHORISED_OPEN",
+      "headline": "Register interest in the planned Founding 500 programme",
+      "body": "If TURBINE is relevant to your business, explore the programme and register your interest after authorised opening. Verify your email to complete the interest step. This is not a beta application, allocation, membership or subscription; final eligibility and commercial terms apply. No payment is accepted. Use the approved unsubscribe mechanism to stop marketing messages.",
+      "destination": "https://www.turbine-os.com/founding-500.html#f500-registration",
+      "asset": "assets/founding-500-social.png",
+      "recipientRule": "Authorised marketing opt-in list only; approved sender identity and functioning unsubscribe/suppression required.",
+      "status": "DRAFT_DO_NOT_PUBLISH",
+      "publicationAuthorised": false,
+      "spendAuthorised": false
+    }
+  ],
+  "releaseGates": {
+    "preview": [
+      "Founder-approved content and channel",
+      "Authorised channel account",
+      "No capture or payment",
+      "Approved recipient consent and suppression for direct messages",
+      "Separate budget approval for paid distribution"
+    ],
+    "afterAuthorisedOpen": [
+      "All applicable preview gates",
+      "Accepted F500-01 and verified production status",
+      "Approved privacy notice and verification delivery",
+      "Approved customer support and abuse monitoring",
+      "Authorised prospect handling and CRM/Command receipt boundary",
+      "Separate page indexing authority for SEO",
+      "Approved analytics only if separately authorised"
+    ],
+    "paid": [
+      "Explicit channel, dates, currency, budget ceiling, owner and stop conditions",
+      "Authorised ad account and final creative approval"
+    ],
+    "tracking": [
+      "No new cookies, pixels or third-party adapters",
+      "No personal data in links or public evidence",
+      "Use approved measurement sources only"
+    ]
+  },
+  "operatingSequence": [
+    {
+      "gate": "BEFORE_OPEN",
+      "actions": "Review copy, creative and claims. Verify official channel accounts and sender permissions. No publication, recipients or spend approved by this artifact."
+    },
+    {
+      "gate": "OPENING_APPROVED",
+      "actions": "Confirm live status and registration receipt, consent, email and suppression controls; obtain final channel release approval."
+    },
+    {
+      "gate": "FIRST_AUTHORISED_WEEK",
+      "actions": "Review eligible verified interest, verified-to-invited separately, service health, complaints and suppressed contacts. Stop on integrity, privacy or service failure."
+    },
+    {
+      "gate": "WAVE_ADMISSION",
+      "actions": "Separate admission and terms decision; no automatically allocated memberships, billing, subscriptions or provisioning."
+    }
+  ],
+  "metrics": [
+    {
+      "name": "verified_interest",
+      "source": "authorised F500 verification receipt",
+      "denominator": "eligible submitted interests",
+      "exclude": "synthetic, staff, duplicate and unverified",
+      "live": false
+    },
+    {
+      "name": "cost_per_verified_interest",
+      "source": "approved paid channel cost and eligible verified receipts",
+      "denominator": "eligible verified interests in declared attribution window",
+      "exclude": "unverified or unapproved attribution",
+      "live": false
+    },
+    {
+      "name": "invited_businesses",
+      "source": "authorised Command invitation decision",
+      "denominator": "eligible verified businesses",
+      "exclude": "unqualified or duplicate",
+      "live": false
+    },
+    {
+      "name": "paid_subscription",
+      "source": "authorised Command settled payment receipt",
+      "denominator": "eligible activated cohort",
+      "exclude": "preview and trial-only events",
+      "live": false
+    }
+  ],
+  "budget": {
+    "currency": "ZAR",
+    "approvedCeiling": null,
+    "approvedSpend": 0,
+    "paidCampaignEnabled": false
+  },
+  "privacy": {
+    "approvedMarketingList": false,
+    "providerSelected": false,
+    "analyticsEnabled": false
+  }
+}

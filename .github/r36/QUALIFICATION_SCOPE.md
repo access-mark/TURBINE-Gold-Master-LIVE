@@ -1,0 +1,9 @@
+# R36 — Founding 500 campaign readiness
+
+R34 source: dde5ed022a01e4ab225f0224cabf0483bff784ba. Six-package acquisition programme, campaign workstream. Prepared sixteen draft units for the website, search/SEO, Google Ads, LinkedIn, Facebook, Instagram, WhatsApp and email. Each channel has a preview and separately gated post-opening version. All copy is DRAFT_DO_NOT_PUBLISH. Existing Founding 500 artwork and authentic development screens only. No binding commercial offer, guarantee, fabricated social proof, paid spend, recipient list, tracking or publication authority. The existing Founding 500 page remains in the seven-page indexing hold until separately released. Preview communications must not imply registration is open. Post-opening drafts cannot be released merely because the static website is deployed. Email and WhatsApp require independently authorised marketing consent, suppression and sender/provider controls; verification email consent must not be repurposed. Approved budgets and channel accounts are not yet supplied. The offline workflow checks fixed destination anchors, original asset identity, draft length ceilings, complete channel/phase inventory and existing registration/analytics/indexing holds. It does not approve the creative or legal/commercial claims. No public website file changes.
+
+## Approval sequence
+1. Review CAMPAIGN_DRAFT.json for messaging and channel suitability. Approve creative, permitted channel and audience separately.
+2. Obtain exact service, privacy, email, support and consent/CRM evidence. Verify the authorised open state before using registration calls to action.
+3. Approve actual account, publication schedule, spend ceiling and stop conditions per paid channel; no budget or schedule inferred here.
+4. Review verified-interest metrics and report only qualified, deduplicated results. Retain separate beta admission and paid subscription gates.
