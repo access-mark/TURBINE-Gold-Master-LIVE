@@ -1,0 +1,59 @@
+name: R48 enterprise spacing qualification
+on:
+  push:
+    branches: [r48-enterprise-section-spacing]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r48-venv
+          /tmp/r48-venv/bin/pip install playwright==1.65.3
+          /tmp/r48-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r48-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r48-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r48-geometry-${{ matrix.engine }}
+          path: /tmp/r48-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r48-venv
+          /tmp/r48-venv/bin/pip install playwright==1.65.3
+          /tmp/r48-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r48-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r48-venv/bin/python .github/r46/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r48-axe/node_modules/axe-core/axe.min.js --output /tmp/r48-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r48-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r48-render
+          retention-days: 14
