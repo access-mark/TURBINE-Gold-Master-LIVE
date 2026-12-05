@@ -1,0 +1,10 @@
+{
+  "staging": "573fa8ab51d07c43a48aa4a15f4b10041cef9013",
+  "edits": [
+    {
+      "path": "enterprise.html",
+      "before": "<a class=\"trial-action trial-launch\" href=\"trial.html?segment=startup#request\"><span class=\"trial-action-copy\"><span>Start your trial</span><span class=\"trial-action-note\">Preview only</span></span><span aria-hidden=\"true\" class=\"trial-action-arrow\">→</span></a>",
+      "after": "<a class=\"trial-action trial-launch\" href=\"#enterprise-discovery\"><span class=\"trial-action-copy\"><span>Enterprise discovery</span><span class=\"trial-action-note\">Preview only</span></span><span aria-hidden=\"true\" class=\"trial-action-arrow\">→</span></a>"
+    }
+  ]
+}

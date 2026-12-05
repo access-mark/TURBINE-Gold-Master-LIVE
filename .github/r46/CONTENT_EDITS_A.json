@@ -1,0 +1,165 @@
+{
+  "staging": "573fa8ab51d07c43a48aa4a15f4b10041cef9013",
+  "edits": [
+    {
+      "path": "index.html",
+      "before": "<a class=\"btn ghost\" href=\"pricing.html\">Explore pricing →</a></div><div class=\"proof\">",
+      "after": "<a class=\"btn ghost\" href=\"pricing.html\">Explore pricing →</a><a class=\"btn ghost\" href=\"enterprise.html\">Large enterprise →</a></div><div class=\"proof\">"
+    },
+    {
+      "path": "index.html",
+      "before": "I lead a larger business</span>",
+      "after": "I lead a large enterprise</span>"
+    },
+    {
+      "path": "index.html",
+      "before": "From a sole proprietor managing every customer and invoice to an established SME coordinating departments, the operating principle is the same: one authoritative business environment.",
+      "after": "From the first customer of a sole proprietor or startup to a multi-location corporate group, the operating principle is the same: connected work and accountable decisions, configured for the scope and capacity of the organisation."
+    },
+    {
+      "path": "index.html",
+      "before": "<div class=\"three\"><div class=\"tile\"><h3>Sole proprietors</h3><p>Enquiries, customers, quotations, work, expenses, invoices and cash priorities—without running the business from separate tools.</p></div><div class=\"tile\"><h3>Growing teams</h3><p>Shared commercial context, responsibilities, purchasing, delivery, approvals and financial visibility.</p></div><div class=\"tile\"><h3>Established SMEs</h3><p>Governed processes, departmental coordination, permissions, management oversight and controlled data migration.</p></div></div>",
+      "after": "<div class=\"two\"><div class=\"tile\"><h3>Sole proprietors &amp; founders</h3><p>First customers, quotations, work, expenses, invoices and cash priorities without a separate back office.</p><a href=\"startups.html\">Explore the starting journey ↗</a></div><div class=\"tile\"><h3>Growing teams</h3><p>Shared commercial context, responsibilities, purchasing, delivery, approvals and financial visibility.</p><a href=\"my-business.html?stage=team\">Explore the team journey ↗</a></div><div class=\"tile\"><h3>Established SMEs &amp; QSEs</h3><p>Governed processes, departmental coordination, management oversight and controlled migration. Choose capacity independently of B-BBEE classification.</p><a href=\"business-types.html#qse-business\">Explore business types ↗</a></div><div class=\"tile\"><h3>Large enterprises</h3><p>Multi-entity and multi-location operations, controlled integrations, financial integrity and individually qualified capacity. Explore direct adoption and supplier development.</p><a href=\"enterprise.html\">Explore enterprise BusinessOS ↗</a></div></div>"
+    },
+    {
+      "path": "pricing.html",
+      "before": "No per-seat charges. No feature paywalls. What you see is what you get: the same complete native BusinessOS in every subscription. Choose the capacity your business needs, not the features you can afford.",
+      "after": "Four proposed standard subscriptions, with no per-seat charges or feature paywalls in the intended standard model. The same native BusinessOS philosophy extends to large enterprises through individually scoped deployment, capacity, integrations and services. Choose the operating envelope that fits the business."
+    },
+    {
+      "path": "pricing.html",
+      "before": "Established SMEs and larger operational workloads.",
+      "after": "Established SMEs, including eligible QSE workloads within the agreed capacity."
+    },
+    {
+      "path": "pricing.html",
+      "before": "<p><a class=\"text-link\" href=\"founding-500.html?tier=2499#f500-offer\">Compare proposed Founding 500 offer →</a></p></article></div><div class=\"price-shared\">",
+      "after": "<p><a class=\"text-link\" href=\"founding-500.html?tier=2499#f500-offer\">Compare proposed Founding 500 offer →</a></p></article></div><div class=\"price-shared\"><div class=\"price-included\" id=\"enterprise-plan\"><div class=\"eyebrow\">ENTERPRISE BUSINESSOS</div><h2>Large Enterprise</h2><p>Corporate groups, multiple entities, locations and complex operating workloads. The same native operating philosophy, with a separately qualified deployment and resource envelope.</p><div class=\"price-figure\"><strong>Individually scoped</strong><span>/ agreed enterprise contract</span></div><p class=\"price-disclaimer\">No published enterprise price or unapproved service promise.</p><a class=\"btn primary\" href=\"enterprise.html\">Explore enterprise BusinessOS →</a></div><div class=\"price-included\"><div class=\"eyebrow\">ENTERPRISE COMMERCIAL SCOPE</div><h2>Agree the complete operating envelope.</h2><ul class=\"value-checks\"><li>Entities, locations, authorised users and measured workload</li><li>Integration, isolation, migration, recovery and service levels</li><li>Recurring capacity and support, one-off implementation and disclosed external usage</li><li>Separate sponsored-supplier or entrepreneurship programme agreements</li></ul><p class=\"value-note\">Enterprise discovery is distinct from a standard self-service trial. No enterprise contract or Founding 500 allocation is implied.</p><div class=\"cta-row\"><a class=\"btn ghost\" href=\"enterprise.html#enterprise-discovery\">Explore enterprise discovery →</a><a class=\"btn ghost\" href=\"contact.html#enterprise-enquiry\">Enterprise enquiry preview →</a></div></div>"
+    },
+    {
+      "path": "pricing.html",
+      "before": "Every subscription is intended to cover the same native capabilities, not individually purchased feature packs.",
+      "after": "The four standard subscriptions are intended to cover the same native capabilities, not individually purchased feature packs. Enterprise discovery applies the same operating philosophy, with separately approved deployment and service requirements."
+    },
+    {
+      "path": "pricing.html",
+      "before": "These are intended controls, not active services. Larger or specialist workloads may require a separately agreed resource envelope. Final resource limits will follow measured cost and operational qualification.",
+      "after": "These are intended controls, not active services. Large enterprise and specialist workloads require an agreed resource envelope, service scope and technical acceptance. QSE or EME classification does not determine a software subscription. Final limits follow measured cost and operational qualification."
+    },
+    {
+      "path": "pricing.html",
+      "before": "Enter the monthly cost of software you could actually retire after a qualified migration. Leave anything you still need out of the retired-cost fields.",
+      "after": "Enter the monthly cost of software you could actually retire after a qualified migration. Leave anything you still need out of the retired-cost fields. For enterprise discovery use an agreed recurring quote when available; the four standard prices are not corporate quotes."
+    },
+    {
+      "path": "my-business.html",
+      "before": "I lead a larger business</span>",
+      "after": "I lead a large enterprise</span>"
+    },
+    {
+      "path": "my-business.html",
+      "before": "Keep teams moving together, with a clear view of what matters.",
+      "after": "Connect entities, teams and decisions without losing control."
+    },
+    {
+      "path": "my-business.html",
+      "before": "A larger business has more people, departments and decisions. The challenge is not finding more software. It is keeping information reliable as the work moves across the organisation.",
+      "after": "Corporate groups and multi-location enterprises need reliable information across legal entities, departments and locations. Define the operating boundaries, decision authority and integration requirements before changing systems."
+    },
+    {
+      "path": "my-business.html",
+      "before": "<p>Route approvals and responsibilities through agreed authority.</p>",
+      "after": "<p>Route decisions through agreed entity, role and approval authority. Qualify segregation and delegated access.</p>"
+    },
+    {
+      "path": "my-business.html",
+      "before": "<p>Link commercial events to costs, invoicing and payment records.</p>",
+      "after": "<p>Link commercial events to costs, invoicing, payment and reconciliation evidence. Qualify entity-level and group reporting.</p>"
+    },
+    {
+      "path": "my-business.html",
+      "before": "<div class=\"business-day-outcome\"><span>THE END IN MIND</span><p>Connect work and accountability while keeping the right checks in place.</p></div>",
+      "after": "<div class=\"business-day-outcome\"><span>THE END IN MIND</span><p>Connect work and accountability while keeping the right checks in place. Enterprise scope and controls require separate qualification.</p></div><div class=\"cta-row\"><a class=\"btn primary\" href=\"enterprise.html\">Explore enterprise BusinessOS →</a><a class=\"btn ghost\" href=\"pricing.html#enterprise-plan\">Enterprise commercial model →</a><a class=\"btn ghost\" href=\"contact.html#enterprise-enquiry\">Discovery enquiry preview →</a></div>"
+    },
+    {
+      "path": "business-journey.js",
+      "before": "\"title\": \"Keep teams moving together, with a clear view of what matters.\", \"description\": \"A larger business has more people, departments and decisions. The challenge is not finding more software. It is keeping information reliable as the work moves across the organisation.\", \"payoff\": \"Connect work and accountability while keeping the right checks in place.\"",
+      "after": "\"title\": \"Connect entities, teams and decisions without losing control.\", \"description\": \"Corporate groups and multi-location enterprises need connected operations, governed integrations, decision authority and reliable financial evidence. Enterprise scope must be qualified.\", \"payoff\": \"Prove one connected workflow, then earn the right to scale.\""
+    },
+    {
+      "path": "business-types.html",
+      "before": "A large organisation needs more than dashboards: reliable identities, authorised approvals, segregation, financial integrity, operational recovery and traceable decisions. Enterprise fit must be qualified.",
+      "after": "Corporate groups need more than dashboards: entity and location boundaries, identity, approvals, integration, financial integrity and recovery. Direct corporate adoption and sponsored enterprise development both require individually qualified scope."
+    },
+    {
+      "path": "business-types.html",
+      "before": "<a href=\"occupations.html?stage=enterprise\">Find people doing work like yours →</a></article>",
+      "after": "<a href=\"enterprise.html\">Explore enterprise BusinessOS →</a></article>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<div class=\"content-block\"><h2>Established and multi-location organisations</h2><p>For established and multi-location organisations, full TURBINE adoption means bringing customer relationships, commercial commitments, delivery, purchasing, financial records and day-to-day decisions into one coherent environment. The configuration and delegated responsibilities change with the organisation’s scale, but the underlying operating principle does not.</p><p>More complexity increases the importance of clear ownership, branch visibility and tenant boundaries. The same BusinessOS principle remains, with additional qualification requirements.</p><div class=\"two\"><div class=\"tile\"><h3>Standardise operating practices</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Delegate local approvals</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Coordinate central procurement</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Monitor cross-team delivery</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Define access boundaries</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Support branch-level visibility where qualified</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Control subscription and tenant lifecycle through TURBINE Command</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div><div class=\"tile\"><h3>Review consolidated management context where qualified</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p></div></div></div>",
+      "after": "<div class=\"content-block\" id=\"enterprise-operating-model\"><h2>Large enterprises and multi-location organisations</h2><p>The same connected business philosophy applies at corporate scale. A group must define its legal entities, locations, departments, identity boundaries, data ownership and approval authority before combining operational context.</p><p>Start with a bounded workflow and a measurable business outcome. Agree coexistence with existing ERP and other systems of record, qualify integration, workload, financial controls, recovery and support, and approve a commercial envelope before rollout.</p><div class=\"two\"><article class=\"tile\"><h3>Direct enterprise adoption</h3><p>Connect qualified customer-to-cash, procurement-to-pay, projects, service and management workflows across the agreed organisation scope.</p><a href=\"enterprise.html#enterprise-controls\">Review enterprise fit ↗</a></article><article class=\"tile\"><h3>Enterprise and supplier development</h3><p>Explore separately governed support for independent suppliers, new founders, education and outplacement cohorts. No sponsor contract or B-BBEE recognition is implied.</p><a href=\"enterprise.html#enterprise-ecosystem\">Explore ecosystem partnerships ↗</a></article></div><div class=\"cta-row\"><a class=\"btn primary\" href=\"enterprise.html\">Explore enterprise BusinessOS →</a><a class=\"btn ghost\" href=\"occupations.html?stage=enterprise\">Explore occupations in enterprise context →</a><a class=\"btn ghost\" href=\"pricing.html#enterprise-plan\">Enterprise commercial model →</a></div></div>"
+    },
+    {
+      "path": "getting-started.html",
+      "before": "You do not need to sit through another sales presentation. When activation is qualified, start with a short self-service registration, enter your own BusinessOS and let TURBINE Guide help you set up your business. Assisted migration is optional.",
+      "after": "For standard subscriptions, the intended route is self-service registration and guided setup without a mandatory sales meeting. Assisted migration is optional. Corporate and complex enterprise workloads follow separately scoped discovery and qualification before any production commitment."
+    },
+    {
+      "path": "getting-started.html",
+      "before": "<a class=\"btn ghost\" href=\"adoption.html\">Assisted migration →</a></div>",
+      "after": "<a class=\"btn ghost\" href=\"adoption.html\">Assisted migration →</a><a class=\"btn ghost\" href=\"#enterprise-adoption\">Enterprise adoption →</a></div>"
+    },
+    {
+      "path": "getting-started.html",
+      "before": "<a href=\"#whole-discovery\">Choose your starting point and complete business scope</a></div>",
+      "after": "<a href=\"#whole-discovery\">Choose your starting point and complete business scope</a><a href=\"#enterprise-adoption\">Enterprise adoption and discovery</a></div>"
+    },
+    {
+      "path": "getting-started.html",
+      "before": "<section id=\"whole-discovery\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>Choose your starting point and complete business scope</h2><p>A greenfield business may start with identity, website and customer acquisition. A partially digitised business can move its records and retire redundant software after validation. A fragmented business may need a complete blueprint across departments.</p><p>Optional assisted discovery covers the entire business: marketing, sales, service, operations, people, finance, external services, data, approvals and reporting. Agree measurable acceptance and the qualified commercial scope before adoption.</p><p><a href=\"product-stack.html\">Explore the full operating model ↗</a></p></section>",
+      "after": "<section id=\"whole-discovery\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>Choose your starting point and complete business scope</h2><p>A greenfield business may start with identity, website and customer acquisition. A partially digitised business can move its records and retire redundant software after validation. A fragmented business may need a complete blueprint across departments.</p><p>Optional assisted discovery covers the entire business: marketing, sales, service, operations, people, finance, external services, data, approvals and reporting. Agree measurable acceptance and the qualified commercial scope before adoption.</p><p><a href=\"product-stack.html\">Explore the full operating model ↗</a></p></section><section id=\"enterprise-adoption\"><div class=\"eyebrow\">ENTERPRISE ROUTE</div><h2>Enterprise adoption and discovery</h2><p>Define the business case, entities, roles, locations, workload, current systems and control requirements. Scope an isolated proof, migration, recovery, acceptance, commercial terms and rollout before any live integration or deployment. Enterprise contracts are individually scoped; no published enterprise price or production SLA exists.</p><p>Corporate supplier development and sponsored founder programmes need separately approved eligibility, consent, tenant boundaries and commercial arrangements.</p><div class=\"cta-row\"><a class=\"btn primary\" href=\"enterprise.html#enterprise-discovery\">Explore enterprise discovery →</a><a class=\"btn ghost\" href=\"contact.html#enterprise-enquiry\">Prepare an enterprise enquiry (preview) →</a></div></section>"
+    },
+    {
+      "path": "contact.html",
+      "before": "Need help with a more complex move?",
+      "after": "Enterprise, migration or partnership discovery."
+    },
+    {
+      "path": "contact.html",
+      "before": "Standard trial setup is a separate, direct path. This page previews optional migration, implementation and partner assistance; it cannot deliver an enquiry yet.",
+      "after": "Standard trial setup is a separate, direct path. Explore enterprise discovery, supplier development, migration or partnership assistance here. This is a non-sending enquiry preview, not an approved discovery engagement."
+    },
+    {
+      "path": "contact.html",
+      "before": "<a class=\"btn primary\" href=\"#request\">Prepare my enquiry →</a>",
+      "after": "<a class=\"btn primary\" href=\"#request\">Prepare my enquiry →</a><a class=\"btn ghost\" href=\"#enterprise-enquiry\">Enterprise &amp; corporate →</a>"
+    },
+    {
+      "path": "contact.html",
+      "before": "<a href=\"#request\">Prepare your enquiry</a><a href=\"#section-1\">",
+      "after": "<a href=\"#enterprise-enquiry\">Enterprise &amp; corporate discovery</a><a href=\"#request\">Prepare your enquiry</a><a href=\"#section-1\">"
+    },
+    {
+      "path": "contact.html",
+      "before": "<div class=\"article\"><section id=\"request\">",
+      "after": "<div class=\"article\"><section id=\"enterprise-enquiry\"><div class=\"eyebrow\">ENTERPRISE &amp; CORPORATE</div><h2>Prepare for a scoped discovery.</h2><p>For direct adoption, consider entities, locations, operational workflows, existing systems, required integrations, governance, workload and the result you need to prove. For supplier development, outplacement or education programmes, consider the intended cohort, eligibility, sponsorship terms and independent business boundaries.</p><p>Use sample details only; do not enter confidential records, credentials or real personal details. Enterprise pricing and service levels are individually scoped after qualification. The form cannot send a request.</p><div class=\"cta-row\"><a class=\"btn primary\" href=\"#request\">Explore the enquiry form →</a><a class=\"btn ghost\" href=\"enterprise.html\">Review enterprise BusinessOS →</a></div></section><section id=\"request\">"
+    },
+    {
+      "path": "contact.html",
+      "before": "<option>Implementation and migration</option><option>Partnership enquiry</option>",
+      "after": "<option>Implementation and migration</option><option>Enterprise discovery</option><option>Enterprise and supplier development</option><option>Outplacement or education partnership</option><option>Partnership enquiry</option>"
+    },
+    {
+      "path": "contact.html",
+      "before": "Outline the sector, customer needs, data and integration constraints, and the kind of delivery relationship you would like to explore.",
+      "after": "Outline the sector, customer needs, data and integration constraints, and the kind of delivery relationship you would like to explore. Corporate sponsored programmes are distinct from direct adoption and require their own approved agreement."
+    },
+    {
+      "path": "telemetry.js",
+      "before": "\"documents-and-approvals.html\",\"experience.html\"",
+      "after": "\"documents-and-approvals.html\",\"enterprise.html\",\"experience.html\""
+    }
+  ]
+}
