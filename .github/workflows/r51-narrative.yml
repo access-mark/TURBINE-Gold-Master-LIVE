@@ -1,4 +1,4 @@
-name: R51 whole-site narrative and regression qualification
+name: R51P1 whole-site narrative, pricing alignment and regression qualification
 on:
   push:
     branches: [r51-no-touch-narrative-reconciliation]
@@ -7,6 +7,29 @@ permissions:
 env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
+  pricing_geometry:
+    name: Pricing card row alignment (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r51-venv/bin/python .github/r51/pricing_alignment.py --engine ${{ matrix.engine }} --output /tmp/r51-pricing
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51p1-pricing-${{ matrix.engine }}
+          path: /tmp/r51-pricing
+          retention-days: 14
   source:
     name: Whole-site narrative, links, SEO and preservation
     runs-on: ubuntu-24.04
