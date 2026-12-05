@@ -1,0 +1,82 @@
+name: R50 standard capacity profiles qualification
+on:
+  push:
+    branches: [r50-standard-capacity-profiles]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  capacity:
+    name: Fixed capacity catalogue and preservation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r50-venv
+          /tmp/r50-venv/bin/pip install playwright==1.65.3
+          /tmp/r50-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r50-venv/bin/python .github/r50/capacity.py --engine ${{ matrix.engine }} --output /tmp/r50-capacity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r50-capacity-${{ matrix.engine }}
+          path: /tmp/r50-capacity
+          retention-days: 14
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r50-venv
+          /tmp/r50-venv/bin/pip install playwright==1.65.3
+          /tmp/r50-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r50-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r50-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r50-geometry-${{ matrix.engine }}
+          path: /tmp/r50-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r50-venv
+          /tmp/r50-venv/bin/pip install playwright==1.65.3
+          /tmp/r50-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r50-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r50-venv/bin/python .github/r46/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r50-axe/node_modules/axe-core/axe.min.js --output /tmp/r50-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r50-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r50-render
+          retention-days: 14
