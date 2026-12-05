@@ -1996,15 +1996,22 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
   font-size: 16px;
   line-height: 1.8;
 }
-.business-day-steps {
+.business-day-steps, .enterprise-adoption-steps {
   list-style: none;
   padding: 0;
-  margin: 0;
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: 12px;
 }
-.business-day-steps li {
+.business-day-steps {
+  margin: 0;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--grid-space);
+}
+.enterprise-adoption-steps {
+  margin: 0 0 var(--grid-space);
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--grid-space);
+}
+.business-day-steps li, .enterprise-adoption-steps li {
   min-width: 0;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -2018,13 +2025,13 @@ main:has(.occupation-directory) .occupation-directory .section-head h2 {
   display: block;
   padding-bottom: 20px;
 }
-.business-day-steps h3 {
+.business-day-steps h3, .enterprise-adoption-steps h3 {
   font-size: 17px;
   line-height: 1.35;
   font-weight: 500;
   margin-bottom: 10px;
 }
-.business-day-steps p {
+.business-day-steps p, .enterprise-adoption-steps p {
   font-size: 13px;
   line-height: 1.75;
   margin: 0;
@@ -2950,6 +2957,21 @@ summary:focus-visible {
 .price-included, .savings-fields {
   background: var(--panel);
 }
+.enterprise-adoption-actions .price-included {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.enterprise-adoption-actions h3 {
+  font-size: var(--heading-focus);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.enterprise-adoption-actions .btn {
+  margin-top: auto;
+  max-width: 100%;
+  white-space: normal;
+}
 .price-capabilities {
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 14px;
@@ -3089,6 +3111,9 @@ summary:focus-visible {
 
 /* Responsive viewport breakpoints (layout and component reflow) */
 @media (min-width: 1500px) {
+  .business-day-steps {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+  }
   .hero-grid {
     gap: clamp(40px,4vw,88px);
   }
@@ -3131,8 +3156,8 @@ summary:focus-visible {
 }
 
 @media (max-width: 1120px) {
-  .business-day-steps {
-    grid-template-columns: repeat(3,minmax(0,1fr));
+  .enterprise-adoption-steps {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
   .business-focus-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -3398,20 +3423,20 @@ summary:focus-visible {
 }
 
 @media (max-width: 580px) {
-  .business-first-layout .business-stage-options,.business-stage-options,.business-day-steps,.business-focus-grid {
+  .business-first-layout .business-stage-options,.business-stage-options,.business-day-steps,.enterprise-adoption-steps,.business-focus-grid {
     grid-template-columns: minmax(0,1fr);
   }
   .business-stage-option {
     padding: 16px 16px 12px;
   }
-  .business-day-steps li {
+  .business-day-steps li, .enterprise-adoption-steps li {
     display: flex;
     gap: 16px;
   }
   .business-step-count {
     padding-bottom: 0;
   }
-  .business-day-steps h3 {
+  .business-day-steps h3, .enterprise-adoption-steps h3 {
     margin-bottom: 5px;
   }
   .business-stage-actions,.business-stage-actions .btn {
