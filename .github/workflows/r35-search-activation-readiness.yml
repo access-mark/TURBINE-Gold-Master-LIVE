@@ -1,0 +1,44 @@
+name: R35 search activation review
+on:
+  push:
+    branches: [r35-search-activation-readiness]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  review-target:
+    name: Seal 91/7 search review target
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r35/search_review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r35-exact-search-review-target
+          path: /tmp/r35-search-review
+          retention-days: 14
+  public-readback:
+    name: R34 deployed source HTTP and TLS identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/r35-live dde5ed022a01e4ab225f0224cabf0483bff784ba
+          python3 /tmp/r35-live/.github/r23/public_http_qualification.py | tee /tmp/r35-public-http.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r35-public-http
+          path: /tmp/r35-public-http.log
+          retention-days: 14
