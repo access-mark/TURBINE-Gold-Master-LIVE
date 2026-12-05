@@ -29,11 +29,20 @@ def main():
                                 links.nth(2).focus();links.nth(2).press("Escape");expect(toggle).to_be_focused();expect(toggle).to_have_attribute("aria-expanded","false");n+=2
                                 toggle.press("Enter")
                             link=links.nth(6);target=link.get_attribute("href");link.focus();link.press("Enter")
-                            expect(p).to_have_url(re.compile(re.escape(target)+"$"));expect(nav.locator("a[aria-current=location]")).to_have_count(1);expect(nav.locator("a[aria-current=location]")).to_have_attribute("href",target);n+=3
+                            expect(p).to_have_url(re.compile(re.escape(target)+"$"))
+                            # Confirm the real destination is in the viewport before touching the compact toggle.
+                            p.wait_for_function("""id=>{const e=document.querySelector(id),r=e.getBoundingClientRect(),header=document.querySelector('.header').getBoundingClientRect();return r.top>=header.bottom-2&&r.top<innerHeight&&r.bottom>header.bottom}""",arg=target,timeout=8000)
+                            p.wait_for_timeout(400)
+                            expect(nav.locator("a[aria-current=location]")).to_have_count(1);expect(nav.locator("a[aria-current=location]")).to_have_attribute("href",target);n+=4
+                            expect(nav.locator(".chapter-position-count")).to_have_text("07 / 15");expect(nav.locator(".chapter-group-active")).to_have_text(re.compile("Run",re.I));n+=2
                             if w<=1120:
                                 expect(toggle).to_have_attribute("aria-expanded","false");expect(p.locator(target)).to_be_focused();n+=2
-                                toggle.click()
-                            expect(nav.locator(".chapter-position-count")).to_have_text("07 / 15");expect(nav.locator(".chapter-group-active")).to_have_text(re.compile("Run",re.I));n+=2
+                                # The compact menu is not sticky on every engine. Returning to the top
+                                # deliberately changes the current section; verify the new state, not stale 07.
+                                p.evaluate("()=>window.scrollTo(0,0)")
+                                expect(nav.locator(".chapter-position-count")).to_have_text("01 / 15")
+                                toggle.click();expect(toggle).to_have_attribute("aria-expanded","true")
+                                expect(nav.locator("a[aria-current=location]")).to_have_attribute("href",links.first.get_attribute("href"));n+=3
                             assert p.evaluate("()=>matchMedia('(prefers-reduced-motion: reduce)').matches"),"motion setting missing"
                             assert p.locator(".chapter-pulse").evaluate("e=>e.getAnimations().length===0"),"pulse in reduced motion";n+=1
                             p.screenshot(path=str(out/(key+"-chapters.png")),animations="disabled")
