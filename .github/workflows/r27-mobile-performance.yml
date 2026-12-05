@@ -5,6 +5,8 @@ on:
       - r27-mobile-performance
 permissions:
   contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   source:
     runs-on: ubuntu-24.04
