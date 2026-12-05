@@ -12,11 +12,26 @@ def require(ok,msg):
 def load(p,origin,path):
     require(qa.ready(p,origin,path),"unstable layout "+path)
 def verify(p,theme,w,axe):
+    # A successful URL assertion only proves navigation committed. Unlike qa.ready,
+    # a clicked destination has not necessarily finished loading its deferred
+    # scripts or web fonts. Qualify the actual destination without reloading it.
+    p.wait_for_load_state("load",timeout=30000)
+    p.wait_for_function("""expected=>(document.documentElement.dataset.theme||'dark')===expected""",arg=theme,timeout=15000)
+    stable=p.evaluate("""async()=>{
+      for(const i of document.images)i.loading='eager';
+      await Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})));
+      await document.fonts.ready;
+      const key=()=>JSON.stringify([document.documentElement.scrollWidth,document.documentElement.scrollHeight,...Array.from(document.querySelectorAll('.header,.head-inner,main,.trial-launch')).map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})]);
+      let last='',same=0;
+      for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,70));const now=key();if(now===last)same++;else same=0;last=now;if(same>=3)return true;}
+      return false;
+    }""")
+    require(stable,"unstable clicked destination "+p.url)
     metrics=p.evaluate(qa.METRICS)
-    require(metrics["theme"]==theme,"theme")
+    require(metrics["theme"]==theme,"theme on "+p.url)
     require(metrics["documentSize"][0]<=w+1,"horizontal overflow")
     require(not metrics["brokenVisibleImages"],"broken image")
-    require(metrics["loadedDMFaces"]>0,"font not loaded")
+    require(metrics["loadedDMFaces"]>0,"font not loaded on "+p.url)
     scan=qa.axe_scan(p,axe)
     require(not scan["violations"],"axe "+json.dumps(scan["violations"]))
     expect(p.locator('meta[name="robots"]')).to_have_attribute("content","noindex, follow")
