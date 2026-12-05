@@ -1,0 +1,129 @@
+name: R34 integrated website release qualification
+on:
+  push:
+    branches:
+      - r34-website-gold
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Integrated source and authority boundary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r34/release_gate.py
+          python3 .github/r22/seo_qualification.py
+          python3 .github/r31/readiness.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r34-source
+          path: /tmp/r34-source.json
+          retention-days: 14
+  performance:
+    name: Actual cold-load comparison ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r34-venv
+          /tmp/r34-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r34-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r34-venv/bin/python .github/r29/performance.py --profile ${{ matrix.profile }} --output /tmp/r34-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r34-performance-${{ matrix.profile }}
+          path: /tmp/r34-performance
+          retention-days: 14
+  parity:
+    name: Strict unaffected-page visual parity ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [{width: 1920, height: 1080}, {width: 390, height: 844}]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r34-venv
+          /tmp/r34-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r34-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r34-venv/bin/python .github/r34/parity.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --output /tmp/r34-parity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r34-parity-${{ matrix.viewport.width }}
+          path: /tmp/r34-parity
+          retention-days: 14
+  render:
+    name: Full render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r34-venv
+          /tmp/r34-venv/bin/pip install playwright==1.65.3
+          /tmp/r34-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r34-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r34-venv/bin/python .github/r24/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r34-axe/node_modules/axe-core/axe.min.js --output /tmp/r34-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r34-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r34-render
+          retention-days: 14
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r34-venv
+          /tmp/r34-venv/bin/pip install playwright==1.65.3
+          /tmp/r34-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r34-venv/bin/python .github/r24/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r34-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r34-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r34-interactions
+          retention-days: 14
