@@ -1,0 +1,59 @@
+name: R24 corrective qualification and original evidence analysis
+on:
+  push:
+    branches:
+      - r24-corrective-qualification
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47452135950
+          pattern: r24-render-*
+          path: /tmp/r24-original
+      - run: python3 .github/r24-corrective/original_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r24-original-accessibility-diagnostic
+          path: /tmp/r24-diagnostic.json
+          retention-days: 14
+  founding-retest:
+    name: Founding retest ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+          - {width: 320, height: 568}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned browser
+        run: |
+          python3 -m venv /tmp/r24-venv
+          /tmp/r24-venv/bin/pip install playwright==1.65.3
+          /tmp/r24-venv/bin/python -m playwright install --with-deps chromium
+      - name: Retest failed cases only
+        run: /tmp/r24-venv/bin/python .github/r24-corrective/founding_retest.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r24-correction
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r24-corrective-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r24-correction
+          retention-days: 14
