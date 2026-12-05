@@ -101,9 +101,23 @@
       toggle.setAttribute('aria-expanded',String(!links.hidden));
       if(!links.hidden)revealCurrentChapter();
     });
+    // R30: do not strand keyboard focus inside the collapsed chapter list.
     links.addEventListener('click',e=>{
-      if(e.target.closest('a')&&window.matchMedia('(max-width:1120px)').matches){
-        links.hidden=true;toggle.setAttribute('aria-expanded','false');
+      const link=e.target.closest('a[href^="#"]');
+      if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!window.matchMedia('(max-width:1120px)').matches)return;
+      const target=document.getElementById(link.hash.slice(1));
+      if(!target)return;
+      links.hidden=true;toggle?.setAttribute('aria-expanded','false');
+      if(!target.hasAttribute('tabindex')){
+        target.setAttribute('tabindex','-1');
+        target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true});
+      }
+      target.focus({preventScroll:true});
+      // Keep the native fragment navigation and history behaviour.
+    });
+    chapterNav.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!links.hidden&&window.matchMedia('(max-width:1120px)').matches){
+        e.preventDefault();links.hidden=true;toggle?.setAttribute('aria-expanded','false');toggle?.focus();
       }
     });
     const chapterLinks=[...links.querySelectorAll('a[href^="#"]')];

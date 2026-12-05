@@ -28,4 +28,6 @@
   close.addEventListener('click',()=>hide(true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide(true)});
   document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))hide()});
+  // Non-modal guide: do not leave an overlay open after keyboard focus leaves it.
+  document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))hide(false)});
 })();
