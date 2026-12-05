@@ -1,0 +1,87 @@
+{
+  "status": "PROPOSED_MEASUREMENT_CONTRACT_NO_LIVE_COLLECTION",
+  "population": "South African organic acquisition; segment by page, query, country, device and consent-eligible cohort",
+  "sources": [
+    {
+      "name": "Google Search Console",
+      "property": "sc-domain:turbine-os.com",
+      "ownership": "UNVERIFIED",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "CTR",
+        "average position",
+        "indexed canonical URL coverage"
+      ],
+      "limitations": "Aggregated search reports; suppressed queries and lag; not individual visitor identity"
+    },
+    {
+      "name": "Bing Webmaster Tools",
+      "ownership": "UNVERIFIED",
+      "metrics": [
+        "clicks",
+        "impressions",
+        "crawl issues",
+        "indexed URLs"
+      ]
+    },
+    {
+      "name": "TURBINE Command and approved acquisition telemetry",
+      "status": "HOLD",
+      "metrics": [
+        "verified prospect",
+        "activated trial",
+        "paid subscription",
+        "retained paying customer"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "organic_landing",
+      "denominator": "eligible organic sessions",
+      "source": "approved privacy-preserving analytics",
+      "live": false
+    },
+    {
+      "name": "evaluation_next_step",
+      "denominator": "eligible organic landing sessions",
+      "source": "approved page interaction telemetry",
+      "live": false
+    },
+    {
+      "name": "verified_interest",
+      "denominator": "eligible organic landing sessions within stated attribution window",
+      "source": "F500 verified receipt",
+      "live": false
+    },
+    {
+      "name": "trial_activated",
+      "denominator": "qualified trial starts",
+      "source": "Command confirmed provisioned tenant",
+      "live": false
+    },
+    {
+      "name": "subscription_paid",
+      "denominator": "eligible activated trial cohort",
+      "source": "Command confirmed first settled subscription",
+      "live": false
+    },
+    {
+      "name": "retained_paid",
+      "denominator": "eligible paid cohort at specified cohort age",
+      "source": "Command subscription state",
+      "live": false
+    }
+  ],
+  "rules": [
+    "No preview actions counted as submissions, trial activations or revenue",
+    "No personal data in search analytics, page URLs or public GitHub evidence",
+    "Separate clicks from sessions and unique businesses",
+    "Exclude synthetic, duplicate, staff and unverified events",
+    "No ranking, search volume, conversion or revenue forecast represented as measured",
+    "Establish baselines before defining improvement targets",
+    "Report source, denominator, date range, completeness and attribution window",
+    "Privacy, consent, retention and data access requirements must be approved before enabling telemetry"
+  ]
+}
