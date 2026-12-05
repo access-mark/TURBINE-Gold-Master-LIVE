@@ -37,8 +37,7 @@ jobs:
           persist-credentials: false
       - run: |
           set -euo pipefail
-          mkdir /tmp/r31-live-baseline
-          git archive cf6ce18dcd75da8473affcd289a69dc5c8d35222 | tar -x -C /tmp/r31-live-baseline
+          git worktree add --detach /tmp/r31-live-baseline cf6ce18dcd75da8473affcd289a69dc5c8d35222
           python3 /tmp/r31-live-baseline/.github/r23/public_http_qualification.py | tee /tmp/r31-public-http.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
