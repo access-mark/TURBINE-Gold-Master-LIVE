@@ -1,0 +1,30 @@
+name: R33 commercial launch readiness
+on:
+  push:
+    branches: [r33-commercial-launch-readiness, r34-website-gold]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  synthetic-client:
+    name: Fail-closed and synthetic registration contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r31/readiness.py
+          python3 -m venv /tmp/r33-venv
+          /tmp/r33-venv/bin/pip install playwright==1.65.3
+          /tmp/r33-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r33-venv/bin/python .github/r33/commercial.py --output /tmp/r33-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r33-synthetic-commercial
+          path: /tmp/r33-evidence
+          retention-days: 14

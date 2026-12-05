@@ -1,0 +1,43 @@
+{
+  "status": "HOLD_LIVE_COMMERCIAL_ACTIVATION",
+  "scope": "Synthetic web client qualification only",
+  "registration": {
+    "enabled": false,
+    "apiBase": "",
+    "privacyNoticeVersion": "",
+    "expectedStatus": "verified authorised service status and privacy notice version",
+    "receipt": "202 verification_pending is not an allocation, account or subscription",
+    "backendGate": "F500-01 separately accepted service, email verification, deduplication/idempotency, rate limiting, audit, abuse controls, recovery and security"
+  },
+  "crm": {
+    "status": "NOT_CONNECTED",
+    "gate": "Authorised tenant-scoped verified-prospect receipt; durable outbox, consent purpose, retention and deduplication proof; no raw form data in public telemetry"
+  },
+  "consent": {
+    "status": "HOLD",
+    "gate": "Approved privacy notice and purpose, consent evidence, withdrawal and subject-rights process, authorised processor and retention"
+  },
+  "analytics": {
+    "status": "LOCAL_PREVIEW_ONLY",
+    "gate": "Separately approved adapter, consent, data minimisation and verified no personal data"
+  },
+  "trial": {
+    "status": "HOLD",
+    "gate": "CP12 and Command production gates, identity and tenant provisioning, entitlement and recovery qualification"
+  },
+  "authority": {
+    "registration": "NOT_GRANTED",
+    "indexing": "NOT_GRANTED",
+    "analytics": "NOT_GRANTED",
+    "trial": "NOT_GRANTED",
+    "billing": "NOT_GRANTED"
+  },
+  "releaseEvidence": [
+    "Accepted F500-01 and independent security",
+    "Approved service endpoint and privacy version with private credential reference",
+    "Qualified identity and verification delivery",
+    "Tenant-scoped CRM/outbox readback, replay and deletion",
+    "Authorised analytics and commercial/operational approval",
+    "Explicit exact-source Founder activation directive"
+  ]
+}
