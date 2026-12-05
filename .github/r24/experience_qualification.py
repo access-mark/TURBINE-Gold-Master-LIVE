@@ -33,7 +33,7 @@ def make_context(browser,origin,w,h,theme,js=True,font=True):
             r.continue_();return
         blocked.append({"method":r.request.method,"host":u.hostname,"path":u.path});r.abort()
     c.route("**/*",route)
-    c.add_init_script("try{localStorage.setItem('turbine-theme',"+json.dumps(theme)+")}catch(e){}")
+    c.add_init_script("try{if(localStorage.getItem('turbine-theme')===null)localStorage.setItem('turbine-theme',"+json.dumps(theme)+")}catch(e){}")
     def attach(p):
         p.on("pageerror",lambda e:errors.append(str(e)))
         def response(r):
