@@ -1,0 +1,50 @@
+{
+  "baseline": "22cc798e2f26e387a2b520c2d2469642a55349ba",
+  "edits": [
+    {
+      "path": "privacy.html",
+      "before": "This page explains the intended handling of information submitted through this preview. It is not a substitute for a reviewed production privacy notice.",
+      "after": "This page explains the handling of information on the current non-submitting preview. It is not a substitute for the approved production privacy notice required before registration opens."
+    },
+    {
+      "path": "privacy.html",
+      "before": "The review enquiry form performs local validation only. It does not open a mail draft, deliver an enquiry or create a trial. Information entered into it is not sent by the form.",
+      "after": "The contact and trial forms validate sample details locally. The Founding 500 registration fields are disabled. None of these forms sends an enquiry, creates an account or accepts a registration in this preview. Use sample details, not real personal information."
+    },
+    {
+      "path": "privacy.html",
+      "before": "Before public lead collection, publish the approved controller identity, contact details, purposes, legal bases, recipients, retention periods, data-subject rights and applicable cross-border transfer disclosures.",
+      "after": "Before public lead collection, approve and publish the responsible party's identity and contact details, processing purposes and lawful basis, recipients, retention, rights and applicable cross-border disclosures. The approved notice must cover verification, interest-list communications, withdrawal, complaints and eligibility, including safeguards for children. Marketing permission must be assessed separately."
+    },
+    {
+      "path": "privacy.html",
+      "before": "The website uses local browser storage only for the selected visual theme. The review includes local, in-memory telemetry that does not transmit events to an external analytics service. No advertising tracker or external analytics adapter is connected. The site also loads its typeface from Google Fonts.",
+      "after": "The website code uses local storage for the selected theme and in-memory preview telemetry without an external analytics adapter. Hosting and Google Fonts requests may expose ordinary connection information to their respective providers. Browser autofill and other browser-managed data are outside TURBINE's form controls. No advertising tracker is connected."
+    },
+    {
+      "path": "privacy.html",
+      "before": "Final controller identity, retention, cross-border treatment and contact routes require legal approval.",
+      "after": "Final responsible-party identity, retention, cross-border treatment, eligibility and contact routes require legal approval."
+    },
+    {
+      "path": "terms.html",
+      "before": "Descriptions explain intended product scope and qualified evidence where stated. They do not constitute a guarantee that every feature is presently available.",
+      "after": "Descriptions explain intended product scope and qualified evidence where stated. Screenshots show development interfaces with sample data. No feature availability, income, employment, business success or funding is guaranteed."
+    },
+    {
+      "path": "terms.html",
+      "before": "The website does not accept payments, create binding subscription orders or activate BusinessOS tenants.",
+      "after": "This preview does not accept payments, registrations, beta applications or binding subscription orders, or activate BusinessOS tenants. Prices, discounts, capacity, founding benefits and dates are proposals pending final approval. Interest registration, when separately opened, will not reserve a place or establish a subscription."
+    },
+    {
+      "path": "terms.html",
+      "before": "Security certifications, uptime commitments, regulatory suitability and service levels must be established through approved contracts and independent qualification, not inferred from this preview.",
+      "after": "Security certifications, uptime commitments, regulatory suitability and service levels must be established through approved contracts and independent qualification, not inferred from this preview. These informational statements do not purport to exclude rights under applicable law."
+    },
+    {
+      "path": "contact.html",
+      "before": "This review form checks your details locally. No enquiry destination is connected, and the form does not send data, open an email draft or create a trial account.",
+      "after": "Use sample details only. This review form checks them locally. No enquiry destination is connected, and the form does not send data, open an email draft or create a trial account."
+    }
+  ]
+}
