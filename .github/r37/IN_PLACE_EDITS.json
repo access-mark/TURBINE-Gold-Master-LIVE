@@ -1,0 +1,118 @@
+{
+  "baseline": "57ee4212ca03b31ba7472ce440fdd0c74e21030d",
+  "scope": "In-place canonical rule edits only; 2 existing selectors corrected, no new CSS blocks",
+  "edits": [
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-registration-hero-note",
+      "selectorAfter": ".f500 .f500-registration-hero-note",
+      "before": ".f500-registration-hero-note {\n  font-size: .82rem;\n  color: #c4d3df;\n  line-height: 1.55;\n  margin: 11px 0 0;\n}",
+      "after": ".f500 .f500-registration-hero-note {\n  font-size: .82rem;\n  color: var(--f-muted);\n  line-height: 1.55;\n  margin: 12px 0 0;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-registration-hero-note",
+      "selectorAfter": ".f500 .f500-registration-hero-note",
+      "before": "  .f500-registration-hero-note {\n    font-size: .78rem;\n  }",
+      "after": "  .f500 .f500-registration-hero-note {\n    font-size: .78rem;\n  }"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-exec-product",
+      "selectorAfter": ".f500-exec-product",
+      "before": ".f500-exec-product {\n  margin: 0;\n  position: relative;\n  border: 1px solid #537383;\n  border-radius: 12px;\n  background: #0b1b29;\n  overflow: hidden;\n  box-shadow: 0 24px 50px #0007,0 0 0 4px #38546933;\n  z-index: 1;\n}",
+      "after": ".f500-exec-product {\n  margin: 0;\n  position: relative;\n  border: 1px solid #537383;\n  border-radius: 12px;\n  background: #0b1b29;\n  overflow: hidden;\n  box-shadow: 0 4px 12px #0004,0 27px 54px #0008,0 0 0 4px #38546933;\n  z-index: 1;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-exec-emblem",
+      "selectorAfter": ".f500-exec-emblem",
+      "before": ".f500-exec-emblem {\n  position: absolute;\n  z-index: 2;\n  width: 30%;\n  right: 0;\n  bottom: 0;\n  margin: 0;\n  border: 1px solid #a18b5c;\n  border-radius: 10px;\n  background: #101d28;\n  overflow: hidden;\n  box-shadow: 0 12px 30px #0008;\n  pointer-events: none;\n}",
+      "after": ".f500-exec-emblem {\n  position: absolute;\n  z-index: 2;\n  width: 30%;\n  right: 0;\n  bottom: 0;\n  margin: 0;\n  border: 1px solid #a18b5c;\n  border-radius: 10px;\n  background: #101d28;\n  overflow: hidden;\n  box-shadow: 0 3px 8px #0004,0 16px 32px #0008;\n  pointer-events: none;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-mini-waves a.f500-exec-wave",
+      "selectorAfter": ".f500 .f500-mini-waves a.f500-exec-wave",
+      "before": ".f500 .f500-mini-waves a.f500-exec-wave {\n  position: relative;\n  isolation: isolate;\n  display: grid;\n  grid-template-columns: 29px minmax(0,1fr);\n  gap: 3px 10px;\n  align-items: center;\n  border: 1px solid var(--wave-rim);\n  border-radius: 9px;\n  padding: 12px 12px;\n  background: radial-gradient(ellipse at 0% 0%,var(--wave-tint),transparent 80%),linear-gradient(145deg,#1b3040,#0d1d2a);\n  box-shadow: inset 0 1px 0 #e0e6ed12,0 7px 18px #0003;\n  min-height: 92px;\n  text-decoration: none;\n}",
+      "after": ".f500 .f500-mini-waves a.f500-exec-wave {\n  position: relative;\n  isolation: isolate;\n  display: grid;\n  grid-template-columns: 29px minmax(0,1fr);\n  gap: 3px 10px;\n  align-items: center;\n  border: 1px solid var(--wave-rim);\n  border-radius: 9px;\n  padding: 12px 12px;\n  background: radial-gradient(ellipse at 0% 0%,var(--wave-tint),transparent 80%),linear-gradient(145deg,#1b3040,#0d1d2a);\n  box-shadow: inset 0 1px 0 #e0e6ed12,0 3px 8px #0003,0 12px 25px #0004;\n  min-height: 92px;\n  text-decoration: none;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-mini-waves a.f500-exec-wave:first-child",
+      "selectorAfter": ".f500 .f500-mini-waves a.f500-exec-wave:first-child",
+      "before": ".f500 .f500-mini-waves a.f500-exec-wave:first-child {\n  border-color: #d5b36b;\n  box-shadow: inset 0 1px 0 #ebd29c40,0 0 22px #bf97501c;\n}",
+      "after": ".f500 .f500-mini-waves a.f500-exec-wave:first-child {\n  border-color: #d5b36b;\n  box-shadow: inset 0 1px 0 #ebd29c40,0 0 22px #bf97501c,0 12px 25px #0004;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-kit-art,.f500-art-panel",
+      "selectorAfter": ".f500 .f500-kit-art,.f500-art-panel",
+      "before": ".f500 .f500-kit-art,.f500-art-panel {\n  border: 1px solid #52606a;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 18px 36px #0005;\n  margin: 0;\n  background: #0b1721;\n}",
+      "after": ".f500 .f500-kit-art,.f500-art-panel {\n  border: 1px solid #52606a;\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 3px 10px #0003,0 20px 42px #0006;\n  margin: 0;\n  background: #0b1721;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-final-layout .f500-art-panel",
+      "selectorAfter": ".f500 .f500-final-layout .f500-art-panel",
+      "before": ".f500 .f500-final-layout .f500-art-panel {\n  box-shadow: 0 10px 30px #0003;\n}",
+      "after": ".f500 .f500-final-layout .f500-art-panel {\n  box-shadow: 0 3px 8px #0002,0 14px 32px #0004;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-panel",
+      "selectorAfter": ".f500 .f500-panel",
+      "before": ".f500 .f500-panel {\n  border: 1px solid var(--f-line);\n  border-radius: 10px;\n  padding: clamp(17px,2vw,30px);\n  background: linear-gradient(140deg,#22394a,#0f2230 68%,#0d1b27);\n  border-color: #405464;\n  box-shadow: inset 0 1px 0 #9db7c41a,0 9px 23px #0002;\n}",
+      "after": ".f500 .f500-panel {\n  border: 1px solid var(--f-line);\n  border-radius: 10px;\n  padding: clamp(17px,2vw,30px);\n  background: linear-gradient(140deg,#22394a,#0f2230 68%,#0d1b27);\n  border-color: #405464;\n  box-shadow: inset 0 1px 0 #9db7c41a,0 3px 9px #0003,0 14px 30px #0004;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-reg-panel",
+      "selectorAfter": ".f500 .f500-reg-panel",
+      "before": ".f500 .f500-reg-panel {\n  padding: clamp(18px,3.3vw,36px);\n  border-color: #a98b566b;\n  background: linear-gradient(145deg,#1a3344,#102331 60%,#0c1c28);\n  box-shadow: 0 18px 46px #0004,inset 0 1px 0 #edce8b30;\n  min-width: 0;\n}",
+      "after": ".f500 .f500-reg-panel {\n  padding: clamp(18px,3.3vw,36px);\n  border-color: #a98b566b;\n  background: linear-gradient(145deg,#1a3344,#102331 60%,#0c1c28);\n  box-shadow: 0 4px 12px #0004,0 22px 48px #0006,inset 0 1px 0 #edce8b30;\n  min-width: 0;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500 .f500-quote",
+      "selectorAfter": ".f500 .f500-quote",
+      "before": ".f500 .f500-quote {\n  background: radial-gradient(ellipse at 100% 0,#52401e66,transparent 65%),#102034;\n  border: 1px solid #bd9959;\n  border-radius: 10px;\n  padding: clamp(20px,3vw,34px);\n  box-shadow: 0 15px 36px #0004,inset 0 1px 0 #f2d18d35;\n}",
+      "after": ".f500 .f500-quote {\n  background: radial-gradient(ellipse at 100% 0,#52401e66,transparent 65%),#102034;\n  border: 1px solid #bd9959;\n  border-radius: 10px;\n  padding: clamp(20px,3vw,34px);\n  box-shadow: 0 4px 10px #0003,0 20px 40px #0005,inset 0 1px 0 #f2d18d35;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-exec-hero .f500-headline .f500-product-em",
+      "selectorAfter": ".f500-exec-hero .f500-headline .f500-product-em",
+      "before": ".f500-exec-hero .f500-headline .f500-product-em {\n  font-weight: 500;\n  letter-spacing: inherit;\n  background: none;\n  color: #86d7e6;\n  -webkit-text-fill-color: currentColor;\n  filter: none;\n}",
+      "after": ".f500-exec-hero .f500-headline .f500-product-em {\n  font-weight: 500;\n  letter-spacing: inherit;\n  background: none;\n  color: #86d7e6;\n  -webkit-text-fill-color: currentColor;\n  filter: none;\n  text-shadow: 0 2px 3px #0004,0 6px 16px #0003;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-exec-hero .f500-tagline",
+      "selectorAfter": ".f500-exec-hero .f500-tagline",
+      "before": ".f500-exec-hero .f500-tagline {\n  font-size: clamp(1.15rem,1.85vw,1.82rem);\n  line-height: 1.2;\n  font-weight: 600;\n  color: #f1d18a;\n  margin: 0 0 13px;\n  letter-spacing: -.025em;\n}",
+      "after": ".f500-exec-hero .f500-tagline {\n  font-size: clamp(1.15rem,1.85vw,1.82rem);\n  line-height: 1.2;\n  font-weight: 600;\n  color: #f1d18a;\n  margin: 0 0 13px;\n  letter-spacing: -.025em;\n  text-shadow: 0 2px 4px #0004;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "selectorBefore": ".f500-exec-facts strong",
+      "selectorAfter": ".f500-exec-facts strong",
+      "before": ".f500-exec-facts strong {\n  color: #f1d18a;\n  font-size: clamp(1.65rem,2.7vw,2.6rem);\n  font-weight: 600;\n  line-height: 1.03;\n  letter-spacing: -.04em;\n  font-variant-numeric: tabular-nums;\n}",
+      "after": ".f500-exec-facts strong {\n  color: #f1d18a;\n  font-size: clamp(1.65rem,2.7vw,2.6rem);\n  font-weight: 600;\n  line-height: 1.03;\n  letter-spacing: -.04em;\n  font-variant-numeric: tabular-nums;\n  text-shadow: 0 2px 4px #0004;\n}"
+    },
+    {
+      "path": "styles.css",
+      "selectorBefore": ".screen",
+      "selectorAfter": ".screen",
+      "before": ".screen {\n  background: var(--panel);\n  border: 1px solid var(--line);\n  min-width: 0;\n  margin: 0;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: 0 14px 40px #0003;\n}",
+      "after": ".screen {\n  background: var(--panel);\n  border: 1px solid var(--line);\n  min-width: 0;\n  margin: 0;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: 0 3px 10px #0003,0 18px 40px #0004;\n}"
+    },
+    {
+      "path": "styles.css",
+      "selectorBefore": "html[data-theme=light] .screen",
+      "selectorAfter": "html[data-theme=light] .screen",
+      "before": "html[data-theme=light] .screen {\n  box-shadow: 0 12px 30px #1427401a;\n}",
+      "after": "html[data-theme=light] .screen {\n  box-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;\n}"
+    }
+  ]
+}
