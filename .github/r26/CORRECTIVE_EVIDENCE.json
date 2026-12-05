@@ -1,0 +1,154 @@
+{
+  "disposition": "CORRECTIVE_HARNESS_ONLY",
+  "originalRun": 47454544920,
+  "originalCommit": "be18df8e0287f78e39071a6cc5f88a166d08899e",
+  "failedJobs": [
+    145464556488,
+    145464556742
+  ],
+  "rootCause": "The stylesheet matcher excluded root-relative /styles.css in 404.html. Both jobs failed during scratch candidate construction before navigation.",
+  "correction": "Accept the three existing URL forms; require exactly one matching declaration in head and resolve its actual destination to the same shared stylesheet. Preserve source body and indexing holds. Emit a full 98-page preflight receipt.",
+  "representativeSourceTests": [
+    {
+      "p": "404.html",
+      "matches": 1,
+      "href": "/styles.css",
+      "resolved": "/styles.css",
+      "passed": true
+    },
+    {
+      "p": "index.html",
+      "matches": 1,
+      "href": "styles.css",
+      "resolved": "/styles.css",
+      "passed": true
+    },
+    {
+      "p": "roles/accountant.html",
+      "matches": 1,
+      "href": "../styles.css",
+      "resolved": "/styles.css",
+      "passed": true
+    }
+  ],
+  "previousEvidence": {
+    "successfulJobs": 9,
+    "assetExperimentComplete": true,
+    "assetExperiment": [
+      {
+        "path": "assets/logo-dark-transparent.webp",
+        "dimensions": [
+          716,
+          248
+        ],
+        "originalBytes": 92316,
+        "candidateBytes": 92320,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": false,
+        "eligibleForReview": false,
+        "originalSha256": "a3f9e6fb795c633ebe00095b04237191f31da6d0622ab87ab3ad20b2f78a9236",
+        "candidateSha256": "af48c26e191919fa491f46eb1af6ad34f946a4df68d74172e072192e3a20fada",
+        "decodedPixelSha256": "0b3ee55f520bdd6c216a0eade7753129c756eb7769306224e3fbe09cae3754e3"
+      },
+      {
+        "path": "assets/logo-light-transparent.webp",
+        "dimensions": [
+          1382,
+          392
+        ],
+        "originalBytes": 206698,
+        "candidateBytes": 206784,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": false,
+        "eligibleForReview": false,
+        "originalSha256": "d585d5ee83e3fae84734aa369de11f26dbc13d581fb176f362ebde892ac79ab9",
+        "candidateSha256": "7460717f001f38a3dda1a8a3a67fa23218c68744f8bbba7013149155bc9e4e74",
+        "decodedPixelSha256": "f233f9facc6f7d631b35c23e2237d057113e534a4d8b8811e480434af2370bb7"
+      },
+      {
+        "path": "assets/logo.webp",
+        "dimensions": [
+          716,
+          248
+        ],
+        "originalBytes": 66940,
+        "candidateBytes": 66944,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": false,
+        "eligibleForReview": false,
+        "originalSha256": "e0a558f4d900ed55b79c0329dae1c2b61fe15dd03fcd6f46d1e7b9d98e11a36f",
+        "candidateSha256": "347ab4393f10f5d0c3b3f0df1a16f291388aa1992b0f57bdd4a5fc2452c7a5a9",
+        "decodedPixelSha256": "4e6fa5a1642bcacd8cade03068e5c4d7a23c1b5836a5d0684f147d96c1b85a90"
+      },
+      {
+        "path": "assets/today-dark.webp",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "originalBytes": 135492,
+        "candidateBytes": 136074,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": false,
+        "eligibleForReview": false,
+        "originalSha256": "9101d0d6043ca255c1f47e6e9535751596f6cbd6941eabd05641f608ef467798",
+        "candidateSha256": "58057e6623917ced5ba6a74ddbde5bd30ee65a350fbdfe4e1e957b9baeb11230",
+        "decodedPixelSha256": "36443385c0f4cb657c81b00b5380e9fde2ba50dc96e330f2e0c51ed3576a0616"
+      },
+      {
+        "path": "assets/today-light.webp",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "originalBytes": 109854,
+        "candidateBytes": 110464,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": false,
+        "eligibleForReview": false,
+        "originalSha256": "e47178a5afe81155a7d10a4b20c88c56d58c89b43f0eb4dd0016c0104441a43a",
+        "candidateSha256": "b34ef8d32ddf50b2440dc59cf98fca71dc3c166a63906736f256aba6d0f139fb",
+        "decodedPixelSha256": "1bae97117369ad9da5579428a487106a56ba66093f723fdfb220e1e262b3f337"
+      },
+      {
+        "path": "assets/flow.webp",
+        "dimensions": [
+          2048,
+          1021
+        ],
+        "originalBytes": 419254,
+        "candidateBytes": 419094,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": true,
+        "eligibleForReview": true,
+        "originalSha256": "d522533792fb8408a22fdd15c121645b4c1e7cb6c582914a41b00e8eaf918872",
+        "candidateSha256": "52dbb6930e7395b9593201157efd3217c96d1d61e798c5f24acd78fa0fa62272",
+        "decodedPixelSha256": "7bc5f71b08f0b63d108e16e03cf64068858f04010136f9152c127e5e0ffaa03a"
+      },
+      {
+        "path": "assets/quotation.webp",
+        "dimensions": [
+          2048,
+          1021
+        ],
+        "originalBytes": 240564,
+        "candidateBytes": 239952,
+        "exactDecodedPixels": true,
+        "preservedMetadata": true,
+        "smaller": true,
+        "eligibleForReview": true,
+        "originalSha256": "fa0664dbd374de90929c30be5e633bab0755ed7b29cc2e1804995bf23fa48100",
+        "candidateSha256": "b434fd2e357af7c6c0d6aab5325c8b5a4485d3a48224c372b1fe17ef28e662cb",
+        "decodedPixelSha256": "4856848fa07b24c15d2f14c4d617c31377b1e07eba815caa7f80fcb427136a42"
+      }
+    ],
+    "assetDecision": "Keep all original images. The two smaller exact-pixel encodings save only 772 bytes combined; the other five candidates are larger. No replacement justified."
+  },
+  "scope": "No HTML/CSS/JS/assets or live settings modified. All original failure logs and successful checks remain available. Existing branch push triggers normal requalification."
+}

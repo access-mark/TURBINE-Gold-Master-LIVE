@@ -32,11 +32,10 @@ jobs:
           python3 -m venv /tmp/r26-venv
           /tmp/r26-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
           /tmp/r26-venv/bin/python -m playwright install --with-deps chromium
-      - name: Compare cold load and inspect exact asset candidates
+      - name: Compare cold load (asset evidence preserved)
         run: |
-          flags=()
-          if [ "${{ matrix.profile }}" = desktop ]; then flags+=(--assets); fi
-          /tmp/r26-venv/bin/python .github/r26/performance_lab.py --profile ${{ matrix.profile }} --output /tmp/r26-evidence "${flags[@]}"
+          # The completed lossless asset experiment is preserved in CORRECTIVE_EVIDENCE.json.
+          /tmp/r26-venv/bin/python .github/r26/performance_lab.py --profile ${{ matrix.profile }} --output /tmp/r26-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

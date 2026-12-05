@@ -70,12 +70,22 @@ def create_font_candidate(stage):
         require(FONT_LINK not in old,"existing font link")
         require(old.count(b'<meta content="noindex, follow" name="robots"/>')==1,"indexing hold missing")
         n=old.replace(PRE1,b"",1).replace(PRE2,b"",1)
-        pat=rb'<link href="(?:\.\./)?styles\.css" rel="stylesheet"/>'
-        require(len(re.findall(pat,n))==1,"shared stylesheet missing "+str(p))
-        n=re.sub(pat,lambda m:PRE1+PRE2+FONT_LINK+m.group(0),n,count=1)
+        # Preserve each existing URL form, including the root-relative 404 page.
+        pat=rb'<link href="((?:\.\./|/)?styles\.css)" rel="stylesheet"/>'
+        head,sep,body=n.partition(b"</head>")
+        require(sep==b"</head>","missing head boundary "+str(p))
+        matches=list(re.finditer(pat,head))
+        require(len(matches)==1,"shared stylesheet missing or ambiguous "+str(p))
+        href=matches[0].group(1).decode("ascii")
+        target=stage/href.lstrip("/") if href.startswith("/") else p.parent/href
+        require(target.resolve()==css.resolve(),"shared stylesheet does not resolve to root styles.css: "+str(p))
+        head=re.sub(pat,lambda m:PRE1+PRE2+FONT_LINK+m.group(0),head,count=1)
+        require(head.count(PRE1)==1 and head.count(PRE2)==1 and head.count(FONT_LINK)==1,"font declarations not unique "+str(p))
+        n=head+sep+body
         require(n.split(b"</head>",1)[1]==old.split(b"</head>",1)[1],"body changed")
         p.write_bytes(n)
     require(b"enabled:false" in (stage/"founding-registration.js").read_bytes(),"registration hold missing")
+    print("R26_FONT_PREFLIGHT "+json.dumps({"pages":len(pages),"stylesResolved":len(pages),"bodyPreserved":len(pages),"noindexPreserved":len(pages),"scratchOnly":True}),flush=True)
     return len(pages)
 
 class Handler(http.server.SimpleHTTPRequestHandler):
