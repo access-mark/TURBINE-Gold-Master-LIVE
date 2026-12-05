@@ -1,0 +1,47 @@
+name: R31 search readiness and indexing rehearsal
+on:
+  push:
+    branches: [r31-search-readiness, r34-website-gold]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r22/seo_qualification.py
+      - run: python3 .github/r23/indexing_rehearsal.py
+      - run: python3 .github/r31/readiness.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r31-admission-evidence
+          path: |
+            /tmp/r31-search-admission.json
+            /tmp/r23-index-rehearsal-evidence.json
+          retention-days: 14
+  public-baseline:
+    name: Current deployed baseline HTTP and TLS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git worktree add --detach /tmp/r31-live-baseline cf6ce18dcd75da8473affcd289a69dc5c8d35222
+          python3 /tmp/r31-live-baseline/.github/r23/public_http_qualification.py | tee /tmp/r31-public-http.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r31-public-http-evidence
+          path: /tmp/r31-public-http.log
+          retention-days: 14

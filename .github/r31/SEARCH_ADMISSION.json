@@ -1,0 +1,21 @@
+{
+  "status": "TECHNICAL_READINESS_ONLY",
+  "domain": "turbine-os.com",
+  "googleProperty": "sc-domain:turbine-os.com",
+  "googleOwnership": "UNVERIFIED",
+  "bingOwnership": "UNVERIFIED",
+  "ownershipCheck": "Connected GSC Wizard account returned subscription_required; no property ownership inferred. Direct verification in official consoles remains required.",
+  "indexingAuthority": "NOT_GRANTED",
+  "proposedIndexable": 91,
+  "held": 7,
+  "productionSitemapSubmission": false,
+  "paidAdvertising": false,
+  "liveAnalytics": false,
+  "requiredEvidence": [
+    "Verified owner or authorised delegated account in each official console",
+    "Exact final accepted commit and live domain/source identity",
+    "Founder authorisation naming the 91 approved URLs and 7 held paths",
+    "Separate atomic indexing/sitemap release and post-deployment validation"
+  ],
+  "measurement": ".github/r23/GROWTH_MEASUREMENT_CONTRACT.json"
+}

@@ -1,0 +1,34 @@
+name: R32 conversion journey excellence
+on:
+  push:
+    branches: [r32-conversion-journeys, r34-website-gold]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  conversion:
+    name: Capacity-to-offer journeys ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [{width: 1920, height: 1080}, {width: 390, height: 844}]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --check founding-500.js
+          python3 .github/r22/seo_qualification.py
+          python3 -m venv /tmp/r32-venv
+          /tmp/r32-venv/bin/pip install playwright==1.65.3
+          /tmp/r32-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r32-venv/bin/python .github/r32/conversion.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --output /tmp/r32-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r32-${{ matrix.viewport.width }}
+          path: /tmp/r32-evidence
+          retention-days: 14
