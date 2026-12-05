@@ -1,0 +1,125 @@
+name: R27 font delivery and responsive-image qualification
+on:
+  push:
+    branches:
+      - r27-mobile-performance
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r22/seo_qualification.py
+      - run: python3 .github/r27/font_source_proof.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r27-font-proof
+          path: /tmp/r27-font-proof.json
+          retention-days: 14
+  font-render:
+    name: Font render and accessibility ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r27-venv
+          /tmp/r27-venv/bin/pip install playwright==1.65.3
+          /tmp/r27-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r27-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r27-venv/bin/python .github/r24/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r27-axe/node_modules/axe-core/axe.min.js --output /tmp/r27-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r27-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r27-render
+          retention-days: 7
+  parity:
+    name: Settled visual parity ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r27-venv
+          /tmp/r27-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r27-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r27-venv/bin/python .github/r27/visual_parity.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --output /tmp/r27-parity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r27-parity-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r27-parity
+          retention-days: 7
+  image-experiment:
+    name: Scratch image comparison ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r27-venv
+          /tmp/r27-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r27-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r27-venv/bin/python .github/r27/responsive_image_lab.py --profile ${{ matrix.profile }} --output /tmp/r27-images
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r27-images-${{ matrix.profile }}
+          path: /tmp/r27-images
+          retention-days: 14
+
+  preload-measurement:
+    name: Preload-only cold load ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r27p1-venv
+          /tmp/r27p1-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r27p1-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r27p1-venv/bin/python .github/r27/preload_performance.py --profile ${{ matrix.profile }} --output /tmp/r27p1-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r27p1-preload-${{ matrix.profile }}
+          path: /tmp/r27p1-performance
+          retention-days: 14
