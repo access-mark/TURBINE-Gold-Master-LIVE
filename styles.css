@@ -2444,7 +2444,7 @@ main [id], .article section, section[id] {
   margin: 0;
   padding: 10px;
   border-radius: 12px;
-  box-shadow: 0 14px 40px #0003;
+  box-shadow: 0 3px 10px #0003,0 18px 40px #0004;
 }
 .screen img {
   display: block;
@@ -2459,7 +2459,7 @@ main [id], .article section, section[id] {
   padding: 10px 3px 2px;
 }
 html[data-theme=light] .screen {
-  box-shadow: 0 12px 30px #1427401a;
+  box-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;
 }
 .hero-grid > .screen,.split > .screen {
   width: 100%;

@@ -1,0 +1,128 @@
+name: R37 clean CSS visual polish qualification
+on:
+  push:
+    branches: [r37-visual-polish]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Canonical CSS rule integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r37/source_proof.py
+          python3 .github/r22/seo_qualification.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r37-source
+          path: /tmp/r37-source.json
+          retention-days: 14
+  visual:
+    name: Before and after clean CSS ${{ matrix.engine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r37-venv
+          /tmp/r37-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r37-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r37-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r37-venv/bin/python .github/r37/visual.py --engine ${{ matrix.engine }} --axe /tmp/r37-axe/node_modules/axe-core/axe.min.js --output /tmp/r37-visual
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r37-visual-${{ matrix.engine }}
+          path: /tmp/r37-visual
+          retention-days: 14
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r37-venv
+          /tmp/r37-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r37-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r37-venv/bin/python .github/r37/performance.py --profile ${{ matrix.profile }} --output /tmp/r37-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r37-performance-${{ matrix.profile }}
+          path: /tmp/r37-performance
+          retention-days: 14
+  render:
+    name: Full render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r37-venv
+          /tmp/r37-venv/bin/pip install playwright==1.65.3
+          /tmp/r37-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r37-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r37-venv/bin/python .github/r24/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r37-axe/node_modules/axe-core/axe.min.js --output /tmp/r37-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r37-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r37-render
+          retention-days: 14
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r37-venv
+          /tmp/r37-venv/bin/pip install playwright==1.65.3
+          /tmp/r37-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r37-venv/bin/python .github/r24/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r37-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r37-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r37-interactions
+          retention-days: 14
