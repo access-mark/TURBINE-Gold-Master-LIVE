@@ -1,0 +1,30 @@
+{
+  "baseline": "52acd21ee4d9f9c137bdd9f98f001078275d12e4",
+  "tree": "b2f45f6803ad9b1b7a00894483ee212a2e69c169",
+  "status": "PROPOSED_QUALIFICATION_ONLY",
+  "largestKnownAssets": {
+    "flowPng": 851476,
+    "occupationsDataJson": 578122,
+    "quotationPng": 572633,
+    "occupationDataJs": 421549,
+    "flowWebp": 419254,
+    "lightLogoWebp": 206698,
+    "darkLogoWebp": 92316,
+    "sharedCss": 77503,
+    "foundingCss": 50195
+  },
+  "performance": {
+    "pages": 8,
+    "profiles": 2,
+    "repeats": 3,
+    "variants": 2,
+    "loads": 96
+  },
+  "responsive": {
+    "remainingViewports": 8,
+    "states": 1568,
+    "sampledAxeScans": 128,
+    "sampledScreenshots": 128
+  },
+  "hold": "NO PRODUCTION OPTIMISATION UNTIL MEASURED COMPARISON AND REVIEW"
+}

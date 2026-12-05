@@ -1,0 +1,79 @@
+name: R26 performance excellence and post-remediation verification
+on:
+  push:
+    branches:
+      - r26-performance-excellence
+permissions:
+  contents: read
+jobs:
+  live-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 .github/r22/seo_qualification.py
+      - run: python3 .github/r23/public_http_qualification.py
+  performance:
+    name: Performance comparison ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned laboratory dependencies
+        run: |
+          python3 -m venv /tmp/r26-venv
+          /tmp/r26-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r26-venv/bin/python -m playwright install --with-deps chromium
+      - name: Compare cold load (asset evidence preserved)
+        run: |
+          # The completed lossless asset experiment is preserved in CORRECTIVE_EVIDENCE.json.
+          /tmp/r26-venv/bin/python .github/r26/performance_lab.py --profile ${{ matrix.profile }} --output /tmp/r26-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r26-performance-${{ matrix.profile }}
+          path: /tmp/r26-evidence
+          retention-days: 14
+  responsive:
+    name: Post-R25 render ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        viewport:
+          - {width: 2560, height: 1440}
+          - {width: 1440, height: 900}
+          - {width: 1280, height: 720}
+          - {width: 1024, height: 768}
+          - {width: 768, height: 1024}
+          - {width: 430, height: 932}
+          - {width: 360, height: 800}
+          - {width: 320, height: 568}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned rendering dependencies
+        run: |
+          python3 -m venv /tmp/r26-venv
+          /tmp/r26-venv/bin/pip install playwright==1.65.3
+          /tmp/r26-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r26-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - name: Close remaining viewport coverage
+        run: /tmp/r26-venv/bin/python .github/r24/experience_qualification.py --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r26-axe/node_modules/axe-core/axe.min.js --output /tmp/r26-render-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r26-responsive-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r26-render-evidence
+          retention-days: 7
