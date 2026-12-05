@@ -17,22 +17,56 @@ def capture(pw,engine,origin,path,w,h,theme,out,key,inputs,axe):
         seen={};font_issues=[];c.route(v.FONT_URL,inputs.handler(seen,font_issues));p=c.new_page()
         stable=v.qa.ready(p,origin,path)
         p.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
-        p.screenshot(animations="disabled");p.wait_for_timeout(250)
+        # Fixed, source-symmetric warm-up. Full-page paint exercises off-screen
+        # layers; return to the original viewport before the two measured frames.
+        # No retry-to-match, image masks, rasterisation flags or tolerance.
+        warm=p.screenshot(full_page=True,animations="disabled",timeout=30000)
+        p.evaluate("()=>window.scrollTo(0,0)")
+        p.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+        warm_view=p.screenshot(animations="disabled",timeout=30000)
+        p.wait_for_timeout(750)
         m=p.evaluate(INSPECT) if path=="founding-500.html" else None
         metrics=p.evaluate(v.qa.METRICS);layout=v.layout_hash(p)
-        img=p.screenshot(path=str(out/(key+"-viewport.png")),animations="disabled")
-        p.wait_for_timeout(250);repeat=p.screenshot(animations="disabled")
-        layout_stable=layout==v.layout_hash(p)
+        dest=out/(key+"-viewport.png")
+        img=p.screenshot(path=str(dest),animations="disabled",timeout=30000)
+        p.wait_for_timeout(500)
+        layout_b=v.layout_hash(p)
+        repeat=p.screenshot(animations="disabled",timeout=30000)
+        layout_c=v.layout_hash(p)
+        layout_stable=layout==layout_b==layout_c
+        pixel_stable=img==repeat
+        pixel_diagnostics=None
+        if not pixel_stable:
+            repeat_path=out/(key+"-unstable-viewport.png");repeat_path.write_bytes(repeat)
+            pixel_diagnostics=v.pixel_diagnostics(dest,repeat_path)
+        if warm_view!=img:(out/(key+"-warmup-viewport.png")).write_bytes(warm_view)
+        panel_stable=True;panel_hashes=[];panel_diagnostics=None
         if path=="founding-500.html":
-            p.locator(".f500-reg-panel").screenshot(path=str(out/(key+"-registration.png")),animations="disabled",timeout=30000)
+            loc=p.locator(".f500-reg-panel")
+            loc.scroll_into_view_if_needed(timeout=30000)
+            loc.screenshot(animations="disabled",timeout=30000)
+            p.wait_for_timeout(500)
+            panel_path=out/(key+"-registration.png")
+            panel=loc.screenshot(path=str(panel_path),animations="disabled",timeout=30000)
+            p.wait_for_timeout(500)
+            panel_repeat=loc.screenshot(animations="disabled",timeout=30000)
+            panel_hashes=[sha256(x).hexdigest() for x in (panel,panel_repeat)]
+            panel_stable=panel==panel_repeat
+            if not panel_stable:
+                repeat_panel=out/(key+"-unstable-registration.png");repeat_panel.write_bytes(panel_repeat)
+                panel_diagnostics=v.pixel_diagnostics(panel_path,repeat_panel)
         scan=v.qa.axe_scan(p,axe) if axe else None
-        return {"metrics":m,"stable":stable and layout_stable and img==repeat,"layout":layout,"screenshot":sha256(img).hexdigest(),"fontInputs":seen,"fontsLoaded":metrics["loadedDMFaces"],"issues":errors+blocked+bad+font+font_issues,"axe":scan,"overflow":metrics["documentSize"][0]-w}
+        return {"metrics":m,"stable":stable and layout_stable and pixel_stable and panel_stable,"readyStable":stable,"layoutStable":layout_stable,"pixelStable":pixel_stable,"panelStable":panel_stable,"layout":layout,"layoutSamples":[layout,layout_b,layout_c],"screenshot":sha256(img).hexdigest(),"screenshotSamples":[sha256(img).hexdigest(),sha256(repeat).hexdigest()],"warmupHashes":[sha256(warm).hexdigest(),sha256(warm_view).hexdigest()],"panelHashes":panel_hashes,"pixelDiagnostics":pixel_diagnostics,"panelDiagnostics":panel_diagnostics,"fontInputs":seen,"fontsLoaded":metrics["loadedDMFaces"],"issues":errors+blocked+bad+font+font_issues,"axe":scan,"overflow":metrics["documentSize"][0]-w}
     finally:
         if c is not None:c.close()
         browser.close()
 def compare(b,c,path):
     issues=[]
-    if not(b["stable"] and c["stable"] and b["fontsLoaded"]>0 and c["fontsLoaded"]>0 and b["fontInputs"] and b["fontInputs"]==c["fontInputs"]):issues.append("font or screenshot stability")
+    if not(b["fontsLoaded"]>0 and c["fontsLoaded"]>0 and b["fontInputs"] and b["fontInputs"]==c["fontInputs"]):issues.append("font input identity")
+    for name,d in (("baseline",b),("candidate",c)):
+        for k in ("readyStable","layoutStable","pixelStable","panelStable"):
+            if not d[k]:issues.append([name,k,d.get("pixelDiagnostics") if k=="pixelStable" else d.get("panelDiagnostics") if k=="panelStable" else None])
+        if not d["stable"]:issues.append([name,"capture not stable"])
     if b["issues"] or c["issues"]:issues.append(["browser issues",b["issues"],c["issues"]])
     if c["overflow"]>1:issues.append("horizontal overflow")
     if c["axe"] and c["axe"]["violations"]:issues.append(["axe violations",c["axe"]["violations"]])
@@ -65,10 +99,22 @@ def main():
                 try:
                     b=capture(pw,args.engine,old,path,w,h,theme,out,key+"-before",inputs,None);inputs.locked=True
                     c=capture(pw,args.engine,new,path,w,h,theme,out,key+"-after",inputs,args.axe)
-                    issues=compare(b,c,path);row={"page":path,"profile":profile,"theme":theme,"before":b,"after":c,"issues":issues,"pass":not issues}
+                    issues=compare(b,c,path)
+                    row={"page":path,"profile":profile,"theme":theme,"before":b,"after":c}
+                    # Fixed independent repeats of the exact failed R39 case.
+                    # Every capture is mandatory; never select a passing sample.
+                    if args.engine=="webkit" and path=="founding-500.html" and profile=="desktop" and theme=="light":
+                        cr=capture(pw,args.engine,new,path,w,h,theme,out,key+"-after-independent",inputs,None)
+                        br=capture(pw,args.engine,old,path,w,h,theme,out,key+"-before-independent",inputs,None)
+                        row.update({"beforeIndependent":br,"afterIndependent":cr})
+                        issues.extend([["independent comparison",x] for x in compare(br,cr,path)])
+                        for name,first,again in (("baseline",b,br),("candidate",c,cr)):
+                            for k in ("layout","screenshot","panelHashes","metrics","fontInputs"):
+                                if first[k]!=again[k]:issues.append([name,"independent repeat mismatch",k])
+                    row.update({"issues":issues,"pass":not issues})
                 except Exception as e:row={"page":path,"profile":profile,"theme":theme,"issues":[str(e)],"pass":False}
                 rows.append(row);m=row.get("after",{}).get("metrics") or {};print("R39_PAIR "+json.dumps({"page":path,"profile":profile,"theme":theme,"top":m.get("gapTop"),"bottom":m.get("gapBottom"),"issues":row["issues"],"pass":row["pass"]}),flush=True)
-    report={"engine":args.engine,"source":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"expected":len(cases),"passed":sum(r["pass"] for r in rows),"spacingPairs":sum(r["pass"] and r["page"]=="founding-500.html" for r in rows),"rows":rows}
+    report={"engine":args.engine,"source":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"expected":len(cases),"passed":sum(r["pass"] for r in rows),"spacingPairs":sum(r["pass"] and r["page"]=="founding-500.html" for r in rows),"independentRepeatPairs":sum("beforeIndependent" in r and r["pass"] for r in rows),"rows":rows}
     (out/"review.json").write_text(json.dumps(report,indent=2)+"\n");print("R39_VISUAL_RESULT "+json.dumps({k:v for k,v in report.items() if k!="rows"}),flush=True)
     if report["passed"]!=len(cases):raise SystemExit(1)
 if __name__=="__main__":main()
