@@ -1,0 +1,15 @@
+{
+  "baseline": "5d7826a8af71f2f3ae17843cef69dbe719bd90f2",
+  "stylesheet": "founding-500.css",
+  "edits": [
+    {
+      "before": ".f500-reg-message {\n  border-left: 2px solid #d3ad60;\n  background: #d9b76c0c;\n  padding: 10px 12px;\n  font-size: .86rem;\n  line-height: 1.5;\n  color: #d9e4ee;\n  margin: 15px 0 0;\n  overflow-wrap: anywhere;\n}",
+      "after": ".f500 .f500-reg-message {\n  border-left: 2px solid #d3ad60;\n  background: #d9b76c0c;\n  padding: 10px 12px;\n  font-size: .86rem;\n  line-height: 1.5;\n  color: var(--f-muted);\n  margin: 12px 0 0;\n  overflow-wrap: anywhere;\n}"
+    },
+    {
+      "before": ".f500-reg-footnote {\n  margin: 12px 0 0;\n}",
+      "after": ".f500 .f500-reg-footnote {\n  margin: 12px 0 0;\n}"
+    }
+  ],
+  "scope": "Two existing rules, equal-or-higher specificity than paragraph reset; preserve effective muted text colour, 12px spacing each side of message"
+}

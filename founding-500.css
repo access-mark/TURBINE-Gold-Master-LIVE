@@ -2524,18 +2524,18 @@ html[data-theme=light] .header .nav > a.f500-nav-link:hover,html[data-theme=ligh
   box-shadow: none;
 }
 
-.f500-reg-message {
+.f500 .f500-reg-message {
   border-left: 2px solid #d3ad60;
   background: #d9b76c0c;
   padding: 10px 12px;
   font-size: .86rem;
   line-height: 1.5;
-  color: #d9e4ee;
-  margin: 15px 0 0;
+  color: var(--f-muted);
+  margin: 12px 0 0;
   overflow-wrap: anywhere;
 }
 
-.f500-reg-footnote {
+.f500 .f500-reg-footnote {
   margin: 12px 0 0;
 }
 
