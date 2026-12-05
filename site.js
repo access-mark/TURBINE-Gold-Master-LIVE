@@ -99,6 +99,7 @@
     toggle?.addEventListener('click',()=>{
       links.hidden=!links.hidden;
       toggle.setAttribute('aria-expanded',String(!links.hidden));
+      if(!links.hidden)revealCurrentChapter();
     });
     links.addEventListener('click',e=>{
       if(e.target.closest('a')&&window.matchMedia('(max-width:1120px)').matches){
@@ -109,8 +110,21 @@
     const sections=chapterLinks.map(a=>document.getElementById(a.hash.slice(1)));
     // R27: enhance only the existing chapter navigation, without altering links.
     let chapterPositionCount=null, chapterPositionFill=null;
+    let chapterPulse=null, chapterPulseAnimation=null, chapterActiveIndex=-1;
+    const chapterGroups=[...links.querySelectorAll('.chapter-group-label')];
+    const chapterGroupByLink=new Map();
+    let chapterGroup=null;
+    for(const child of links.children){
+      if(child.matches('.chapter-group-label'))chapterGroup=child;
+      else if(child.matches('a[href^="#"]'))chapterGroupByLink.set(child,chapterGroup);
+    }
     if(chapterNav.matches('nav.aside[data-chapters]')&&chapterLinks.length){
       chapterNav.classList.add('chapter-neural');
+      chapterNav.classList.toggle('chapter-long',chapterLinks.length>=10);
+      chapterPulse=document.createElement('span');
+      chapterPulse.className='chapter-pulse';
+      chapterPulse.setAttribute('aria-hidden','true');
+      links.append(chapterPulse);
       // Use chapter-specific glyphs only for the six known Difference-page links.
       const differenceHashes=['#section-1','#section-2','#section-3','#section-4','#section-5','#growth-first'];
       const differenceGlyphs=[
@@ -169,6 +183,66 @@
         chapterPositionFill.style.setProperty('--chapter-position',String((index+1)/total));
       }
     }
+    // R28: keep focus visible and animate only genuine changes of section.
+    function revealCurrentChapter(){
+      const selected=chapterLinks[chapterActiveIndex];
+      if(!selected||links.hidden||!links.clientHeight)return;
+      const focused=document.activeElement;
+      if(focused&&links.contains(focused)&&focused!==selected)return;
+      const lr=links.getBoundingClientRect(), ar=selected.getBoundingClientRect();
+      const clearance=8;
+      if(ar.height+2*clearance>links.clientHeight||ar.top<lr.top+clearance){
+        links.scrollTop+=ar.top-lr.top-clearance;
+      }else if(ar.bottom>lr.bottom-clearance){
+        links.scrollTop+=ar.bottom-lr.bottom+clearance;
+      }
+    }
+    function runChapterPulse(previous,selected){
+      if(chapterPulseAnimation){chapterPulseAnimation.cancel();chapterPulseAnimation=null}
+      if(!chapterPulse||!previous||!selected||links.hidden||!links.clientHeight||
+         typeof chapterPulse.animate!=='function'||
+         window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches)return;
+      const lr=links.getBoundingClientRect();
+      const scrollTop=links.scrollTop;
+      const midpoint=element=>{
+        const r=element.getBoundingClientRect();
+        return scrollTop+r.top-lr.top+r.height/2;
+      };
+      const target=midpoint(selected);
+      if(target<scrollTop||target>scrollTop+links.clientHeight)return;
+      const maxTop=Math.max(0,links.scrollHeight-22);
+      const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+      const start=clamp(clamp(midpoint(previous),scrollTop,scrollTop+links.clientHeight)-11,0,maxTop);
+      const end=clamp(target-11,0,maxTop);
+      if(Math.abs(start-end)<2)return;
+      const translate=value=>'translateY('+value+'px)';
+      chapterPulseAnimation=chapterPulse.animate([
+        {transform:translate(start),opacity:0},
+        {transform:translate(start),opacity:.8,offset:.12},
+        {transform:translate(end),opacity:1,offset:.78},
+        {transform:translate(end),opacity:0}
+      ],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)'});
+    }
+    function applyChapterState(index,reveal=false){
+      const selected=chapterLinks[index];
+      if(!selected)return;
+      const previousIndex=chapterActiveIndex;
+      const changed=index!==previousIndex;
+      if(changed){
+        chapterLinks.forEach((a,i)=>{
+          if(i===index)a.setAttribute('aria-current','location');
+          else a.removeAttribute('aria-current');
+          a.classList.toggle('chapter-before-current',i<index);
+        });
+        const activeGroup=chapterGroupByLink.get(selected);
+        chapterGroups.forEach(group=>group.classList.toggle('chapter-group-active',group===activeGroup));
+        chapterActiveIndex=index;
+        updateChapterPosition(index);
+      }
+      if((changed&&!wasCompact)||reveal)revealCurrentChapter();
+      if(changed&&previousIndex>=0)runChapterPulse(chapterLinks[previousIndex],selected);
+    }
+    let revealAfterResize=false;
     let scheduled=false;
     function updateCurrentChapter(){
       scheduled=false;
@@ -182,32 +256,18 @@
         const element=sections[i];
         if(element&&element.getBoundingClientRect().top<=offset)current=i;
       }
-      const previous=links.querySelector('[aria-current=location]');
-      chapterLinks.forEach((a,i)=>{
-        if(i===current)a.setAttribute('aria-current','location');
-        else a.removeAttribute('aria-current');
-      });
-      updateChapterPosition(current);
-      const selected=chapterLinks[current];
-      if(selected&&selected!==previous&&!wasCompact){
-        const lr=links.getBoundingClientRect(),ar=selected.getBoundingClientRect();
-        if(ar.top<lr.top)links.scrollTop-=lr.top-ar.top+8;
-        else if(ar.bottom>lr.bottom)links.scrollTop+=ar.bottom-lr.bottom+8;
-      }
+      applyChapterState(current,revealAfterResize);
+      revealAfterResize=false;
     }
     const scheduleChapter=()=>{
       if(!scheduled){scheduled=true;window.requestAnimationFrame(updateCurrentChapter)}
     };
     chapterLinks.forEach((a,i)=>a.addEventListener('click',()=>{
-      chapterLinks.forEach((other,j)=>{
-        if(i===j)other.setAttribute('aria-current','location');
-        else other.removeAttribute('aria-current');
-      });
-      updateChapterPosition(i);
+      applyChapterState(i);
       window.setTimeout(scheduleChapter,300);
     }));
     window.addEventListener('scroll',scheduleChapter,{passive:true});
-    window.addEventListener('resize',scheduleChapter,{passive:true});
+    window.addEventListener('resize',()=>{revealAfterResize=true;scheduleChapter()},{passive:true});
     window.addEventListener('hashchange',scheduleChapter);
     updateCurrentChapter();
   }
