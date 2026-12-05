@@ -1,0 +1,1264 @@
+{
+  "schema": 1,
+  "designation": "WEBSITE_GOLD_TECHNICAL_PREVIEW_CANDIDATE",
+  "baseline": "52f5d328ef89be1d263205b65781d2934c9e084a",
+  "baselineTree": "19d54cf78a4dd8cba19397a5198348be4fe0114c",
+  "branchCountBefore": 25,
+  "branches": [
+    {
+      "branch": "r20-no-touch-seo-visual-excellence",
+      "head": "015f00df86aae210b5fd34d52f256f0a78c8af26",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r20-phase2-complete-seo-clean-css",
+      "head": "10a569d896043acc40f9c850676d7fb217dae996",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r20-phase3-visual-qualification",
+      "head": "9dc39b38dbe0cb583e42f15159752c5d83dae5b3",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r21-organic-acquisition-conversion",
+      "head": "b7e772ffee54dd5bf946982c60bf992e8202230b",
+      "disposition": "ARCHIVE_ONLY_RECONCILED_BY_SECOND_PARENT"
+    },
+    {
+      "branch": "r22-search-authority-launch-readiness",
+      "head": "ab4766bdcc223bd2b0642abbd173390edb12fe48",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r23-search-launch-rehearsal",
+      "head": "837c124dc36d356f22c96b563d8d4609d4b41a6f",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r24-corrective-qualification",
+      "head": "e817946eca3db898481a604d90ca8361cd17b812",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r24-rendered-experience-qualification",
+      "head": "0d05eaafb4f9e8a0a2a116361af956b5a67115bc",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r25-accessibility-remediation",
+      "head": "5a828c9e2b60c3e0c6cbe2156691e47b3decaba8",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r26-performance-excellence",
+      "head": "a7bfdf3f0dc7cfef8e8971696080f44b24e53446",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r27-mobile-performance",
+      "head": "41a4f65831b9b7f5cb3b1f34169306fbbf6ac6cc",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r27-neural-chapter-navigation",
+      "head": "f99293010ec7ec51ce3f3662c533be8cd77acd72",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r28-neural-navigation-optimisation",
+      "head": "3e682aeaebb0450ccc633b480ebef9a208ace2ab",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r29-asset-materialisation",
+      "head": "44eeead2d556ed11c6ab44c60677fae6bfdd1d68",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r29-responsive-image-delivery",
+      "head": "135973d30901245e0fed3385c6594c49c8f9fc3a",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r30-34-review-base",
+      "head": "cf6ce18dcd75da8473affcd289a69dc5c8d35222",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r30-interaction-excellence",
+      "head": "3ec55c3ee8e496a3eb5c9b6444847ed79055ec24",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r31-search-readiness",
+      "head": "d7de93e12e7903551793246179faac7420560e45",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r32-conversion-journeys",
+      "head": "8001e531a6fa797e041bd35a75498fa786d7e90a",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r33-commercial-launch-readiness",
+      "head": "43210a42d0ba0886e05cbede88a17c16445bd863",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r34-website-gold",
+      "head": "c48ec94b25f157bb47c78f25a384423e54206098",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r35-search-activation-readiness",
+      "head": "598dbd922b9b359ffb2fda20afcf0066941d9ee7",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r36-founding500-campaign-readiness",
+      "head": "7552dab01210c92672d3e863604b2bb36eb04d57",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    },
+    {
+      "branch": "r37-visual-polish",
+      "head": "07b44b1434bc611d9b547f5dc7ced26cc5ba1276",
+      "disposition": "ANCESTOR_OF_BASELINE"
+    }
+  ],
+  "archiveCommit": "b7e772ffee54dd5bf946982c60bf992e8202230b",
+  "archivedFiles": [
+    {
+      "original": ".github/r21/CHECKPOINT.md",
+      "archive": ".github/r38/archive/r21/CHECKPOINT.md",
+      "blob": "1d073d32de9fd86b890222617e98bab8c4c0c3a4",
+      "mode": "100644",
+      "bytes": 1349
+    },
+    {
+      "original": ".github/r21/source_qualification.py",
+      "archive": ".github/r38/archive/r21/source_qualification.py",
+      "blob": "16ed6b21071d8d1240748ee1cd8288d1d4a35746",
+      "mode": "100644",
+      "bytes": 3064
+    },
+    {
+      "original": ".github/r21/visual_qualification.py",
+      "archive": ".github/r38/archive/r21/visual_qualification.py",
+      "blob": "ac79d895118ea018b898bf4b0bd653423dc8fa44",
+      "mode": "100644",
+      "bytes": 8773
+    },
+    {
+      "original": ".github/workflows/r21-qualification.yml",
+      "archive": ".github/r38/archive/r21/r21-qualification.yml",
+      "blob": "f4e0ce90748b60928cf528c697112c2115465a54",
+      "mode": "100644",
+      "bytes": 1756
+    }
+  ],
+  "publicFiles": [
+    {
+      "path": ".nojekyll",
+      "mode": "100644",
+      "blob": "d3f5a12faa99758192ecc4ed3fc22c9249232e86",
+      "bytes": 2,
+      "served": false
+    },
+    {
+      "path": "404.html",
+      "mode": "100644",
+      "blob": "c562b14e8c78d6305dfc7e9845b6e32b0e6ed585",
+      "bytes": 14736,
+      "served": true
+    },
+    {
+      "path": "about.html",
+      "mode": "100644",
+      "blob": "e19c121ddda1becd482c0ca5cbddea029dbbf06f",
+      "bytes": 17690,
+      "served": true
+    },
+    {
+      "path": "accessibility.html",
+      "mode": "100644",
+      "blob": "cde602e28fb1eb3cf196378476b50dfd1b301f1c",
+      "bytes": 15917,
+      "served": true
+    },
+    {
+      "path": "adoption.html",
+      "mode": "100644",
+      "blob": "a8bd2be4061913f4a612dbe3c2d7f6bfb35854ad",
+      "bytes": 20080,
+      "served": true
+    },
+    {
+      "path": "assets-and-field-service.html",
+      "mode": "100644",
+      "blob": "d2e2754b3e9ce1362b41f421f4189648e35d75cb",
+      "bytes": 18591,
+      "served": true
+    },
+    {
+      "path": "assets/flow-mobile.png",
+      "mode": "100644",
+      "blob": "60179c73bdb42c87920c58704ede95fb10053b95",
+      "bytes": 73621,
+      "served": true
+    },
+    {
+      "path": "assets/flow-mobile.webp",
+      "mode": "100644",
+      "blob": "16638c5f34165336de4b04a0ba365e23de37d5aa",
+      "bytes": 64846,
+      "served": true
+    },
+    {
+      "path": "assets/flow.png",
+      "mode": "100644",
+      "blob": "0f1b2dea8c87e689bb797fd4e0862d9cf809f147",
+      "bytes": 851476,
+      "served": true
+    },
+    {
+      "path": "assets/flow.webp",
+      "mode": "100644",
+      "blob": "9a2b9c1e7660f6cfba5c23069d4178d16a484570",
+      "bytes": 419254,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-architecture.webp",
+      "mode": "100644",
+      "blob": "14b17dc006d81d47201db9aea121f74cba8cb5ca",
+      "bytes": 36664,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-detail-card.webp",
+      "mode": "100644",
+      "blob": "deb8658db1266919d6ae8d3600c7fe259cb06690",
+      "bytes": 12976,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-detail-certificate.webp",
+      "mode": "100644",
+      "blob": "7f63df437b9ea8e0ad02c986165f1ebe874951c7",
+      "bytes": 19406,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-detail-coin.webp",
+      "mode": "100644",
+      "blob": "ebab418d4a05c33f83b92c34ad756f903b8c3ecf",
+      "bytes": 14026,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-detail-notebook.webp",
+      "mode": "100644",
+      "blob": "ff98b2d38f2e17dfa1a4f91596676cb8263b88eb",
+      "bytes": 33432,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-emblem.webp",
+      "mode": "100644",
+      "blob": "31e5e245a2a4df776860e541dc85e70668fc0ffb",
+      "bytes": 54164,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-kit-render.webp",
+      "mode": "100644",
+      "blob": "1b1e12c8b6f2d88b75dae5749af81c38ff10092e",
+      "bytes": 86944,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-kit.svg",
+      "mode": "100644",
+      "blob": "d4dabdea49a42f5701deb3f8244e24b74d6f160b",
+      "bytes": 6573,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-social.png",
+      "mode": "100644",
+      "blob": "b759c39f85b7d442c68eec870873c79e4c48d30f",
+      "bytes": 411481,
+      "served": true
+    },
+    {
+      "path": "assets/founding-500-wall-render.webp",
+      "mode": "100644",
+      "blob": "19a5e60a2d6451240ff389f9d84453f54977733f",
+      "bytes": 89324,
+      "served": true
+    },
+    {
+      "path": "assets/logo-dark-transparent-r29-360.webp",
+      "mode": "100644",
+      "blob": "6bc703e133c5fd41a0e46c7214b2d5ed0aadbcb9",
+      "bytes": 32996,
+      "served": true
+    },
+    {
+      "path": "assets/logo-dark-transparent.png",
+      "mode": "100644",
+      "blob": "0f69917d1ecbc8e46ba6fcbcc808be3b904c52c0",
+      "bytes": 120802,
+      "served": true
+    },
+    {
+      "path": "assets/logo-dark-transparent.webp",
+      "mode": "100644",
+      "blob": "b66f052885ee019e4cd242865df64f8226c80937",
+      "bytes": 92316,
+      "served": true
+    },
+    {
+      "path": "assets/logo-light-transparent-r29-360.webp",
+      "mode": "100644",
+      "blob": "84db5be049a0a205390ea32930af26e77739a26c",
+      "bytes": 29824,
+      "served": true
+    },
+    {
+      "path": "assets/logo-light-transparent.png",
+      "mode": "100644",
+      "blob": "2bb208c0d82ae7f04f215b1cdc6ea9f1e622612e",
+      "bytes": 273453,
+      "served": true
+    },
+    {
+      "path": "assets/logo-light-transparent.webp",
+      "mode": "100644",
+      "blob": "11dc39d11bbddfe92187942adb962485adeeca40",
+      "bytes": 206698,
+      "served": true
+    },
+    {
+      "path": "assets/logo.png",
+      "mode": "100644",
+      "blob": "13b7fba25a2b66983a67b9ad7e2e56da3ab43379",
+      "bytes": 93126,
+      "served": true
+    },
+    {
+      "path": "assets/logo.webp",
+      "mode": "100644",
+      "blob": "9ff99fc1b02b16f6b5b01032acca31f480c5dad4",
+      "bytes": 66940,
+      "served": true
+    },
+    {
+      "path": "assets/mobile-dark.png",
+      "mode": "100644",
+      "blob": "a025564297620d88c696cef6b1e4390825207a84",
+      "bytes": 75936,
+      "served": true
+    },
+    {
+      "path": "assets/mobile-dark.webp",
+      "mode": "100644",
+      "blob": "51577ad4f67b7d32ceb8ca74b77631a1dff30cb4",
+      "bytes": 52814,
+      "served": true
+    },
+    {
+      "path": "assets/mobile-light.png",
+      "mode": "100644",
+      "blob": "fe3d18c3d1bca94eeca09fab67c13d9ad5f083a8",
+      "bytes": 77398,
+      "served": true
+    },
+    {
+      "path": "assets/mobile-light.webp",
+      "mode": "100644",
+      "blob": "909f138ac3e2106ac18fee736e28c84a9c72126c",
+      "bytes": 54658,
+      "served": true
+    },
+    {
+      "path": "assets/quotation.png",
+      "mode": "100644",
+      "blob": "4cb2a208abe238082fe3a9ee76078143582552ce",
+      "bytes": 572633,
+      "served": true
+    },
+    {
+      "path": "assets/quotation.webp",
+      "mode": "100644",
+      "blob": "d27987ac937be1d7c9ae9fd2d4ad9d412e006d70",
+      "bytes": 240564,
+      "served": true
+    },
+    {
+      "path": "assets/today-dark-r29-720.webp",
+      "mode": "100644",
+      "blob": "aef7033d456f320f40779c08eef095a4facb9172",
+      "bytes": 104474,
+      "served": true
+    },
+    {
+      "path": "assets/today-dark.png",
+      "mode": "100644",
+      "blob": "cf90b87cdce37465fb90269510599ec1af505ac4",
+      "bytes": 224542,
+      "served": true
+    },
+    {
+      "path": "assets/today-dark.webp",
+      "mode": "100644",
+      "blob": "db1a85d3cca75e99d7d4ab86c8f48ab935e72473",
+      "bytes": 135492,
+      "served": true
+    },
+    {
+      "path": "assets/today-light.png",
+      "mode": "100644",
+      "blob": "a63b599281ebebc1046357dd7ff372f4a5c76196",
+      "bytes": 169149,
+      "served": true
+    },
+    {
+      "path": "assets/today-light.webp",
+      "mode": "100644",
+      "blob": "f32ecf9c26aa9733d2a55fb33ea46d83ac80fea2",
+      "bytes": 109854,
+      "served": true
+    },
+    {
+      "path": "business-foundation.html",
+      "mode": "100644",
+      "blob": "a691c40bcc3b7066045d3605e4f1618649e630e1",
+      "bytes": 18591,
+      "served": true
+    },
+    {
+      "path": "business-intelligence.html",
+      "mode": "100644",
+      "blob": "a154b945c956392fddc005de00816465e9c24c8c",
+      "bytes": 18609,
+      "served": true
+    },
+    {
+      "path": "business-journey.js",
+      "mode": "100644",
+      "blob": "23a705e825cc6f4aa9d2df247741ee2bbcb6314c",
+      "bytes": 8325,
+      "served": true
+    },
+    {
+      "path": "business-types.html",
+      "mode": "100644",
+      "blob": "f2f64b31885fffb73437f28c3fd48fa5eca87827",
+      "bytes": 35821,
+      "served": true
+    },
+    {
+      "path": "capabilities.html",
+      "mode": "100644",
+      "blob": "f5b44e1c60d369ad7348b19873ef868057307aa2",
+      "bytes": 66697,
+      "served": true
+    },
+    {
+      "path": "CNAME",
+      "mode": "100644",
+      "blob": "499aa0564ee77b69b1ab8926cc942479c642f451",
+      "bytes": 18,
+      "served": false
+    },
+    {
+      "path": "command.html",
+      "mode": "100644",
+      "blob": "1754a8f6154fc11356a0eb2dfed8e6b33a697fc5",
+      "bytes": 21286,
+      "served": true
+    },
+    {
+      "path": "commerce-and-orders.html",
+      "mode": "100644",
+      "blob": "9f06d497a251e80e46fb8143c2d1d3a1576fe561",
+      "bytes": 18580,
+      "served": true
+    },
+    {
+      "path": "commercial-adoption.html",
+      "mode": "100644",
+      "blob": "bea97a409a99e2a0f900bec249d86c80752528d4",
+      "bytes": 19400,
+      "served": true
+    },
+    {
+      "path": "contact.html",
+      "mode": "100644",
+      "blob": "c460f1a6c7ebb29e6178510db224321c8a07966c",
+      "bytes": 18911,
+      "served": true
+    },
+    {
+      "path": "customer-communications.html",
+      "mode": "100644",
+      "blob": "41d2301b7a7f8c0711dfa6cf0952cac0868709ca",
+      "bytes": 20197,
+      "served": true
+    },
+    {
+      "path": "customer-service.html",
+      "mode": "100644",
+      "blob": "f630fb7e97b9b1c0957eaa2e43def9fbb0a0f3c0",
+      "bytes": 18693,
+      "served": true
+    },
+    {
+      "path": "digital-advertising.html",
+      "mode": "100644",
+      "blob": "13032dbfe14a79cd3f4c8e01248df7ffbcc25638",
+      "bytes": 19543,
+      "served": true
+    },
+    {
+      "path": "documents-and-approvals.html",
+      "mode": "100644",
+      "blob": "e3b92dc58c680696d265595dfea5e0be37ab8313",
+      "bytes": 18507,
+      "served": true
+    },
+    {
+      "path": "experience.html",
+      "mode": "100644",
+      "blob": "2077945b44216b78ffd612e3dc90c09d8e8b116f",
+      "bytes": 20867,
+      "served": true
+    },
+    {
+      "path": "faq.html",
+      "mode": "100644",
+      "blob": "1acf7784d1f1f0db885afeff58f33bef877fb901",
+      "bytes": 21253,
+      "served": true
+    },
+    {
+      "path": "finance-and-banking.html",
+      "mode": "100644",
+      "blob": "8b4e403240b8ae5ec95eed764c95ef65a836ecf7",
+      "bytes": 20584,
+      "served": true
+    },
+    {
+      "path": "founding-500.css",
+      "mode": "100644",
+      "blob": "f1e87287719308b20c89b613b8e34caf1dfba8bd",
+      "bytes": 50479,
+      "served": true
+    },
+    {
+      "path": "founding-500.html",
+      "mode": "100644",
+      "blob": "02807d7f0035bf2d5714fcf7d04d5bf877455347",
+      "bytes": 65348,
+      "served": true
+    },
+    {
+      "path": "founding-500.js",
+      "mode": "100644",
+      "blob": "42c98d89e6aa2e8e61b1be3a0e7b7a885cd45ea4",
+      "bytes": 1910,
+      "served": true
+    },
+    {
+      "path": "founding-registration.js",
+      "mode": "100644",
+      "blob": "11010cc2b86991e16642b1d6fea39440771d5b43",
+      "bytes": 4960,
+      "served": true
+    },
+    {
+      "path": "getting-started.html",
+      "mode": "100644",
+      "blob": "335790f4c0b6cfacb05d3ca07bac8509f87f08d1",
+      "bytes": 20786,
+      "served": true
+    },
+    {
+      "path": "guide.html",
+      "mode": "100644",
+      "blob": "736a79bcff9caa73903c4caf99f195611446554e",
+      "bytes": 21819,
+      "served": true
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "blob": "3391615150ed27f60d5d9f862dce52a11854081e",
+      "bytes": 46674,
+      "served": true
+    },
+    {
+      "path": "industries.html",
+      "mode": "100644",
+      "blob": "38a54527de70eb93267b41ba3bfc00e5169fd962",
+      "bytes": 20625,
+      "served": true
+    },
+    {
+      "path": "industry-01.html",
+      "mode": "100644",
+      "blob": "5bef305ccc7a65694ac890f1f9ff66de703f497a",
+      "bytes": 21074,
+      "served": true
+    },
+    {
+      "path": "industry-02.html",
+      "mode": "100644",
+      "blob": "67aaf3294c1240136f551296129454dfb65795cd",
+      "bytes": 21063,
+      "served": true
+    },
+    {
+      "path": "industry-03.html",
+      "mode": "100644",
+      "blob": "ab0324f2ed4edc972dbb2a553a678d2379e05b29",
+      "bytes": 20828,
+      "served": true
+    },
+    {
+      "path": "industry-04.html",
+      "mode": "100644",
+      "blob": "e13733d98f0f53d600c94c8922c89e9c6e9f8f28",
+      "bytes": 20828,
+      "served": true
+    },
+    {
+      "path": "industry-05.html",
+      "mode": "100644",
+      "blob": "a4a4881e72008ab7184378264f055fc015ef7f78",
+      "bytes": 20844,
+      "served": true
+    },
+    {
+      "path": "industry-06.html",
+      "mode": "100644",
+      "blob": "857d5cf2129024191a86659b830ec479607721d5",
+      "bytes": 21113,
+      "served": true
+    },
+    {
+      "path": "industry-07.html",
+      "mode": "100644",
+      "blob": "79607e26a89814a851afc38ebbe6d3423aa6c484",
+      "bytes": 20925,
+      "served": true
+    },
+    {
+      "path": "industry-08.html",
+      "mode": "100644",
+      "blob": "e381b76843e065f7a08a6c051dc4fe4eb21138b3",
+      "bytes": 21200,
+      "served": true
+    },
+    {
+      "path": "industry-09.html",
+      "mode": "100644",
+      "blob": "b806488da1e596881ba765b99e694d97936744ba",
+      "bytes": 20908,
+      "served": true
+    },
+    {
+      "path": "industry-10.html",
+      "mode": "100644",
+      "blob": "21ea1fe19b2c517b3f1dcb5b27356b0b0b90c0a7",
+      "bytes": 20760,
+      "served": true
+    },
+    {
+      "path": "industry-11.html",
+      "mode": "100644",
+      "blob": "6452087700f1600c82b6a05df7fef33780cbc60d",
+      "bytes": 20658,
+      "served": true
+    },
+    {
+      "path": "industry-12.html",
+      "mode": "100644",
+      "blob": "2dd9afd6dd30e13cfffdf7b4edd29273e026cf7a",
+      "bytes": 20746,
+      "served": true
+    },
+    {
+      "path": "industry-13.html",
+      "mode": "100644",
+      "blob": "551fe151fbe7cd46ac913c14264c563f69c56eb8",
+      "bytes": 20735,
+      "served": true
+    },
+    {
+      "path": "industry-14.html",
+      "mode": "100644",
+      "blob": "9dccb82b86e12c13bc0e98b8dcba35fda80adb3c",
+      "bytes": 20757,
+      "served": true
+    },
+    {
+      "path": "industry-15.html",
+      "mode": "100644",
+      "blob": "8f6a5593eac678a4785c5a79a626b1add1747c47",
+      "bytes": 20749,
+      "served": true
+    },
+    {
+      "path": "industry-16.html",
+      "mode": "100644",
+      "blob": "64b8a84779f31e5f6a75add5f93a2b1f6d60169e",
+      "bytes": 20807,
+      "served": true
+    },
+    {
+      "path": "integrations.html",
+      "mode": "100644",
+      "blob": "36b5d3e00443a647b58f98525e2d455a225c7ea4",
+      "bytes": 19005,
+      "served": true
+    },
+    {
+      "path": "journeys.html",
+      "mode": "100644",
+      "blob": "e39e9fbbba5395fd41b7571be73f2a38df4d94fc",
+      "bytes": 41299,
+      "served": true
+    },
+    {
+      "path": "manufacturing.html",
+      "mode": "100644",
+      "blob": "59d3e5c67930a23aca4a638d1f06ac34524c2f59",
+      "bytes": 18670,
+      "served": true
+    },
+    {
+      "path": "marketing-automation.html",
+      "mode": "100644",
+      "blob": "bf7263d5d436979d0335a8a54964e871e8bb1380",
+      "bytes": 19333,
+      "served": true
+    },
+    {
+      "path": "marketing-intelligence.html",
+      "mode": "100644",
+      "blob": "daa76499a881fb1521d70e9a384b6c1c5b66cb07",
+      "bytes": 19532,
+      "served": true
+    },
+    {
+      "path": "marketing.html",
+      "mode": "100644",
+      "blob": "d3f44bafa0b6533d96cf2275e6d159a7e28e27da",
+      "bytes": 20804,
+      "served": true
+    },
+    {
+      "path": "migration.html",
+      "mode": "100644",
+      "blob": "cc4bd60a4f973c0ed223b1b6729bee70994e2e72",
+      "bytes": 21743,
+      "served": true
+    },
+    {
+      "path": "my-business.html",
+      "mode": "100644",
+      "blob": "0fbbbecd4b41ca54d48968d0753069fa30b3ee74",
+      "bytes": 30430,
+      "served": true
+    },
+    {
+      "path": "occupation.html",
+      "mode": "100644",
+      "blob": "bca3e1447a13a0ab3cd8b8df55958f1d1055889f",
+      "bytes": 14625,
+      "served": true
+    },
+    {
+      "path": "occupations-data.js",
+      "mode": "100644",
+      "blob": "170b19b2761e412c6f74c8b3481c4da772f45343",
+      "bytes": 421549,
+      "served": true
+    },
+    {
+      "path": "occupations-data.json",
+      "mode": "100644",
+      "blob": "630a14ff945d59a8b06fcc164b761ef155de5f48",
+      "bytes": 578122,
+      "served": true
+    },
+    {
+      "path": "occupations-ui.js",
+      "mode": "100644",
+      "blob": "7ee9e10c635c084abfe5d9141af98a7351d01d95",
+      "bytes": 19908,
+      "served": true
+    },
+    {
+      "path": "occupations.html",
+      "mode": "100644",
+      "blob": "8c426cc9e15bca9501912c6108341071cfc52e41",
+      "bytes": 23108,
+      "served": true
+    },
+    {
+      "path": "ofo-occupation-data.json",
+      "mode": "100644",
+      "blob": "66fe0235de61444db689e31e41c1ab35163ac9ce",
+      "bytes": 657,
+      "served": true
+    },
+    {
+      "path": "platform.html",
+      "mode": "100644",
+      "blob": "4218f2f526f50218cf0a41843f83261efbd8b8f5",
+      "bytes": 19936,
+      "served": true
+    },
+    {
+      "path": "pricing.html",
+      "mode": "100644",
+      "blob": "fcb19bbd8f801d1ec13a90c09f93fbe277162ed5",
+      "bytes": 31768,
+      "served": true
+    },
+    {
+      "path": "privacy.html",
+      "mode": "100644",
+      "blob": "b797141abe55ea15a2f3184f97fecefae1cbce13",
+      "bytes": 16235,
+      "served": true
+    },
+    {
+      "path": "procurement-and-inventory.html",
+      "mode": "100644",
+      "blob": "d99433e85f4c4d64d03322d10322fd34af9d13a6",
+      "bytes": 18417,
+      "served": true
+    },
+    {
+      "path": "product-stack.html",
+      "mode": "100644",
+      "blob": "ecea43fc3c389f58720897baaa78590af2e492af",
+      "bytes": 22306,
+      "served": true
+    },
+    {
+      "path": "projects-and-delivery.html",
+      "mode": "100644",
+      "blob": "0e5f4a14ab79dfd07fa52bfd932e7705c5bace4c",
+      "bytes": 18372,
+      "served": true
+    },
+    {
+      "path": "robots.txt",
+      "mode": "100644",
+      "blob": "f5ee50017256e3124e4807487931f49f243faa02",
+      "bytes": 72,
+      "served": true
+    },
+    {
+      "path": "roles/accountant.html",
+      "mode": "100644",
+      "blob": "4e55d02afc39647e0b1f2ad6e9ccc57d908e7235",
+      "bytes": 18349,
+      "served": true
+    },
+    {
+      "path": "roles/architect.html",
+      "mode": "100644",
+      "blob": "8341a800af09abe8b53ade0d5003367d0682854a",
+      "bytes": 18293,
+      "served": true
+    },
+    {
+      "path": "roles/bookkeeper.html",
+      "mode": "100644",
+      "blob": "66a2a6f1077ef4ab3823248fb4fbc7ca8bc29499",
+      "bytes": 18181,
+      "served": true
+    },
+    {
+      "path": "roles/business-consultant.html",
+      "mode": "100644",
+      "blob": "62034e6d5d554aebb8415dd2d45e8be33b6e7077",
+      "bytes": 18054,
+      "served": true
+    },
+    {
+      "path": "roles/car-mechanic.html",
+      "mode": "100644",
+      "blob": "08cf82c01617f5337848d02c5c9fffd7e8caac2e",
+      "bytes": 18166,
+      "served": true
+    },
+    {
+      "path": "roles/chief-executive-officer.html",
+      "mode": "100644",
+      "blob": "345adfd18b3c5c7186d331dc005e7a2c96a8e74f",
+      "bytes": 18190,
+      "served": true
+    },
+    {
+      "path": "roles/cleaning-company-owner.html",
+      "mode": "100644",
+      "blob": "6fb0a46be49427eb352555446ce7641875f847a7",
+      "bytes": 18191,
+      "served": true
+    },
+    {
+      "path": "roles/commercial-farmer.html",
+      "mode": "100644",
+      "blob": "b543102f99eaaf1f6b583d1c0a19805769cd00c8",
+      "bytes": 18251,
+      "served": true
+    },
+    {
+      "path": "roles/construction-company-owner.html",
+      "mode": "100644",
+      "blob": "4be5e4371a26a9df80d6e9b9ab1bf9e002740b96",
+      "bytes": 18161,
+      "served": true
+    },
+    {
+      "path": "roles/dentist-practice-owner.html",
+      "mode": "100644",
+      "blob": "cc4b4e94d4982d190624f023b40e745b1e77b417",
+      "bytes": 18486,
+      "served": true
+    },
+    {
+      "path": "roles/electrician.html",
+      "mode": "100644",
+      "blob": "45533e3ee0b7e1e8f1b0f672fbce996e91917cbc",
+      "bytes": 18156,
+      "served": true
+    },
+    {
+      "path": "roles/estate-agent.html",
+      "mode": "100644",
+      "blob": "fbce9b41f7e85cc47cc9308bd547a757c52d0d12",
+      "bytes": 18249,
+      "served": true
+    },
+    {
+      "path": "roles/garden-services-business-owner.html",
+      "mode": "100644",
+      "blob": "3d04cc1b22ea21677bdb0fa87b6f66f2debace78",
+      "bytes": 18226,
+      "served": true
+    },
+    {
+      "path": "roles/gardener.html",
+      "mode": "100644",
+      "blob": "53fa18b3f89b1231092a60438d45a9891090657e",
+      "bytes": 18203,
+      "served": true
+    },
+    {
+      "path": "roles/hair-salon-owner.html",
+      "mode": "100644",
+      "blob": "c69bb3667c326d99e9f0da74894a340802739d87",
+      "bytes": 18109,
+      "served": true
+    },
+    {
+      "path": "roles/logistics-company-owner.html",
+      "mode": "100644",
+      "blob": "927db37f0863845a3ab2c1368776b0f4e3f3b8ab",
+      "bytes": 18186,
+      "served": true
+    },
+    {
+      "path": "roles/managed-service-provider-owner.html",
+      "mode": "100644",
+      "blob": "2e054791b244837a3edade943460d523379f50c4",
+      "bytes": 18301,
+      "served": true
+    },
+    {
+      "path": "roles/manufacturing-business-owner.html",
+      "mode": "100644",
+      "blob": "630b86977f47972d25ce637446d094b0c7d96eac",
+      "bytes": 18296,
+      "served": true
+    },
+    {
+      "path": "roles/marketing-agency-owner.html",
+      "mode": "100644",
+      "blob": "7930e7952eb1519a6a5615bcb7adb97e3bb2c4f3",
+      "bytes": 18216,
+      "served": true
+    },
+    {
+      "path": "roles/mining-services-owner.html",
+      "mode": "100644",
+      "blob": "9443859424fbd256600598aa0de1bda378ad02f8",
+      "bytes": 18407,
+      "served": true
+    },
+    {
+      "path": "roles/nonprofit-director.html",
+      "mode": "100644",
+      "blob": "a6485bd2945860005fee37dc2600cd01cea1ea52",
+      "bytes": 18271,
+      "served": true
+    },
+    {
+      "path": "roles/plumber.html",
+      "mode": "100644",
+      "blob": "86990e1e4949decadf69c2d2c33e27702c7bc0a7",
+      "bytes": 18155,
+      "served": true
+    },
+    {
+      "path": "roles/property-manager.html",
+      "mode": "100644",
+      "blob": "b22329830c069919dd0c687418d888fc64ad3694",
+      "bytes": 18191,
+      "served": true
+    },
+    {
+      "path": "roles/qse-finance-manager.html",
+      "mode": "100644",
+      "blob": "edbb96f988af0912d4d97410ddc5bcd9a061eabe",
+      "bytes": 18291,
+      "served": true
+    },
+    {
+      "path": "roles/qse-owner.html",
+      "mode": "100644",
+      "blob": "2b8718ca60e53cb3522fb0b34b2c49a9095b27f4",
+      "bytes": 18275,
+      "served": true
+    },
+    {
+      "path": "roles/real-estate-agency-owner.html",
+      "mode": "100644",
+      "blob": "d085c1fba772b777e85bfdd8e1cdb9e4478db400",
+      "bytes": 18285,
+      "served": true
+    },
+    {
+      "path": "roles/restaurant-owner.html",
+      "mode": "100644",
+      "blob": "c290d9af520c53a21ee9a5f66787dbf4e235b778",
+      "bytes": 18134,
+      "served": true
+    },
+    {
+      "path": "roles/retail-store-owner.html",
+      "mode": "100644",
+      "blob": "7f05513705e2977acb2c050a579fe557dd98bb51",
+      "bytes": 18189,
+      "served": true
+    },
+    {
+      "path": "roles/school-principal.html",
+      "mode": "100644",
+      "blob": "5a006b179e20f2a64ead4678007518ca2082491a",
+      "bytes": 18321,
+      "served": true
+    },
+    {
+      "path": "sales-and-crm.html",
+      "mode": "100644",
+      "blob": "245b4eb723e9bdfb232849b17b99160381299640",
+      "bytes": 19289,
+      "served": true
+    },
+    {
+      "path": "search-and-seo.html",
+      "mode": "100644",
+      "blob": "f3ff04eccd775c6ab4842d8b9f7d5a034a574315",
+      "bytes": 19328,
+      "served": true
+    },
+    {
+      "path": "security.html",
+      "mode": "100644",
+      "blob": "3d6efadb4e017334c2b76e9e091b19cfecf79997",
+      "bytes": 20515,
+      "served": true
+    },
+    {
+      "path": "site.js",
+      "mode": "100644",
+      "blob": "956f89dadf8371c69b68dd64f09b7359cde24dd7",
+      "bytes": 20444,
+      "served": true
+    },
+    {
+      "path": "sitemap-core.xml",
+      "mode": "100644",
+      "blob": "f478035be0dcaf1746512d8cad5efb9b0d1d9b8c",
+      "bytes": 4895,
+      "served": true
+    },
+    {
+      "path": "sitemap-industries.xml",
+      "mode": "100644",
+      "blob": "85f1f172efc8a16e78c5b808eefb2aeb8d1fa4cb",
+      "bytes": 1612,
+      "served": true
+    },
+    {
+      "path": "sitemap-occupations.xml",
+      "mode": "100644",
+      "blob": "b1c8bb182fbdc7328d4cc8462acdafbfdb9d70da",
+      "bytes": 3203,
+      "served": true
+    },
+    {
+      "path": "sitemap.xml",
+      "mode": "100644",
+      "blob": "fecb89b16d63e4eadb28ac2900a50af30754f6d6",
+      "bytes": 439,
+      "served": true
+    },
+    {
+      "path": "social-marketing.html",
+      "mode": "100644",
+      "blob": "6dce44d9f148bce126d6aa2c124108c8a07bf69d",
+      "bytes": 19301,
+      "served": true
+    },
+    {
+      "path": "solutions.html",
+      "mode": "100644",
+      "blob": "aefb0fc4d88c82db15fd8a22bc22304a08ef714d",
+      "bytes": 19276,
+      "served": true
+    },
+    {
+      "path": "startups.html",
+      "mode": "100644",
+      "blob": "502ef4bf2b99f81ee8880387c5b564dd251b7693",
+      "bytes": 19179,
+      "served": true
+    },
+    {
+      "path": "styles.css",
+      "mode": "100644",
+      "blob": "6325440a95636af5b5c0e2f7e9136bc5c2d87a31",
+      "bytes": 86980,
+      "served": true
+    },
+    {
+      "path": "telemetry.js",
+      "mode": "100644",
+      "blob": "59e20cebb585a0f4fff2f103d695532906dd05b2",
+      "bytes": 7081,
+      "served": true
+    },
+    {
+      "path": "terms.html",
+      "mode": "100644",
+      "blob": "78912a250d25875eb8c12d05a8426cf4d403c757",
+      "bytes": 16344,
+      "served": true
+    },
+    {
+      "path": "trial.html",
+      "mode": "100644",
+      "blob": "cc544e55813fba37560cc580e92899d35fe61586",
+      "bytes": 18939,
+      "served": true
+    },
+    {
+      "path": "website-guide.js",
+      "mode": "100644",
+      "blob": "5b3ee12f138eafb76488c54d99ded248576b5b40",
+      "bytes": 2518,
+      "served": true
+    },
+    {
+      "path": "website-studio.html",
+      "mode": "100644",
+      "blob": "75b3daa8f33767b1b25e0e2701028a8a6da122a8",
+      "bytes": 19667,
+      "served": true
+    },
+    {
+      "path": "why-turbine.html",
+      "mode": "100644",
+      "blob": "bc018288387941f338bc716315b6988e986bdddf",
+      "bytes": 19957,
+      "served": true
+    },
+    {
+      "path": "workflow-and-automation.html",
+      "mode": "100644",
+      "blob": "3057cb899763db240279f798302c437ccac8b525",
+      "bytes": 18705,
+      "served": true
+    },
+    {
+      "path": "workforce.html",
+      "mode": "100644",
+      "blob": "202c5b7faa82c56659bbd32b33107ff18b76cf8a",
+      "bytes": 18626,
+      "served": true
+    }
+  ],
+  "priorEvidence": [
+    {
+      "release": "R29P1",
+      "run": 47512909565,
+      "head": "135973d30901245e0fed3385c6594c49c8f9fc3a",
+      "scope": "11 jobs: image fidelity, cold loads, render/axe, interaction, source; manual crop review recorded"
+    },
+    {
+      "release": "R34",
+      "runs": [
+        47514542566,
+        47514542498,
+        47514542559,
+        47514542481,
+        47514542536
+      ],
+      "head": "c48ec94b25f157bb47c78f25a384423e54206098",
+      "scope": "17 integrated jobs, exact accepted source tree"
+    },
+    {
+      "release": "R35",
+      "run": 47516761039,
+      "head": "598dbd922b9b359ffb2fda20afcf0066941d9ee7",
+      "scope": "search readiness only; no indexing authority"
+    },
+    {
+      "release": "R36",
+      "run": 47516849776,
+      "head": "7552dab01210c92672d3e863604b2bb36eb04d57",
+      "scope": "campaign readiness only; no publication/spend"
+    },
+    {
+      "release": "R37",
+      "run": 47519714544,
+      "head": "07b44b1434bc611d9b547f5dc7ced26cc5ba1276",
+      "tree": "19d54cf78a4dd8cba19397a5198348be4fe0114c",
+      "scope": "10 jobs: 44 rendered comparisons, 32 exact 12px CTA gap observations, 392 render/axe observations, 72 performance samples, interaction and clean CSS source"
+    }
+  ],
+  "activation": {
+    "registration": "HOLD",
+    "indexing": "HOLD",
+    "analytics": "LOCAL_PREVIEW_ONLY",
+    "campaignPublication": "HOLD",
+    "spend": "NOT_AUTHORISED",
+    "productionBusinessOS": "NOT_GRANTED",
+    "hosting": "STATIC_PREVIEW_ONLY",
+    "provider": "UNVERIFIED",
+    "manualPhysicalDevice": "OUTSTANDING",
+    "independentAccessibilityCertification": "OUTSTANDING",
+    "backend": "ISOLATED_LAB_ONLY"
+  }
+}

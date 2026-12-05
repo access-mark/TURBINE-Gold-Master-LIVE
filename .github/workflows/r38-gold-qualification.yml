@@ -1,0 +1,69 @@
+name: R38 final GOLD technical preview qualification
+on:
+  push:
+    branches: [r38-final-gold-qualification]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Reconciled branches, frozen source and SEO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r38/source_proof.py
+          python3 .github/r22/seo_qualification.py
+          python3 .github/r23/indexing_rehearsal.py
+          for f in *.js; do node --check "$f"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r38-source-and-search-evidence
+          path: |
+            /tmp/r38-source.json
+            /tmp/r23-index-rehearsal-evidence.json
+          retention-days: 14
+  live:
+    name: All 148 served resource identities and HTTPS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 .github/r38/live_readback.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r38-live-readback
+          path: /tmp/r38-live.json
+          retention-days: 14
+  runtime:
+    name: Full runtime inventory and hostile holds ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r38-venv
+          /tmp/r38-venv/bin/pip install playwright==1.65.3
+          /tmp/r38-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r38-venv/bin/python .github/r38/runtime.py --profile ${{ matrix.profile }} --output /tmp/r38-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r38-runtime-${{ matrix.profile }}
+          path: /tmp/r38-runtime
+          retention-days: 14
