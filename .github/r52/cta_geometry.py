@@ -1,5 +1,5 @@
 """R52: viewport-independent proof that the gold CTA cannot overlay page content on narrow screens."""
-import argparse, functools, http.server, importlib.util, json, re, threading
+import argparse, functools, http.server, importlib.util, json, re, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -40,13 +40,38 @@ def measure(page,path,width,height):
         })""")
         require(all(x["text"].endswith("\u00a0→") and x["delta"]<=1.5 for x in arrows),"orphan pricing arrow")
     return value
+def await_geometry_ready(page):
+    # Do not await a page-side requestAnimationFrame or font promise.
+    # Those callbacks can remain pending, especially in a script-disabled context.
+    # Poll synchronous observations with a finite deadline. An unresolved font
+    # or unstable layout remains a failure, never a fallback success.
+    deadline=time.monotonic()+15
+    previous=None
+    same=0
+    while time.monotonic()<deadline:
+        current=page.evaluate("""()=>{
+          const boxes=[...document.querySelectorAll('.header,.head-inner,main,.trial-launch,.price-plan-links')].map(e=>{
+            const r=e.getBoundingClientRect();
+            return [r.x,r.y,r.width,r.height];
+          });
+          return {fonts:document.fonts.status,width:document.documentElement.scrollWidth,
+                  height:document.documentElement.scrollHeight,boxes};
+        }""")
+        if current["fonts"]=="loaded":
+            same=same+1 if current==previous else 1
+            if same>=3:return
+        else:same=0
+        previous=current
+        page.wait_for_timeout(100)
+    raise AssertionError("font/layout readiness deadline exceeded at "+page.url)
+
 def page_case(browser,origin,path,w,h,theme,out,js=True,interactive=False):
     c,errors,blocked,bad,font=qa.make_context(browser,origin,w,h,theme,js=js)
     try:
         p=c.new_page()
         response=p.goto(origin+"/"+path,wait_until="load",timeout=30000)
         require(response and (response.status==200 or (path=="404.html" and response.status==404)),"navigation failure")
-        p.evaluate("""async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}""")
+        await_geometry_ready(p)
         result=measure(p,path,w,h)
         if interactive and result and w<=768:
             launch=p.locator(".trial-launch")
@@ -86,6 +111,7 @@ def main():
             with sync_playwright() as pw:
                 browser=getattr(pw,args.engine).launch(headless=True)
                 for path,w,h,theme,js,interactive in cases:
+                    print("R52_CTA_START "+json.dumps({"page":path,"viewport":[w,h],"theme":theme,"js":js,"interactive":interactive}),flush=True)
                     try:row=page_case(browser,origin,path,w,h,theme,out,js,interactive)
                     except Exception as e:row={"page":path,"viewport":[w,h],"theme":theme,"js":js,"pass":False,"error":str(e)}
                     rows.append(row);print("R52_CTA_CASE "+json.dumps(row),flush=True)
