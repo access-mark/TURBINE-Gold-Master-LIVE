@@ -3918,3 +3918,95 @@ html[data-theme=light] .aside[data-chapters].chapter-neural {
     forced-color-adjust: none;
   }
 }
+
+
+/* R28 | Refined neural navigation: bounded motion, domain grouping and viewport clearance. */
+.aside[data-chapters].chapter-neural {
+  --chapter-node: color-mix(in srgb,var(--accent) 65%,var(--line));
+  --chapter-glow: color-mix(in srgb,var(--accent) 23%,transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-links {
+  position: relative;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  grid-auto-rows: max-content;
+  overflow-x: hidden;
+  scroll-padding-block: 8px;
+  background-image: linear-gradient(to bottom,transparent,var(--chapter-node) 5%,var(--chapter-rim) 95%,transparent);
+  background-size: 1px 100%;
+  background-attachment: local;
+}
+.aside[data-chapters].chapter-neural.chapter-long .chapter-links {
+  scrollbar-gutter: stable;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]::before {
+  border-color: var(--chapter-node);
+}
+.aside[data-chapters].chapter-neural .chapter-links a.chapter-before-current::before {
+  background: color-mix(in srgb,var(--accent) 55%,var(--chapter-surface));
+  box-shadow: 0 0 4px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"] {
+  box-shadow: inset 0 0 15px var(--chapter-glow),0 0 9px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"]::before {
+  box-shadow: 0 0 0 3px var(--chapter-glow),0 0 10px var(--accent);
+}
+.aside[data-chapters].chapter-neural .chapter-group-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 3px 0 0;
+  padding: 5px 7px 4px;
+  border-left: 2px solid var(--chapter-rim);
+  border-radius: 4px 0 0 4px;
+  color: var(--muted);
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+.aside[data-chapters].chapter-neural .chapter-group-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg,var(--chapter-rim),transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-group-label.chapter-group-active {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  background: linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-pulse {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 3px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg,transparent,var(--accent) 50%,transparent);
+  box-shadow: 0 0 9px var(--chapter-glow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.aside[data-chapters].chapter-neural .chapter-position {
+  flex: 0 0 auto;
+}
+html[data-theme=light] .aside[data-chapters].chapter-neural {
+  --chapter-glow: color-mix(in srgb,var(--accent) 9%,transparent);
+}
+@media (min-width:1121px) {
+  .aside[data-chapters].chapter-neural {
+    max-height: calc(100dvh - var(--anchor-space) - 28px);
+  }
+}
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .aside[data-chapters].chapter-neural .chapter-pulse {
+    display: none;
+  }
+}
+@media (forced-colors:active) {
+  .aside[data-chapters].chapter-neural .chapter-group-label.chapter-group-active {
+    border-left-color: Highlight;
+    color: Highlight;
+  }
+}
