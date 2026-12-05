@@ -182,9 +182,28 @@ def interaction_job(browser,origin,args,out):
             ready(p,origin,"occupation.html?role="+role);expect(p.locator('meta[name="robots"]')).to_have_attribute("content","noindex, follow");n+=1
         ready(p,origin,"occupation.html?role=plumber&stage=solo");expect(p.locator("#occupation-profile")).to_contain_text("YOUR SELECTED CONTEXT");n+=1
         return n
+    # R29P1: native fieldset disabled state is not a Playwright control-state
+    # matcher. Verify native semantics AND every actual descendant control.
+    def registration_closed(p):
+        form=p.locator("#f500-registration-form")
+        fields=form.locator("#f500-registration-fields")
+        expect(fields).to_have_count(1)
+        expect(fields).to_have_attribute("disabled","")
+        assert fields.evaluate("e=>e instanceof HTMLFieldSetElement && e.disabled && e.matches(':disabled')"),"native registration fieldset is not disabled"
+        controls=form.locator("input,select,textarea,button")
+        expected={"f500-reg-name","f500-reg-email","f500-reg-business","f500-reg-stage","f500-reg-consent","f500-reg-submit"}
+        actual=controls.evaluate_all("els=>els.map(e=>e.id)")
+        assert len(actual)==len(expected) and set(actual)==expected,"unexpected registration control inventory"
+        for control in controls.all():
+            expect(control).to_be_disabled()
+            assert control.evaluate("e=>e.matches(':disabled')"),"native form control not disabled"
+        assert form.evaluate("e=>Array.from(new FormData(e).entries()).length===0"),"closed registration contains submittable data"
+        expect(form.locator("#f500-reg-submit")).to_be_disabled()
+        expect(p.locator("#f500-registration-status")).to_contain_text("Nothing can be submitted or stored")
+        return 7+2*len(expected)
     def f500(p,c):
         n=0
-        expect(p.locator("#f500-registration-fields")).to_be_disabled();expect(p.locator("#f500-reg-submit")).to_be_disabled();n+=2
+        n+=registration_closed(p)
         vals=p.locator(".f500-cell").all_text_contents();assert vals==[f"{i:04d}" for i in range(1,501)];n+=1
         def fmt(cents):return "R"+format(cents/100,",.2f")
         for tier in (499,599,999,2499):
@@ -223,9 +242,7 @@ def interaction_job(browser,origin,args,out):
         assert p.evaluate("()=>TURBINE_Telemetry.connectWithConsent()") is False
         return 3
     def no_js(p,c):
-        expect(p.locator("#f500-registration-fields")).to_be_disabled()
-        expect(p.locator("#f500-reg-submit")).to_be_disabled()
-        return 2
+        return registration_closed(p)
     def chapter(p,c):
         nav=p.locator("[data-chapters]");assert nav.count()==1
         toggle=nav.locator(".chapter-toggle")
