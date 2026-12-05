@@ -1,0 +1,85 @@
+{
+  "staging": "573fa8ab51d07c43a48aa4a15f4b10041cef9013",
+  "edits": [
+    {
+      "path": "product-stack.html",
+      "before": "<a class=\"btn ghost\" href=\"pricing.html\">Explore pricing →</a></div><div class=\"r5-jump-links\">",
+      "after": "<a class=\"btn ghost\" href=\"pricing.html\">Explore pricing →</a><a class=\"btn ghost\" href=\"enterprise.html\">Explore large enterprise →</a></div><div class=\"r5-jump-links\">"
+    },
+    {
+      "path": "product-stack.html",
+      "before": "One operating system, from being found to being paid. Grow, Run and Scale describe native working areas of the same BusinessOS, not separate products, feature packs or integration projects. Explore the complete intended operating model.",
+      "after": "One operating system, from being found to being paid. Grow, Run and Scale describe native working areas of the same BusinessOS, not separate products or feature packs. From independent businesses to corporate groups, qualify the organisation, workload and external system boundaries before adopting the intended operating model."
+    },
+    {
+      "path": "platform.html",
+      "before": "If you work alone, start with enquiries, quotations, completed work and money owed. If you manage a team, follow work allocation, approvals, purchasing and delivery. If you run multiple systems, map customer and financial records before planning migration.",
+      "after": "If you work alone, start with enquiries, quotations, completed work and money owed. For teams, follow allocation, approvals, purchasing and delivery. For corporate groups, establish entity and location boundaries, delegated authority, financial evidence and coexistence with systems of record before planning a qualified rollout."
+    },
+    {
+      "path": "platform.html",
+      "before": "<p><a href=\"capabilities.html\">Explore the complete intended capability scope ↗</a></p>",
+      "after": "<p><a href=\"capabilities.html\">Explore the complete intended capability scope ↗</a> · <a href=\"enterprise.html#enterprise-controls\">Review enterprise operating requirements ↗</a></p>"
+    },
+    {
+      "path": "solutions.html",
+      "before": "Different sectors share core commercial and financial needs, but their operational journeys differ. TURBINE is designed to adapt around those journeys, with suitability assessed during discovery.",
+      "after": "Different sectors share core commercial and financial needs, but their operational journeys differ. TURBINE is designed to adapt around those journeys for independent businesses, SMEs and corporate organisations. Enterprise fit, integrations and specialist controls require separately qualified discovery."
+    },
+    {
+      "path": "solutions.html",
+      "before": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a></p>",
+      "after": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a> · <a href=\"enterprise.html\">Explore enterprise operating models ↗</a></p>"
+    },
+    {
+      "path": "about.html",
+      "before": "Our starting point is South Africa: people creating their first enterprise, rebuilding a livelihood or growing an established SME across service, commercial and operational sectors. Regulatory, industry and geographic expansion claims require separate validation.",
+      "after": "Our starting point is South Africa: people creating their first enterprise, rebuilding a livelihood, growing an established SME or governing corporate operations. Large organisations may also help build independent businesses through qualified supplier development, outplacement and education partnerships. Regulatory, sector and geographic expansion claims require separate validation."
+    },
+    {
+      "path": "about.html",
+      "before": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a></p>",
+      "after": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a> · <a href=\"enterprise.html#enterprise-ecosystem\">Explore the corporate ecosystem opportunity ↗</a></p>"
+    },
+    {
+      "path": "adoption.html",
+      "before": "Move from disconnected applications to one operating environment. Start directly when your needs are straightforward; use optional assisted migration for complex data or processes.",
+      "after": "Move from disconnected applications to one operating environment. Start directly when your needs are straightforward; use optional assisted migration for complex data or processes. Corporate and multi-entity adoption requires scoped discovery, integration and workload proof, commercial acceptance and controlled rollout."
+    },
+    {
+      "path": "adoption.html",
+      "before": "<a href=\"experience.html\">Actual application</a></nav>",
+      "after": "<a href=\"experience.html\">Actual application</a><a href=\"enterprise.html#enterprise-discovery\">Enterprise adoption</a></nav>"
+    },
+    {
+      "path": "security.html",
+      "before": "Technical and commercial qualifications remain programme gates; this site does not claim completed certification.",
+      "after": "Technical and commercial qualifications remain programme gates; this site does not claim completed certification. Enterprise discovery must separately qualify identity federation if required, entity and tenant isolation, approval segregation, audit, recovery, workload, data residency and agreed service levels. <a href=\"enterprise.html#enterprise-controls\">Review enterprise fit and assurance ↗</a>"
+    },
+    {
+      "path": "integrations.html",
+      "before": "TURBINE is designed to run your business natively. Bank feeds, payment services, advertising networks, email and other essential providers connect at the boundary; they are not a substitute for the operating system.",
+      "after": "TURBINE is designed to run your business natively. Bank feeds, payment services, advertising networks, email and other essential providers connect at the boundary. Enterprise coexistence with ERP, CRM or other systems of record is separately scoped; no connector, migration or live interface is assumed qualified."
+    },
+    {
+      "path": "integrations.html",
+      "before": "<p>Explore the complete operating model and choose the journey that fits your business.</p>",
+      "after": "<p>Explore the complete operating model and choose the journey that fits your business. For corporate interfaces, <a href=\"enterprise.html#enterprise-controls\">review enterprise integration requirements</a> first.</p>"
+    },
+    {
+      "path": "faq.html",
+      "before": "<a href=\"#startup-pricing\">Is there a subscription for startups?</a>",
+      "after": "<a href=\"#startup-pricing\">Is there a subscription for startups?</a><a href=\"#enterprise-questions\">How does enterprise adoption work?</a>"
+    },
+    {
+      "path": "faq.html",
+      "before": "One complete BusinessOS subscription is the intended model: no per-seat charges and no feature paywalls. Choose the capacity your business needs, including defined authorised-user, storage and processing allowances.",
+      "after": "The four standard capacity bands share the intended native BusinessOS, with no per-seat charges or feature paywalls in the proposed standard model. Enterprise deployment, integrations, support and capacity are individually scoped. Choose the operating envelope your business needs."
+    },
+    {
+      "path": "faq.html",
+      "before": "<section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>",
+      "after": "<section id=\"enterprise-questions\"><div class=\"eyebrow\">LARGE ENTERPRISE</div><h2>How does enterprise adoption work?</h2><p>Large organisations follow a scoped discovery route rather than a standard self-service trial. Qualify legal entities, roles, locations, workloads, systems of record, financial controls, identity, integration, recovery and service requirements. Start with a bounded proof and approve rollout only when the agreed evidence passes.</p><p>There is no approved enterprise list price, SLA or claim of current enterprise deployment. Agree recurring capacity and services, one-off implementation and any pass-through charges separately. Corporate supplier development and sponsored entrepreneurship programmes have independent eligibility and consent requirements.</p><p><a href=\"enterprise.html\">Explore enterprise BusinessOS →</a> · <a href=\"pricing.html#enterprise-plan\">Compare the enterprise commercial route →</a> · <a href=\"contact.html#enterprise-enquiry\">Enterprise enquiry preview →</a></p></section><section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>"
+    }
+  ]
+}

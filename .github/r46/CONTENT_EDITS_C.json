@@ -1,0 +1,50 @@
+{
+  "staging": "573fa8ab51d07c43a48aa4a15f4b10041cef9013",
+  "edits": [
+    {
+      "path": "founding-500.html",
+      "before": "Choose a business capacity and proposed wave to see the illustrative monthly and first-year subscription pricing. All amounts exclude VAT. This is not a reservation or contract.",
+      "after": "Choose one of the four standard business capacity bands and a proposed wave to see illustrative monthly and first-year subscription pricing. All amounts exclude VAT. This is not a reservation or contract. Large enterprise contracts and sponsored cohorts require separate scope and approval; this calculator does not quote enterprise terms."
+    },
+    {
+      "path": "trial.html",
+      "before": "Three basic details. No mandatory sales call, payment details or lengthy discovery questionnaire. This is a local setup preview; trial activation is not yet available.",
+      "after": "The intended standard self-service route starts with three basic details, without a mandatory sales call or payment details. Large enterprise workloads follow scoped discovery. This is a local setup preview; trial activation is not yet available."
+    },
+    {
+      "path": "trial.html",
+      "before": "<a class=\"trial-action\" href=\"#request\"><span>Continue to trial setup</span><span aria-hidden=\"true\" class=\"trial-action-arrow\">→</span></a></div>",
+      "after": "<a class=\"trial-action\" href=\"#request\"><span>Continue to trial setup</span><span aria-hidden=\"true\" class=\"trial-action-arrow\">→</span></a><a class=\"btn ghost\" href=\"enterprise.html#enterprise-discovery\">Enterprise discovery →</a></div>"
+    },
+    {
+      "path": "command.html",
+      "before": "BusinessOS is the customer product. TURBINE Command is the central control plane responsible for governing the commercial and operational lifecycle behind it.",
+      "after": "BusinessOS is the customer product. TURBINE Command is the central service control plane governing its commercial and operational lifecycle. Enterprise discovery must qualify entity and tenant boundaries, contract entitlements, capacity, recovery, service responsibility and authorised administration; Command does not imply cross-tenant access to corporate data."
+    },
+    {
+      "path": "command.html",
+      "before": "Coordinate customer organisations, tenant lifecycle, identity relationships, consent and the authorised boundary between customers.",
+      "after": "Coordinate customer organisations, tenant lifecycle, identity relationships, consent and the authorised boundary between customers. Corporate groups and sponsored independent businesses require explicitly qualified isolation and entitlement designs. <a href=\"enterprise.html#enterprise-controls\">Explore enterprise requirements ↗</a>"
+    },
+    {
+      "path": "industries.html",
+      "before": "Explore how different organisations could run their full commercial, operational and financial journeys within one BusinessOS.",
+      "after": "Explore how independent businesses, SMEs and large enterprises could run their commercial, operational and financial journeys within one BusinessOS. Corporate groups qualify their entity, workload, integration and governance requirements separately."
+    },
+    {
+      "path": "industries.html",
+      "before": "<a href=\"experience.html\">Actual application</a></nav>",
+      "after": "<a href=\"experience.html\">Actual application</a><a href=\"enterprise.html\">Large enterprise</a></nav>"
+    },
+    {
+      "path": "business-foundation.html",
+      "before": "Whether you are opening your doors or moving an existing business, TURBINE is intended to guide the setup of one coherent operating environment.",
+      "after": "Whether you are opening your doors, moving an existing business or coordinating a corporate group, TURBINE is intended to guide setup of one coherent operating environment. Enterprise entity, location, access, financial and integration boundaries must be qualified before deployment."
+    },
+    {
+      "path": "business-foundation.html",
+      "before": "Organisation profile, legal and trading names, brand, service areas, branches, contact routes, currencies and fiscal periods.",
+      "after": "Organisation profile, legal and trading names, brand, service areas, branches, contact routes, currencies and fiscal periods. Enterprise discovery distinguishes legal entities, operating locations and identity boundaries; group-wide configuration requires explicit acceptance. <a href=\"enterprise.html#enterprise-controls\">Review enterprise scope ↗</a>"
+    }
+  ]
+}
