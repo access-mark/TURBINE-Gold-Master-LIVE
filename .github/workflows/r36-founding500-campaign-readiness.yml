@@ -1,0 +1,25 @@
+name: R36 Founding 500 campaign review
+on:
+  push:
+    branches: [r36-founding500-campaign-readiness]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  offline-review:
+    name: Campaign draft, destination and authority checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r36/review_campaign.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r36-campaign-review
+          path: /tmp/r36-campaign-review.json
+          retention-days: 14
