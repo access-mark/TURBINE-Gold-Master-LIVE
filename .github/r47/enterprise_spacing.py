@@ -1,4 +1,4 @@
-"""R47: measured enterprise adoption geometry and preserved five-step journey."""
+"""R47: measured enterprise adoption and six-step journey geometry."""
 import argparse
 import functools
 import http.server
@@ -103,13 +103,18 @@ def run_case(browser, origin, width, height, theme, out):
             require(button["left"]>=panel["left"] and button["right"]<=panel["right"]+1, "CTA overflow")
         if width in (1920,390):
             page.locator("#enterprise-discovery").screenshot(path=str(out/f"enterprise-{width}-{theme}.png"), animations="disabled",timeout=20000)
-        # The original five-step enterprise working-day grid must not be changed.
+        # Existing six-step business journeys must form complete, balanced rows.
         load(page, origin, "my-business.html?stage=enterprise")
         original=page.locator('[data-stage-panel="enterprise"] .business-day-steps')
         require(original.is_visible(), "existing enterprise journey hidden")
-        require(original.locator(":scope > li").count()==5, "existing journey lost a step")
-        expected=5 if width>1120 else 3 if width>580 else 1
-        require(original.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(/\\s+/).length")==expected, "existing journey grid changed")
+        require(original.locator(":scope > li").count()==6, "existing journey lost a step")
+        expected=6 if width>=1500 else 3 if width>580 else 1
+        require(original.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(/\\s+/).length")==expected, "six-step journey grid not balanced")
+        journey=original.evaluate("""e=>{const r=x=>{const b=x.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width}};return {grid:r(e),cards:[...e.children].map(r)}}""")
+        for i in range(0,6,expected):
+            row=journey["cards"][i:i+expected]
+            require(near(row[0]["left"],journey["grid"]["left"]) and near(row[-1]["right"],journey["grid"]["right"]),"six-step journey has unused columns")
+            require(all(near(c["width"],row[0]["width"]) and near(c["top"],row[0]["top"]) for c in row),"six-step journey misalignment")
         require(not errors and not unexpected, "unexpected browser errors or requests: "+str((errors,unexpected)))
         return {"width":width,"height":height,"theme":theme,"pass":True,"layout":m,"originalColumns":expected}
     finally:
