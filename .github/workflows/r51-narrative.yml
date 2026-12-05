@@ -1,0 +1,190 @@
+name: R51 whole-site narrative and regression qualification
+on:
+  push:
+    branches: [r51-no-touch-narrative-reconciliation]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Whole-site narrative, links, SEO and preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r51/narrative.py
+          python3 .github/r46/seo.py
+  capacity:
+    name: Fixed capacity catalogue and preservation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r51-venv/bin/python .github/r50/capacity.py --engine ${{ matrix.engine }} --output /tmp/r51-capacity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-capacity-${{ matrix.engine }}
+          path: /tmp/r51-capacity
+          retention-days: 14
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r51-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r51-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-geometry-${{ matrix.engine }}
+          path: /tmp/r51-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r51-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r51-venv/bin/python .github/r46/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r51-axe/node_modules/axe-core/axe.min.js --output /tmp/r51-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r51-render
+          retention-days: 14
+
+  runtime:
+    name: Full runtime inventory and hostile holds ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r51-venv/bin/python .github/r46/runtime.py --profile ${{ matrix.profile }} --output /tmp/r51-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-runtime-${{ matrix.profile }}
+          path: /tmp/r51-runtime
+          retention-days: 14
+
+  synthetic:
+    name: Registration fail-closed and synthetic response contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r51-venv/bin/python .github/r46/commercial.py --output /tmp/r51-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-synthetic
+          path: /tmp/r51-synthetic
+          retention-days: 14
+
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r51-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r51-venv/bin/python .github/r46/performance.py --profile ${{ matrix.profile }} --output /tmp/r51-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-performance-${{ matrix.profile }}
+          path: /tmp/r51-performance
+          retention-days: 14
+
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r51-venv
+          /tmp/r51-venv/bin/pip install playwright==1.65.3
+          /tmp/r51-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r51-venv/bin/python .github/r46/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r51-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r51-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r51-interactions
+          retention-days: 14
