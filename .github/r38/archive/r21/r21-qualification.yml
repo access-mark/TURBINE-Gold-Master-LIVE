@@ -1,0 +1,50 @@
+name: R21 bounded source and visual qualification
+on:
+  push:
+    branches:
+      - r21-organic-acquisition-conversion
+permissions:
+  contents: read
+concurrency:
+  group: r21-qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 .github/r21/source_qualification.py
+  css-smoke:
+    name: R21 CSS regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        viewport:
+          - {width: 2560, height: 1440}
+          - {width: 1920, height: 1080}
+          - {width: 1440, height: 900}
+          - {width: 1280, height: 720}
+          - {width: 1024, height: 768}
+          - {width: 768, height: 1024}
+          - {width: 430, height: 932}
+          - {width: 390, height: 844}
+          - {width: 360, height: 800}
+          - {width: 320, height: 568}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install isolated test dependencies
+        run: |
+          python3 -m venv /tmp/r21-venv
+          /tmp/r21-venv/bin/pip install playwright==1.65.3
+          /tmp/r21-venv/bin/python -m playwright install --with-deps chromium
+      - name: Compare corrected CSS and investigate nonrepeatable screenshots
+        run: /tmp/r21-venv/bin/python .github/r21/visual_qualification.py --smoke --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }}
