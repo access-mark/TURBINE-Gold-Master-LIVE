@@ -99,6 +99,7 @@
     toggle?.addEventListener('click',()=>{
       links.hidden=!links.hidden;
       toggle.setAttribute('aria-expanded',String(!links.hidden));
+      if(!links.hidden)revealCurrentChapter();
     });
     links.addEventListener('click',e=>{
       if(e.target.closest('a')&&window.matchMedia('(max-width:1120px)').matches){
@@ -107,6 +108,141 @@
     });
     const chapterLinks=[...links.querySelectorAll('a[href^="#"]')];
     const sections=chapterLinks.map(a=>document.getElementById(a.hash.slice(1)));
+    // R27: enhance only the existing chapter navigation, without altering links.
+    let chapterPositionCount=null, chapterPositionFill=null;
+    let chapterPulse=null, chapterPulseAnimation=null, chapterActiveIndex=-1;
+    const chapterGroups=[...links.querySelectorAll('.chapter-group-label')];
+    const chapterGroupByLink=new Map();
+    let chapterGroup=null;
+    for(const child of links.children){
+      if(child.matches('.chapter-group-label'))chapterGroup=child;
+      else if(child.matches('a[href^="#"]'))chapterGroupByLink.set(child,chapterGroup);
+    }
+    if(chapterNav.matches('nav.aside[data-chapters]')&&chapterLinks.length){
+      chapterNav.classList.add('chapter-neural');
+      chapterNav.classList.toggle('chapter-long',chapterLinks.length>=10);
+      chapterPulse=document.createElement('span');
+      chapterPulse.className='chapter-pulse';
+      chapterPulse.setAttribute('aria-hidden','true');
+      links.append(chapterPulse);
+      // Use chapter-specific glyphs only for the six known Difference-page links.
+      const differenceHashes=['#section-1','#section-2','#section-3','#section-4','#section-5','#growth-first'];
+      const differenceGlyphs=[
+        'M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
+        'M12 12c-2-3-3.5-5-6-5a5 5 0 0 0 0 10c2.5 0 4-2 6-5s3.5-5 6-5a5 5 0 0 1 0 10c-2.5 0-4-2-6-5Z',
+        'm13 2-9 12h7l-1 8 10-12h-7l1-8Z',
+        'M6 3v4m12-4v4M4 10h16M4 5h16v16H4zM8 15l3 3 5-5',
+        'M4 20v-5m5 5v-8m5 8V9m5 11V5M4 10l6-3 4 1 6-5m-5 0h5v5',
+        'M12 8v4m-6 5 6-5 6 5M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'
+      ];
+      if(chapterLinks.length===differenceHashes.length&&chapterLinks.every((a,i)=>a.hash===differenceHashes[i])){
+        chapterLinks.forEach((a,i)=>{
+          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          svg.setAttribute('class','chapter-glyph');
+          svg.setAttribute('viewBox','0 0 24 24');
+          svg.setAttribute('aria-hidden','true');
+          svg.setAttribute('focusable','false');
+          const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+          path.setAttribute('d',differenceGlyphs[i]);
+          path.setAttribute('fill','none');
+          path.setAttribute('stroke','currentColor');
+          path.setAttribute('stroke-width','1.6');
+          path.setAttribute('stroke-linecap','round');
+          path.setAttribute('stroke-linejoin','round');
+          svg.append(path);
+          a.prepend(svg);
+          a.classList.add('has-chapter-glyph');
+        });
+      }
+      const position=document.createElement('div');
+      position.className='chapter-position';
+      // Decorative position indicator; aria-current remains the accessible source.
+      position.setAttribute('aria-hidden','true');
+      const label=document.createElement('div');
+      label.className='chapter-position-label';
+      const labelText=document.createElement('span');
+      labelText.textContent='SECTION';
+      chapterPositionCount=document.createElement('span');
+      chapterPositionCount.className='chapter-position-count';
+      label.append(labelText,chapterPositionCount);
+      const track=document.createElement('div');
+      track.className='chapter-position-track';
+      chapterPositionFill=document.createElement('span');
+      chapterPositionFill.className='chapter-position-fill';
+      track.append(chapterPositionFill);
+      position.append(label,track);
+      links.after(position);
+    }
+    function updateChapterPosition(index){
+      if(!chapterPositionCount||!chapterPositionFill)return;
+      const total=chapterLinks.length;
+      const format=value=>String(value).padStart(2,'0');
+      const label=format(index+1)+' / '+format(total);
+      if(chapterPositionCount.textContent!==label){
+        chapterPositionCount.textContent=label;
+        chapterPositionFill.style.setProperty('--chapter-position',String((index+1)/total));
+      }
+    }
+    // R28: keep focus visible and animate only genuine changes of section.
+    function revealCurrentChapter(){
+      const selected=chapterLinks[chapterActiveIndex];
+      if(!selected||links.hidden||!links.clientHeight)return;
+      const focused=document.activeElement;
+      if(focused&&links.contains(focused)&&focused!==selected)return;
+      const lr=links.getBoundingClientRect(), ar=selected.getBoundingClientRect();
+      const clearance=8;
+      if(ar.height+2*clearance>links.clientHeight||ar.top<lr.top+clearance){
+        links.scrollTop+=ar.top-lr.top-clearance;
+      }else if(ar.bottom>lr.bottom-clearance){
+        links.scrollTop+=ar.bottom-lr.bottom+clearance;
+      }
+    }
+    function runChapterPulse(previous,selected){
+      if(chapterPulseAnimation){chapterPulseAnimation.cancel();chapterPulseAnimation=null}
+      if(!chapterPulse||!previous||!selected||links.hidden||!links.clientHeight||
+         typeof chapterPulse.animate!=='function'||
+         window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches)return;
+      const lr=links.getBoundingClientRect();
+      const scrollTop=links.scrollTop;
+      const midpoint=element=>{
+        const r=element.getBoundingClientRect();
+        return scrollTop+r.top-lr.top+r.height/2;
+      };
+      const target=midpoint(selected);
+      if(target<scrollTop||target>scrollTop+links.clientHeight)return;
+      const maxTop=Math.max(0,links.scrollHeight-22);
+      const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+      const start=clamp(clamp(midpoint(previous),scrollTop,scrollTop+links.clientHeight)-11,0,maxTop);
+      const end=clamp(target-11,0,maxTop);
+      if(Math.abs(start-end)<2)return;
+      const translate=value=>'translateY('+value+'px)';
+      chapterPulseAnimation=chapterPulse.animate([
+        {transform:translate(start),opacity:0},
+        {transform:translate(start),opacity:.8,offset:.12},
+        {transform:translate(end),opacity:1,offset:.78},
+        {transform:translate(end),opacity:0}
+      ],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)'});
+    }
+    function applyChapterState(index,reveal=false){
+      const selected=chapterLinks[index];
+      if(!selected)return;
+      const previousIndex=chapterActiveIndex;
+      const changed=index!==previousIndex;
+      if(changed){
+        chapterLinks.forEach((a,i)=>{
+          if(i===index)a.setAttribute('aria-current','location');
+          else a.removeAttribute('aria-current');
+          a.classList.toggle('chapter-before-current',i<index);
+        });
+        const activeGroup=chapterGroupByLink.get(selected);
+        chapterGroups.forEach(group=>group.classList.toggle('chapter-group-active',group===activeGroup));
+        chapterActiveIndex=index;
+        updateChapterPosition(index);
+      }
+      if((changed&&!wasCompact)||reveal)revealCurrentChapter();
+      if(changed&&previousIndex>=0)runChapterPulse(chapterLinks[previousIndex],selected);
+    }
+    let revealAfterResize=false;
     let scheduled=false;
     function updateCurrentChapter(){
       scheduled=false;
@@ -120,30 +256,18 @@
         const element=sections[i];
         if(element&&element.getBoundingClientRect().top<=offset)current=i;
       }
-      const previous=links.querySelector('[aria-current=location]');
-      chapterLinks.forEach((a,i)=>{
-        if(i===current)a.setAttribute('aria-current','location');
-        else a.removeAttribute('aria-current');
-      });
-      const selected=chapterLinks[current];
-      if(selected&&selected!==previous&&!wasCompact){
-        const lr=links.getBoundingClientRect(),ar=selected.getBoundingClientRect();
-        if(ar.top<lr.top)links.scrollTop-=lr.top-ar.top+8;
-        else if(ar.bottom>lr.bottom)links.scrollTop+=ar.bottom-lr.bottom+8;
-      }
+      applyChapterState(current,revealAfterResize);
+      revealAfterResize=false;
     }
     const scheduleChapter=()=>{
       if(!scheduled){scheduled=true;window.requestAnimationFrame(updateCurrentChapter)}
     };
     chapterLinks.forEach((a,i)=>a.addEventListener('click',()=>{
-      chapterLinks.forEach((other,j)=>{
-        if(i===j)other.setAttribute('aria-current','location');
-        else other.removeAttribute('aria-current');
-      });
+      applyChapterState(i);
       window.setTimeout(scheduleChapter,300);
     }));
     window.addEventListener('scroll',scheduleChapter,{passive:true});
-    window.addEventListener('resize',scheduleChapter,{passive:true});
+    window.addEventListener('resize',()=>{revealAfterResize=true;scheduleChapter()},{passive:true});
     window.addEventListener('hashchange',scheduleChapter);
     updateCurrentChapter();
   }

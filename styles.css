@@ -1,6 +1,7 @@
 /* TURBINE BusinessOS | V4 GOLD R20 | Shared design system */
 /* Brand tokens, layout primitives, component styles and responsive conditions. */
 /* The shared header adapts to text size using a named inline-size container. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
 
 :root {
   --type-caption: .75rem;
@@ -3721,5 +3722,291 @@ summary:focus-visible {
 @media (min-width: 44em) and (max-width: 76em) {
   .price-segment-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+
+/* R27 | Neural chapter navigation. Scoped to the existing contextual pane only. */
+.aside[data-chapters].chapter-neural {
+  --chapter-rim: color-mix(in srgb,var(--accent) 28%,var(--line));
+  --chapter-node: color-mix(in srgb,var(--accent) 46%,var(--line));
+  --chapter-surface: color-mix(in srgb,var(--panel) 42%,var(--bg));
+  --chapter-glow: color-mix(in srgb,var(--accent) 18%,transparent);
+  border: 1px solid var(--chapter-rim);
+  border-radius: 12px;
+  padding: 12px 10px 10px;
+  background: linear-gradient(150deg,color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)),var(--chapter-surface) 48%);
+  box-shadow: 0 10px 30px color-mix(in srgb,var(--bg) 34%,transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-label {
+  margin: 0 2px 10px;
+  padding: 2px 0 10px 10px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.aside[data-chapters].chapter-neural .chapter-label::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 10px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links {
+  gap: 4px;
+  padding: 4px 3px 4px 19px;
+  background-image: linear-gradient(to bottom,transparent,var(--chapter-rim) 4%,var(--chapter-node) 50%,var(--chapter-rim) 96%,transparent);
+  background-size: 1px 100%;
+  background-position: 8px 0;
+  background-repeat: no-repeat;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"] {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 21px 10px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: border-color 180ms ease,background-color 180ms ease,color 180ms ease,box-shadow 180ms ease;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]::before {
+  content: "";
+  display: block;
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--chapter-node);
+  border-radius: 50%;
+  background: var(--chapter-surface);
+  transition: background-color 180ms ease,box-shadow 180ms ease;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+  opacity: .65;
+}
+.aside[data-chapters].chapter-neural .chapter-links a.has-chapter-glyph {
+  padding-left: 32px;
+}
+.aside[data-chapters].chapter-neural .chapter-glyph {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]:hover {
+  color: var(--ink);
+  border-color: var(--chapter-rim);
+  background: color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--accent);
+  background: linear-gradient(110deg,color-mix(in srgb,var(--accent) 13%,var(--chapter-surface)),color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)));
+  box-shadow: inset 0 0 12px var(--chapter-glow),0 0 8px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--chapter-glow),0 0 9px var(--accent);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"]::after {
+  color: var(--accent);
+  opacity: 1;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]:focus-visible,
+.aside[data-chapters].chapter-neural .chapter-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.aside[data-chapters].chapter-neural .chapter-position {
+  flex: none;
+  margin: 10px 2px 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.aside[data-chapters].chapter-neural .chapter-position-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.aside[data-chapters].chapter-neural .chapter-position-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .06em;
+}
+.aside[data-chapters].chapter-neural .chapter-position-track {
+  margin-top: 8px;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.aside[data-chapters].chapter-neural .chapter-position-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: scaleX(var(--chapter-position,0));
+  transform-origin: left center;
+  background: var(--accent);
+  transition: transform 220ms ease;
+}
+.aside[data-chapters].chapter-neural .chapter-links[hidden] + .chapter-position {
+  display: none;
+}
+html[data-theme=light] .aside[data-chapters].chapter-neural {
+  --chapter-surface: #fff;
+  --chapter-glow: color-mix(in srgb,var(--accent) 8%,transparent);
+  box-shadow: 0 8px 24px #1427400b;
+}
+@media (max-width:1120px) {
+  .aside[data-chapters].chapter-neural {
+    padding: 8px;
+  }
+  .aside[data-chapters].chapter-neural .chapter-toggle {
+    border-color: var(--chapter-rim);
+    background: var(--chapter-surface);
+  }
+  .aside[data-chapters].chapter-neural .chapter-links:not([hidden]) {
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .aside[data-chapters].chapter-neural .chapter-links a[href^="#"],
+  .aside[data-chapters].chapter-neural .chapter-links a[href^="#"]::before,
+  .aside[data-chapters].chapter-neural .chapter-position-fill {
+    transition: none;
+  }
+}
+@media (forced-colors:active) {
+  .aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"] {
+    border: 2px solid Highlight;
+  }
+  .aside[data-chapters].chapter-neural .chapter-position-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+
+/* R28 | Refined neural navigation: bounded motion, domain grouping and viewport clearance. */
+.aside[data-chapters].chapter-neural {
+  --chapter-node: color-mix(in srgb,var(--accent) 65%,var(--line));
+  --chapter-glow: color-mix(in srgb,var(--accent) 23%,transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-links {
+  position: relative;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  grid-auto-rows: max-content;
+  overflow-x: hidden;
+  scroll-padding-block: 8px;
+  background-image: linear-gradient(to bottom,transparent,var(--chapter-node) 5%,var(--chapter-rim) 95%,transparent);
+  background-size: 1px 100%;
+  background-attachment: local;
+}
+.aside[data-chapters].chapter-neural.chapter-long .chapter-links {
+  scrollbar-gutter: stable;
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"]::before {
+  border-color: var(--chapter-node);
+}
+.aside[data-chapters].chapter-neural .chapter-links a.chapter-before-current::before {
+  background: color-mix(in srgb,var(--accent) 55%,var(--chapter-surface));
+  box-shadow: 0 0 4px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"] {
+  box-shadow: inset 0 0 15px var(--chapter-glow),0 0 9px var(--chapter-glow);
+}
+.aside[data-chapters].chapter-neural .chapter-links a[href^="#"][aria-current="location"]::before {
+  box-shadow: 0 0 0 3px var(--chapter-glow),0 0 10px var(--accent);
+}
+.aside[data-chapters].chapter-neural .chapter-group-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 3px 0 0;
+  padding: 5px 7px 4px;
+  border-left: 2px solid var(--chapter-rim);
+  border-radius: 4px 0 0 4px;
+  color: var(--muted);
+  line-height: 1.35;
+  letter-spacing: .12em;
+}
+.aside[data-chapters].chapter-neural .chapter-group-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg,var(--chapter-rim),transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-group-label.chapter-group-active {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  background: linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent);
+}
+.aside[data-chapters].chapter-neural .chapter-pulse {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 3px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg,transparent,var(--accent) 50%,transparent);
+  box-shadow: 0 0 9px var(--chapter-glow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.aside[data-chapters].chapter-neural .chapter-position {
+  flex: 0 0 auto;
+}
+html[data-theme=light] .aside[data-chapters].chapter-neural {
+  --chapter-glow: color-mix(in srgb,var(--accent) 9%,transparent);
+}
+@media (min-width:1121px) {
+  .aside[data-chapters].chapter-neural {
+    max-height: calc(100dvh - var(--anchor-space) - 28px);
+  }
+}
+@media (prefers-reduced-motion:reduce), (forced-colors:active) {
+  .aside[data-chapters].chapter-neural .chapter-pulse {
+    display: none;
+  }
+}
+@media (forced-colors:active) {
+  .aside[data-chapters].chapter-neural .chapter-group-label.chapter-group-active {
+    border-left-color: Highlight;
+    color: Highlight;
   }
 }

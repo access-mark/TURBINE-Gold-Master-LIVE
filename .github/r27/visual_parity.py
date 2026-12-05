@@ -1,4 +1,4 @@
-"""Compare settled representative R26 and R27 visuals; preserve all discrepancies."""
+"""R27P1 strict parity against deployed R28; no tolerance, masks or relaxed stability."""
 import argparse
 from contextlib import ExitStack
 from hashlib import sha256
@@ -9,8 +9,9 @@ import subprocess
 import tarfile
 import tempfile
 from playwright.sync_api import sync_playwright
+from PIL import Image, ImageChops
 ROOT=Path(__file__).resolve().parents[2]
-BASE="eae908f7d8b3dcf0ef31044a31987398fe04fd38"
+BASE="79aa073de73838115a6453c9982aef2e983c896d"
 def load(name,p):
     s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 lab=load("r26lab",ROOT/".github/r26/performance_lab.py")
@@ -26,6 +27,15 @@ def capture(browser,origin,path,w,h,theme,dest):
         img=p.screenshot(path=str(dest),full_page=True,animations="disabled",timeout=30000)
         return {"stable":stable,"layoutSha256":sha256(json.dumps(layout,ensure_ascii=True).encode()).hexdigest(),"screenshotSha256":sha256(img).hexdigest(),"fontsLoaded":metrics["loadedDMFaces"],"issues":errors+blocked+bad+font,"documentSize":metrics["documentSize"]}
     finally:c.close()
+def pixel_diagnostics(a,b):
+    # Diagnostic only: the exact original screenshot/hash gate remains unchanged.
+    with Image.open(a) as x, Image.open(b) as y:
+        if x.size!=y.size:return {"sizeMismatch":[list(x.size),list(y.size)]}
+        diff=ImageChops.difference(x.convert("RGB"),y.convert("RGB"))
+        r,g,blue=diff.split()
+        maximum=ImageChops.lighter(ImageChops.lighter(r,g),blue)
+        hist=maximum.histogram()
+        return {"changedPixels":sum(hist[1:]),"totalPixels":x.width*x.height,"maxChannelDelta":max(i for i,n in enumerate(hist) if n),"bounds":diff.getbbox()}
 def main():
     a=argparse.ArgumentParser();a.add_argument("--width",type=int,required=True);a.add_argument("--height",type=int,required=True);a.add_argument("--output",type=Path,required=True)
     args=a.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
@@ -51,6 +61,10 @@ def main():
                         again=capture(browser,old,p,args.width,args.height,theme,out/(key+"-baseline-repeat.png"))
                         row["baselineRepeat"]=again
                         row["baselineRepeatEqual"]=b["screenshotSha256"]==again["screenshotSha256"] and b["layoutSha256"]==again["layoutSha256"]
+                        crepeat=capture(browser,new,p,args.width,args.height,theme,out/(key+"-candidate-repeat.png"))
+                        row["candidateRepeat"]=crepeat
+                        row["candidateRepeatEqual"]=c["screenshotSha256"]==crepeat["screenshotSha256"] and c["layoutSha256"]==crepeat["layoutSha256"]
+                        row["pixelDiagnostics"]=pixel_diagnostics(out/(key+"-baseline.png"),out/(key+"-candidate.png"))
                     rows.append(row);print("R27_PARITY_PAIR "+json.dumps(row),flush=True)
             browser.close()
     r={"width":args.width,"height":args.height,"expected":16,"pairs":len(rows),"passed":sum(x["pass"] for x in rows),"source":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"baseline":BASE}
