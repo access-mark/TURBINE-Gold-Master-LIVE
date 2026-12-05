@@ -3787,16 +3787,6 @@ summary:focus-visible {
 .capacity-pack-option .value-checks {
   margin: 12px 0 0;
 }
-#capacity-plan {
-  min-width: 0;
-  width: 100%;
-  min-height: 44px;
-  background: var(--panel);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px;
-}
 
 
 /* R27 | Neural chapter navigation. Scoped to the existing contextual pane only. */
