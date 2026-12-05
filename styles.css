@@ -2891,10 +2891,31 @@ summary:focus-visible {
   margin-bottom: var(--grid-space);
 }
 .price-plan {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: subgrid;
+  grid-row: span 9;
+  row-gap: 12px;
+  align-items: start;
   background: var(--panel);
   border-color: color-mix(in srgb,var(--accent) 48%,var(--line));
+}
+.price-plan > p {
+  margin: 0;
+}
+.price-plan > .value-checks {
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  margin: 0;
+  align-items: start;
+}
+.price-plan-links {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  font-size: .9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 /* Startup identity: restrained gold perimeter, same native operating model. */
 .startup-feature {
@@ -2937,8 +2958,8 @@ summary:focus-visible {
 }
 .price-plan h2 {
   color: var(--accent);
-  margin: 8px 0;
-  font-size: clamp(1.4rem,2.5vw,2rem);
+  margin: 0;
+  font-size: clamp(1.4rem,1.6vw,2rem);
   line-height: 1.12;
 }
  .price-plan.startup-plan h2 {
@@ -2962,9 +2983,17 @@ summary:focus-visible {
   color: var(--muted);
   font-size: 1rem;
 }
+.price-plan > .price-figure {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 4px 0;
+}
 .price-plan .btn {
-  align-self: flex-start;
-  margin-top: auto;
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+  max-width: 100%;
   white-space: normal;
 }
 .price-shared .trial-action {
