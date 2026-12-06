@@ -49,12 +49,20 @@
       [
         "<option>Partnership enquiry</option></select>",
         "<option>Partnership enquiry</option><option>Trade partnership sponsorship</option></select>"
+      ],
+      [
+        "<a href=\"#enterprise-enquiry\">Enterprise &amp; corporate discovery</a>",
+        "<a href=\"#enterprise-enquiry\">Enterprise &amp; corporate discovery</a><a href=\"#trade-partnership-enquiry\">Trade partnership sponsorship</a>"
       ]
     ],
     "faq.html": [
       [
         "<section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>",
         "<section id=\"trade-partnership-questions\"><div class=\"eyebrow\">TRADE PARTNERSHIPS</div><h2>Can a corporate partner sponsor its customers?</h2><p>That is the intended Trade Partnerships route. An approved sponsor could fund annual subscriptions for eligible independent businesses, with a flexible commitment and controlled activation. It is separate from Founding 500 and uses the same standard BusinessOS subscriptions. Each business retains its own records and tenant boundary. Partner terms, incentives and capacity must be qualified; no active sponsorship or automatic paid conversion is offered.</p><p><a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a> · <a href=\"founding-500.html\">Explore the public programme →</a></p></section><section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>"
+      ],
+      [
+        "<a href=\"#enterprise-questions\">How does enterprise adoption work?</a>",
+        "<a href=\"#enterprise-questions\">How does enterprise adoption work?</a><a href=\"#trade-partnership-questions\">Can a corporate partner sponsor its customers?</a>"
       ]
     ],
     "getting-started.html": [
@@ -73,12 +81,20 @@
       [
         "<h2>Partner and referral journeys</h2><p>Where an approved partner arrangement exists, referral and discount terms can be applied transparently during registration or an assisted agreement. No specific partner, commission or discount is promised by this preview.</p>",
         "<h2>Trade Partnerships and referral journeys</h2><p>Trade Partnerships are intended as a repeatable corporate distribution channel alongside direct public adoption. Approved sponsors could fund annual standard subscriptions, distribute governed invitations through their sales networks and review permitted programme outcomes. Each recipient follows the intended self-service onboarding journey. Partner attribution, approved discounts and any incentives must be transparently reconciled; no specific partner, commission or discount is promised by this preview. <a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a>.</p>"
+      ],
+      [
+        "<a href=\"#partners\">Partner and referral journeys</a>",
+        "<a href=\"#partners\">Trade Partnerships and referral journeys</a>"
       ]
     ],
     "guide.html": [
       [
         "<section id=\"guide-evidence\"><div class=\"eyebrow\">QUALIFICATION IMAGE</div>",
         "<section id=\"guide-trade\"><div class=\"eyebrow\">SPONSORED ADOPTION</div><h2>Same guided journey, whoever funds the subscription.</h2><p>For approved sponsored businesses, Guide is intended to explain invitation eligibility, included capacity, consent and renewal choices without requiring a separate implementation. A sponsor does not control a business’s private records. <a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a>.</p></section><section id=\"guide-evidence\"><div class=\"eyebrow\">QUALIFICATION IMAGE</div>"
+      ],
+      [
+        "<a href=\"#guide-adoption\">A more confident adoption journey</a>",
+        "<a href=\"#guide-adoption\">A more confident adoption journey</a><a href=\"#guide-trade\">Sponsored adoption</a>"
       ]
     ],
     "my-business.html": [
