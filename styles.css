@@ -3804,12 +3804,12 @@ summary:focus-visible {
     grid-template-columns: repeat(5,minmax(0,1fr));
   }
 }
-/* Capacity cards share corresponding header, Mini and Standard tracks. */
+/* Capacity cards share corresponding header, Mini, Standard and Large tracks. */
 .capacity-pack-card {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   grid-template-rows: subgrid;
-  grid-row: span 9;
+  grid-row: span 12;
   row-gap: 12px;
   align-items: start;
 }
