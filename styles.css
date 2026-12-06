@@ -473,14 +473,16 @@ html:has(:is(input,select,textarea,[contenteditable=true]):focus) .trial-launch:
     padding: 11px 15px 8px;
   }
 }
-/* In a short viewport or with large text, never sacrifice the content viewport. */
-@media (max-height: 24em) {
+/* On narrow or short viewports the gold entry point belongs in normal flow,
+   never on top of a customer action, text, calculator or form. */
+@media (max-width: 768px), (max-height: 24em) {
   .trial-launch {
     position: relative;
+    z-index: auto;
     inset: auto;
     display: flex;
     width: fit-content;
-    margin: 32px max(var(--page-gutter),var(--trial-edge)) 36px auto;
+    margin: var(--grid-space) var(--page-gutter) var(--grid-space) auto;
   }
   html.has-trial-launch {
     scroll-padding-bottom: 0;

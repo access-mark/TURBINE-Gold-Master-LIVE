@@ -841,9 +841,13 @@
   }
 }
 
-html.f500-campaign-in-view .trial-launch:not(:focus) {
-  visibility: hidden;
-  pointer-events: none;
+/* Suppress only the floating CTA while the campaign hero is visible.
+   The normal-flow narrow/short-screen CTA must remain available. */
+@media (width > 768px) and (height > 24em) {
+  html.f500-campaign-in-view .trial-launch:not(:focus) {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .f500-hero .f500-top {
