@@ -1,0 +1,30 @@
+{
+  "status": "ASSET_UPLOAD_PENDING",
+  "reference": "Founder-approved artwork generated in conversation on 6 December 2026; exact design, optimized WebP",
+  "baseline": "fa7e2a2ab49c85b238293567750b7753a15273ef",
+  "assets": [
+    {
+      "path": "assets/turbine-r63-partner-1672.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 91648,
+      "sha256": "cce8b18509c994031de3ae74574d791edba56110aa22e06c3006f72e4e477c25",
+      "gitBlob": "2f1155f45c434284e3f559825a4070edb8d57fcf",
+      "required": true
+    },
+    {
+      "path": "assets/turbine-r63-partner-840.webp",
+      "width": 840,
+      "height": 473,
+      "bytes": 35624,
+      "sha256": "60bf61b8e3c5b9d7a9d6f171742f8cb6b9fbac33ba828fd4411590f2e38022f1",
+      "gitBlob": "867551b853b940dccb2c546bfebf62e27eb5668b",
+      "required": false
+    }
+  ],
+  "targetPages": [
+    "index.html",
+    "trade-partnerships.html"
+  ],
+  "guard": "No HTML reference or release qualification until required asset SHA is independently verified. Keep all public R62 bytes unchanged during visual planning."
+}
