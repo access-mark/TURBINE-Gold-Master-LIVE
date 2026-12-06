@@ -2,7 +2,7 @@
   "baseline": "b40fcf05eef0ebe6e7ac53b975e68da1ebd51063",
   "baselineTree": "d67f26f336478abbcd58e9b10aa443b2a68481e4",
   "status": "CANDIDATE_NOT_QUALIFIED",
-  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.",
+  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.; P3: remove ambiguous two-route heading in the sponsor-specific section without changing sponsorship terms.",
   "limits": {
     "landscapeFrameCssPx": 1100,
     "articleFrameCssPx": 1000,
@@ -90,6 +90,11 @@
       "path": "enterprise.html",
       "before": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), 720px\"",
       "after": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), (max-width: 2156px) 50vw, 1078px\""
+    },
+    {
+      "path": "trade-partnerships.html",
+      "before": "<div class=\"eyebrow\">ONE PRODUCT. TWO ROUTES.</div>",
+      "after": "<div class=\"eyebrow\">ONE PRODUCT. INDEPENDENT BUSINESSES.</div>"
     }
   ],
   "failedEvidence": {
@@ -101,5 +106,12 @@
       146284855009
     ],
     "result": "Each engine passed 184/192 cases. All eight failures per engine were Enterprise Today at 1920, 2560, 3440 and 3840, both themes. The authored 720px desktop sizes hint selected the 720px raster for rendered widths 868.4–1078px. Correct sizes only; retain all raster, geometry, performance and other gates."
+  },
+  "navigationEvidence": {
+    "failedRun": 47714854810,
+    "failedJob": 146288615779,
+    "diagnosticRun": 47716209612,
+    "independentAudit": 47717093406,
+    "disposition": "Intermittent native navigation failures on R65G and P2. Comparative diagnostic R65G 4/6, P2 6/6; original repeat audit R65C 3/3, R65G 3/3. Font/layout readiness suspected but not proven. Retain original gate and investigate early native clicks. No speculative product navigation changes."
   }
 }
