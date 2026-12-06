@@ -1,5 +1,5 @@
 {
-  "status": "R64P2_CONTEXTUAL_ARTWORK_CORRECTION_NOT_QUALIFIED",
+  "status": "R64P4_ACCESSIBILITY_CORRECTION_NOT_QUALIFIED",
   "baseline": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c",
   "pages": [
     {
@@ -220,6 +220,16 @@
       "desktop": "Enterprise CLS 0.047 vs 0.018, image LCP 288ms vs 160/176ms; Why TURBINE light LCP 268ms vs 164ms.",
       "mobile": "Platform 800/812ms and Capabilities 824/852ms exceeded original comparison limits.",
       "treatment": "Restore four original text-first heroes exactly. Integrate the same artwork in relevant early explanatory content, use native spacing and lazy low-priority image loading. Preserve three passing hero layouts. No performance harness or limit changes."
+    },
+    {
+      "predecessor": "43b141ef37a21db1646b505f1af69f08ec3d6abe",
+      "failedRun": 47678854709,
+      "failedAttempts": [
+        146174917931,
+        146177791861
+      ],
+      "finding": "Chromium 768x1024 dark: existing Enterprise CRM link partially obscured; safe clickable diameter 23.6px vs required 24px. Reproduced on repeat.",
+      "treatment": "Apply existing btn ghost class to the three operating-model card links only. Preserve all hrefs and labels; no CSS/JS modifications. Retain original axe scan and add scroll-position evidence, viewport screenshot, trial click, and 44px rendered size plus unobscured central 24px hit area checks."
     }
   ]
 }

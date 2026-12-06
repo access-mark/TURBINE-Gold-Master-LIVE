@@ -54,7 +54,19 @@ def main():
             require(name=="product-stack.html" and expected.count("</head>")==1,"preload scope "+name)
             expected=expected.replace("</head>",entry["preload"]+"</head>")
         require(not entry.get("paragraphClassRemovals"),"original paragraph typography must remain intact")
-        require(actual==expected and actual.count(entry["figure"])==1,"change outside approved hero artwork and bounded performance correction "+name)
+        if name=="enterprise.html":
+            section_pattern=r'<section class="section alt" aria-labelledby="enterprise-model-heading">[\s\S]*?</section>'
+            sections=re.findall(section_pattern,expected)
+            require(len(sections)==1,"enterprise model section inventory")
+            model=sections[0]
+            new_model=model
+            for href,label in (("sales-and-crm.html","Explore CRM &amp; sales ↗"),("product-stack.html#run","Explore operations ↗"),("business-intelligence.html","Explore business intelligence ↗")):
+                old_link='<a href="'+href+'">'+label+'</a>'
+                new_link='<a class="btn ghost" href="'+href+'">'+label+'</a>'
+                require(new_model.count(old_link)==1,"original enterprise model link "+href)
+                new_model=new_model.replace(old_link,new_link,1)
+            expected=expected.replace(model,new_model,1)
+        require(actual==expected and actual.count(entry["figure"])==1,"change outside approved artwork and bounded accessibility/performance correction "+name)
         for tag in ("form","select","h1"):
             pat=rf'<{tag}\b[^>]*>[\s\S]*?</{tag}>'
             require(re.findall(pat,actual)==re.findall(pat,original),"original control or heading changed: "+name)
@@ -68,5 +80,5 @@ def main():
     require(sum(a["bytes"] for a in assets)==manifest["totalAssetBytes"]<=850000,"asset family budget")
     original=(ROOT/"assets/turbine-r63-partner-1672.webp").read_bytes()
     require(len(original)==91648 and hashlib.sha256(original).hexdigest()=="cce8b18509c994031de3ae74574d791edba56110aa22e06c3006f72e4e477c25","accepted partnership image changed")
-    print("R64P2_SOURCE_RESULT PASS: three hero and four contextual integrations, 15 verified WebPs, 93 other pages and all original content/control files preserved")
+    print("R64P4_SOURCE_RESULT PASS: three hero and four contextual integrations; three native Enterprise model CTA hit areas, 15 verified WebPs, 93 other pages and all original content/control files preserved")
 if __name__=="__main__":main()

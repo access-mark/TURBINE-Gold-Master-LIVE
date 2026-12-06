@@ -72,6 +72,32 @@ def case(browser,origin,entry,profile,theme,out,axe):
         require(metrics["loadedDMFaces"]>0 and not metrics["brokenVisibleImages"],"font or image regression")
         scan=qa.axe_scan(p,axe)
         row["axe"]=scan
+        if entry["page"]=="enterprise.html":
+            # Preserve the original artwork-scroll axe scan; collect viewport evidence
+            # before any interaction changes the scroll position.
+            model=p.locator('section[aria-labelledby="enterprise-model-heading"]')
+            links=model.locator(".three > article > a")
+            expect(links).to_have_count(3)
+            row["artworkScrollTargets"]=links.evaluate_all("""nodes=>{
+              const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
+              const header=document.querySelector('.header'),launcher=document.querySelector('.trial-launch');
+              return {scrollY:scrollY,viewport:[innerWidth,innerHeight],header:header?rect(header):null,launcher:launcher?rect(launcher):null,targets:nodes.map(e=>({href:e.getAttribute('href'),rect:rect(e)}))};
+            }""")
+            p.screenshot(path=str(out/("enterprise-"+profile+"-"+theme+"-artwork-scroll-viewport.png")),animations="disabled",timeout=30000)
+            row["operatingModelTargets"]=[]
+            for index,href in enumerate(("sales-and-crm.html","product-stack.html#run","business-intelligence.html")):
+                target=links.nth(index)
+                expect(target).to_have_attribute("href",href)
+                expect(target).to_have_class("btn ghost")
+                target.evaluate("e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})")
+                target.click(trial=True,timeout=10000)
+                size=target.evaluate("""e=>{
+                  const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+                  const hits=[-12,0,12].every(dx=>[-12,0,12].every(dy=>{const n=document.elementFromPoint(x+dx,y+dy);return n===e||e.contains(n)}));
+                  return {href:e.getAttribute('href'),width:r.width,height:r.height,center24pxHitArea:hits,scrollY:scrollY};
+                }""")
+                row["operatingModelTargets"].append(size)
+                require(size["width"]>=44 and size["height"]>=44 and size["center24pxHitArea"],"enterprise operating-model CTA hit area "+json.dumps(size))
         require(not scan["violations"],"axe "+json.dumps(scan["violations"]))
         layout.screenshot(path=str(out/(entry["page"][:-5]+"-"+profile+"-"+theme+".png")),animations="disabled",timeout=30000)
         require(not(errors or blocked or bad or font),"browser/request issues "+str((errors,blocked,bad,font)))
