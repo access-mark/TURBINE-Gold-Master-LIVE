@@ -9,19 +9,37 @@ PROFILES={"desktop":(1920,1080),"tablet":(768,1024),"mobile":(390,844),"reflow":
 PAGES=json.loads((ROOT/".github/r64/asset-manifest.json").read_text())["pages"]
 def require(ok,msg):
     if not ok:raise AssertionError(msg)
+# Capture authored/runtime loading policy before the screenshot harness intentionally
+# forces all images to decode. The settle logic is identical to qa.ready.
+def settle_render(page):
+    return page.evaluate("""async()=>{
+      for(const i of document.images)i.loading='eager';
+      await Promise.all(Array.from(document.images).map(i=>i.decode().catch(()=>{})));
+      await document.fonts.ready;
+      const key=()=>JSON.stringify([document.documentElement.scrollWidth,document.documentElement.scrollHeight,...Array.from(document.querySelectorAll('.header,.head-inner,main,.trial-launch')).map(e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})]);
+      let last='',same=0;
+      for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,70));const now=key();if(now===last)same++;else same=0;last=now;if(same>=3)return true;}
+      return false;
+    }""")
+
 def case(browser,origin,entry,profile,theme,out,axe):
     w,h=PROFILES[profile]
     c,errors,blocked,bad,font=qa.make_context(browser,origin,w,h,theme)
     p=c.new_page();row={"page":entry["page"],"profile":profile,"theme":theme,"pass":False}
     try:
-        require(qa.ready(p,origin,entry["page"]),"unstable page")
+        response=p.goto(origin+"/"+entry["page"],wait_until="load",timeout=30000)
+        require(response is not None and response.status==200,"navigation failure "+entry["page"])
         contextual=entry.get("placement",{}).get("mode")=="context"
         layout=p.locator("#r64-architecture-visual" if contextual else "#r64-architecture-hero");expect(layout).to_have_count(1)
         fig=layout.locator("figure[data-r64-artwork]");expect(fig).to_have_count(1)
         img=fig.locator("img");expect(img).to_be_visible()
+        row["initialLoadingPolicy"]={"loading":img.get_attribute("loading"),"fetchpriority":img.get_attribute("fetchpriority")}
         if contextual:
             expect(img).to_have_attribute("loading","lazy")
             expect(img).to_have_attribute("fetchpriority","low")
+        else:
+            expect(img).to_have_attribute("loading","eager")
+        require(settle_render(p),"unstable page")
         img.scroll_into_view_if_needed()
         img.evaluate("async img=>{await img.decode();await document.fonts.ready}")
         link=fig.locator("a");expect(link).to_have_attribute("href",entry["assets"][0]["path"])
