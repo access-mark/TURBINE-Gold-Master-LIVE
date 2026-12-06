@@ -12,7 +12,7 @@ def main():
     target={x["page"]:x for x in manifest["pages"]}
     require(set(target)=={"platform.html","product-stack.html","enterprise.html","command.html","why-turbine.html","capabilities.html","about.html"},"page scope")
     assets=[a for x in target.values() for a in x["assets"]]
-    require(len(assets)==14 and len({x["path"] for x in assets})==14,"asset inventory")
+    require(len(assets)==15 and len({x["path"] for x in assets})==15,"asset inventory")
     allowed=set(target)|{x["path"] for x in assets}|{".github/r64/asset-manifest.json",".github/r64/source_guard.py",".github/r64/artwork.py",".github/r64/performance.py",".github/workflows/r64-enterprise-artwork.yml",".github/r63/page-visual-register.json",".github/r63/approved-artwork-manifest.json"}
     changed=set(git("diff","--name-only",BASE,"HEAD").decode().splitlines())
     require(changed==allowed,"unexpected or missing changed paths: "+str(sorted(changed^allowed)))
@@ -31,7 +31,15 @@ def main():
         matches=list(pattern.finditer(original))
         require(len(matches)==1 and "<h1" in matches[0].group(2),"original hero structure "+name)
         expected=pattern.sub(lambda m:m.group(1)+'<div class="split" id="r64-architecture-hero"><div>'+m.group(2)+'</div>'+entry["figure"]+'</div></div></div>',original,count=1)
-        require(actual==expected and actual.count(entry["figure"])==1,"change outside approved hero artwork "+name)
+        if entry.get("preload"):
+            require(name in {"platform.html","capabilities.html","product-stack.html"} and expected.count("</head>")==1,"preload scope "+name)
+            expected=expected.replace("</head>",entry["preload"]+"</head>")
+        if entry.get("paragraphClassRemovals"):
+            require(name=="enterprise.html" and len(entry["paragraphClassRemovals"])==2,"paragraph typography scope")
+            for original_paragraph in entry["paragraphClassRemovals"]:
+                require(expected.count(original_paragraph)==1 and original_paragraph.startswith('<p class="lead">'),"original enterprise paragraph")
+                expected=expected.replace(original_paragraph,original_paragraph.replace(' class="lead"',"",1),1)
+        require(actual==expected and actual.count(entry["figure"])==1,"change outside approved hero artwork and bounded performance correction "+name)
         for tag in ("form","select","h1"):
             pat=rf'<{tag}\b[^>]*>[\s\S]*?</{tag}>'
             require(re.findall(pat,actual)==re.findall(pat,original),"original control or heading changed: "+name)
@@ -45,5 +53,5 @@ def main():
     require(sum(a["bytes"] for a in assets)==manifest["totalAssetBytes"]<=850000,"asset family budget")
     original=(ROOT/"assets/turbine-r63-partner-1672.webp").read_bytes()
     require(len(original)==91648 and hashlib.sha256(original).hexdigest()=="cce8b18509c994031de3ae74574d791edba56110aa22e06c3006f72e4e477c25","accepted partnership image changed")
-    print("R64_SOURCE_RESULT PASS: seven exact hero integrations, 14 verified WebPs, 93 other pages and all original content/control files preserved")
+    print("R64P1_SOURCE_RESULT PASS: seven exact hero integrations, 15 verified WebPs, 93 other pages and all original content/control files preserved")
 if __name__=="__main__":main()

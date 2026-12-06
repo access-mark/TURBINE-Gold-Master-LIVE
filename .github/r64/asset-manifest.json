@@ -1,12 +1,12 @@
 {
-  "status": "CANDIDATE_IMPLEMENTED_NOT_QUALIFIED",
+  "status": "R64P1_PERFORMANCE_CORRECTION_NOT_QUALIFIED",
   "baseline": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c",
   "pages": [
     {
       "page": "platform.html",
       "role": "platform",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"platform\"><a aria-label=\"Open full-size platform illustration\" href=\"assets/turbine-r64-platform.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative connected operating model. Customer, quote, delivery, invoice and payment are linked to the same TURBINE BusinessOS business records and actions. Today, Flow and Guide provide context. Original records retain authority.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-platform.webp\" srcset=\"assets/turbine-r64-platform-840.webp 840w, assets/turbine-r64-platform.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual operating model · Connected records from enquiry to payment · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"platform\"><a aria-label=\"Open full-size platform illustration\" href=\"assets/turbine-r64-platform.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative connected operating model. Customer, quote, delivery, invoice and payment are linked to the same TURBINE BusinessOS business records and actions. Today, Flow and Guide provide context. Original records retain authority.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-platform.webp\" srcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual operating model · Connected records from enquiry to payment · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-platform.webp",
@@ -17,20 +17,21 @@
           "git": "2a55792146c6f457a9c976a59bbf653023abbaee"
         },
         {
-          "path": "assets/turbine-r64-platform-840.webp",
-          "width": 840,
-          "height": 473,
-          "bytes": 27812,
-          "sha256": "915411c4a706a3844c7ac750b1b8e418902ce912a60558ab47f27c6dcafcf94b",
-          "git": "1a8487a9251de55e36bee5a09d1f0dca80478c49"
+          "path": "assets/turbine-r64-platform-720.webp",
+          "width": 720,
+          "height": 405,
+          "bytes": 18392,
+          "sha256": "14176cb30b38b13570d1c73c736708957ef7c747ca321f877511d1bf4a85ce92",
+          "git": "1a7fdf17d9914d928edcb4be637f356268a8a601"
         }
-      ]
+      ],
+      "preload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>"
     },
     {
       "page": "product-stack.html",
       "role": "operating-model",
       "origin": "generated conceptual illustration",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"operating-model\"><a aria-label=\"Open full-size operating model illustration\" href=\"assets/turbine-r64-operating-model.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual TURBINE BusinessOS illustration with Grow, Run and Scale connected to one central operating environment. These are native working areas, not separate products or feature packs.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-operating-model.webp\" srcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model.webp 1600w\" width=\"1600\"/></a><figcaption>One native BusinessOS · Grow, Run and Scale are connected working areas · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"operating-model\"><a aria-label=\"Open full-size operating model illustration\" href=\"assets/turbine-r64-operating-model.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual TURBINE BusinessOS illustration with Grow, Run and Scale connected to one central operating environment. These are native working areas, not separate products or feature packs.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-operating-model.webp\" srcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" width=\"1600\"/></a><figcaption>One native BusinessOS · Grow, Run and Scale are connected working areas · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-operating-model.webp",
@@ -47,8 +48,17 @@
           "bytes": 45780,
           "sha256": "2f472339a7377dc2216eb9adc060a87f6a2b58bb2b558b17303bf9b8bbc132c1",
           "git": "7716af1a3e32b56950b6cb989fac340687474473"
+        },
+        {
+          "path": "assets/turbine-r64-operating-model-1120.webp",
+          "width": 1120,
+          "height": 630,
+          "bytes": 53180,
+          "sha256": "5b0a01bfa6d09be07c2a6322abaa4d35d2363cfa5dee6546117a74ffcfbcdfd5",
+          "git": "67cef1b91ea7601d0dfcafe1207e0d65ed7a716e"
         }
-      ]
+      ],
+      "preload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>"
     },
     {
       "page": "enterprise.html",
@@ -72,6 +82,10 @@
           "sha256": "da558241284bb42885224d058f9c71d39714ee6d97d05a8313c98eb5a404cf88",
           "git": "1bada89a226b242d8b9862ac766692eddad7cda6"
         }
+      ],
+      "paragraphClassRemovals": [
+        "<p class=\"lead\">Connect the work behind your organisation: customer commitments, people, procurement, delivery, financial evidence and decisions across teams, entities and locations.</p>",
+        "<p class=\"lead\">TURBINE BusinessOS is designed around one native operating environment. Large Enterprise starts at a proposed R4,999 per month excluding VAT. Expand through a recommended predefined capacity pack as your organisation grows, without a mandatory sales meeting, bespoke quotation or an unqualified promise to replace your ERP.</p>"
       ]
     },
     {
@@ -126,7 +140,7 @@
       "page": "capabilities.html",
       "role": "capabilities",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"capabilities\"><a aria-label=\"Open full-size capabilities illustration\" href=\"assets/turbine-r64-capabilities.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative native capability landscape. Grow includes marketing, CRM and sales; Run includes work, procurement and finance; Scale includes reporting, Guide and DataPort. All are intended working areas within the same BusinessOS.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-capabilities.webp\" srcset=\"assets/turbine-r64-capabilities-840.webp 840w, assets/turbine-r64-capabilities.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative capability groups · One native platform, not feature packs · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"capabilities\"><a aria-label=\"Open full-size capabilities illustration\" href=\"assets/turbine-r64-capabilities.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative native capability landscape. Grow includes marketing, CRM and sales; Run includes work, procurement and finance; Scale includes reporting, Guide and DataPort. All are intended working areas within the same BusinessOS.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-capabilities.webp\" srcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative capability groups · One native platform, not feature packs · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-capabilities.webp",
@@ -137,14 +151,15 @@
           "git": "2c9ffa8f88f879ff6ee594c9c46c7aab0381ca78"
         },
         {
-          "path": "assets/turbine-r64-capabilities-840.webp",
-          "width": 840,
-          "height": 473,
-          "bytes": 24916,
-          "sha256": "6ee5defa05d5c803febdcc71588196f7e65affa4ad7552971e395e0d1ba5e701",
-          "git": "65ad1fc7563692fb7a535917972618b1de288797"
+          "path": "assets/turbine-r64-capabilities-720.webp",
+          "width": 720,
+          "height": 405,
+          "bytes": 17062,
+          "sha256": "8a2fcc3d0cc05b7a14711e42a1662201251f4e66c2af28bbb9c9db10f0b2b101",
+          "git": "635c47f2b69e5585455ad6e3d6e5dc98d49bcc41"
         }
-      ]
+      ],
+      "preload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>"
     },
     {
       "page": "about.html",
@@ -171,6 +186,13 @@
       ]
     }
   ],
-  "totalAssetBytes": 790992,
-  "boundaries": "Conceptual artwork only. Existing product evidence, live activation, commercial scope and all original hero copy and routes preserved."
+  "totalAssetBytes": 826898,
+  "boundaries": "Conceptual artwork only. Existing product evidence, live activation, commercial scope and all original hero copy and routes preserved.",
+  "remediation": {
+    "predecessor": "9c90f83383a601c44be919eff328beddd9a0d3b0",
+    "originalRun": 47676170902,
+    "desktop": "Enterprise font-dependent lead width caused 64px reflow; Product Stack image was LCP.",
+    "mobile": "Platform and Capabilities image LCP regressions.",
+    "treatment": "Retain full resolution. Add intermediate Product Stack and smaller mobile variants, matching responsive image preload, standard enterprise paragraph typography. No CSS, JS or performance threshold changes."
+  }
 }
