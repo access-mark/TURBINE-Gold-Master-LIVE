@@ -1,0 +1,53 @@
+{
+  "baseline": "44aa1f46d281160ea131e961e755740aa06a7ee3",
+  "baselineTree": "c21550b69c80db32efa2d7e552907ee6154f05a4",
+  "status": "CANDIDATE_NOT_QUALIFIED",
+  "intent": "Outcome-led opening copy and seven intelligent-adoption narratives. No visual convergence completion claimed.",
+  "edits": [
+    {
+      "path": "index.html",
+      "before": "One connected operating environment, from your first customer enquiry to your final payment. Help shape it through five exclusive closed-beta waves.",
+      "after": "TURBINE is being built to connect your website, customers, work, people and finances. Help shape it through five exclusive closed-beta waves."
+    },
+    {
+      "path": "index.html",
+      "before": "Your website. Your customers. Your work. Your people. Your money. They belong to the same business. TURBINE is being built to replace fragmented business applications with one complete operating system, so you can run your business instead of managing your software.",
+      "after": "Find customers, keep track of commitments, deliver the work and understand your money. TURBINE is being built to replace fragmented business applications with one complete operating system, so you can focus on running your business instead of managing software."
+    },
+    {
+      "path": "adoption.html",
+      "before": "Move from disconnected applications to one operating environment. All five subscription bands are intended to start through the same self-service route. Guided fit checks must validate migration, integration, workload and governance requirements, including corporate and multi-entity boundaries, before qualified activation. Unsupported configurations cannot proceed.",
+      "after": "Start with the business you already run. Move from disconnected applications to one operating environment at a pace your business can manage. All five subscription bands are intended to use the same self-service route, with guided checks for migration, integrations, workload and governance, including corporate and multi-entity requirements. Unsupported configurations cannot be activated."
+    },
+    {
+      "path": "getting-started.html",
+      "before": "For all five subscription bands, including Large Enterprise, the intended route is self-service registration and guided setup without a mandatory sales meeting. Automated fit checks must validate supported workloads before activation. Optional, separately approved migration assistance is not a condition of direct adoption; unsupported configurations remain unavailable.",
+      "after": "Start with your business details, choose the right capacity and follow guided setup. The intended self-service route is the same for all five subscription bands, including Large Enterprise, without a mandatory sales meeting. Automated checks must confirm workload fit before activation. Separately approved migration assistance is optional; unsupported configurations remain unavailable."
+    },
+    {
+      "path": "guide.html",
+      "before": "TURBINE Guide is intended to make a complete operating system easier to use without sacrificing control, auditability or the authority of original business records.",
+      "after": "Know what needs attention, understand why it matters and find the next useful step. TURBINE Guide is designed to help you work with confidence while preserving permissions, auditability and the authority of original business records."
+    },
+    {
+      "path": "journeys.html",
+      "before": "These connected examples show how customers, work, purchasing, inventory and money should move through one coherent business environment. Each is an intended journey, subject to validated product capabilities.",
+      "after": "Follow a customer enquiry through to payment, or a purchasing decision through to delivery. Explore how customers, work, stock and money could stay connected in one business environment. These illustrative journeys depend on validated product capabilities."
+    },
+    {
+      "path": "migration.html",
+      "before": "Bring the records you rely on from spreadsheets and existing business applications into TURBINE. DataPort is designed for governed import, reconciliation and export so redundant systems can be retired safely.",
+      "after": "Keep the customer, supplier, stock and financial records your business depends on. DataPort is designed to help you map, validate, reconcile and export records from existing spreadsheets and applications before retiring redundant systems safely."
+    },
+    {
+      "path": "my-business.html",
+      "before": "You do not need to change how you describe your work to fit TURBINE. Tell us how you run things today, and follow a simple example of what could be easier tomorrow.",
+      "after": "Whether you are starting out, working for yourself or leading an established organisation, begin with the way your business works today. Choose your situation and explore a practical example of a more connected working day."
+    },
+    {
+      "path": "commercial-adoption.html",
+      "before": "All five subscription bands are intended to enter through self-service trial setup, not a sales project. Guided fit checks and DataPort support qualified migration. Separately approved optional partner assistance must not create a mandatory sales or implementation dependency.",
+      "after": "Choose a standard subscription, explore the intended self-service trial and understand what needs to be proven before moving your business. All five subscription bands follow the same intended route. Guided fit checks and DataPort support qualified migration; separately approved partner assistance remains optional, not a sales or implementation requirement."
+    }
+  ]
+}
