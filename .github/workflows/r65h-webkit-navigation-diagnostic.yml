@@ -1,0 +1,30 @@
+name: R65H isolated WebKit navigation diagnostic
+on:
+  push:
+    branches: [r65h-webkit-navigation-diagnostic]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  compare:
+    name: Baseline and candidate native click timing comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65h-nav-venv
+          /tmp/r65h-nav-venv/bin/pip install playwright==1.65.3
+          /tmp/r65h-nav-venv/bin/python -m playwright install --with-deps webkit
+          npm install --prefix /tmp/r64-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r65h-nav-venv/bin/python .github/r65h-navdiag/compare.py --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r65h-navdiag
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65h-webkit-navigation-diagnostic
+          path: /tmp/r65h-navdiag
+          retention-days: 14
