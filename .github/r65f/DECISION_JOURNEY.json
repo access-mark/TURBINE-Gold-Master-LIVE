@@ -1,0 +1,73 @@
+{
+  "baseline": "82bd03779e2925978c7c674fa65677165a7fdc01",
+  "status": "CANDIDATE_NOT_QUALIFIED",
+  "intent": "Product-first homepage narrative, earlier business chooser and practical decision routes; seven outcome-led growth pages",
+  "anchors": [
+    "<section class=\"page-hero\" id=\"market-routes\"",
+    "<section class=\"hero\" id=\"r15-product-hero\"",
+    "<section class=\"f500 f500-section f500-section-alt\" aria-labelledby=\"f500-home-kit\"",
+    "<section aria-labelledby=\"startup-heading\" class=\"section\" id=\"startup-narrative\"",
+    "<section aria-labelledby=\"business-chooser-title\" class=\"section alt business-first\" id=\"choose-your-story\"",
+    "<section class=\"section\" id=\"grow-run-scale\""
+  ],
+  "order": [
+    1,
+    0,
+    4,
+    2,
+    3
+  ],
+  "decision": "<section class=\"section\" id=\"visitor-decision-guide\" aria-labelledby=\"visitor-decision-heading\"><div class=\"wrap\"><div class=\"section-head\"><div class=\"eyebrow\">YOUR NEXT STEP</div><h2 id=\"visitor-decision-heading\">Make the decision with confidence.</h2><p class=\"lead\">See what is being built, understand the proposed costs and explore how your existing records could move. No sales meeting or live registration is needed to explore the preview.</p></div><div class=\"three\"><article class=\"tile\"><div class=\"number\">01 / PRODUCT EVIDENCE</div><h3>Can I see how it works?</h3><p>Explore actual development screens and sample business journeys. See how Today and Flow are designed to keep customer commitments and work connected.</p><a href=\"experience.html\">See the actual BusinessOS ↗</a></article><article class=\"tile\"><div class=\"number\">02 / COMMERCIAL VALUE</div><h3>What could I stop paying for?</h3><p>Compare your current software subscriptions with the proposed TURBINE model. Include the tools and external services you would still need.</p><a href=\"pricing.html#savings\">Compare potential software costs ↗</a></article><article class=\"tile\"><div class=\"number\">03 / SAFE ADOPTION</div><h3>Can I keep my business history?</h3><p>Explore the intended DataPort process for mapping, validating and reconciling records before deciding what existing software can safely be retired.</p><a href=\"migration.html\">Explore DataPort and migration ↗</a></article></div><p class=\"capability-small-note\">Development evidence and illustrative journeys only. Final service availability, pricing and commercial activation remain subject to qualification.</p></div></section>",
+  "edits": [
+    {
+      "path": "marketing.html",
+      "before": "A business needs customers before it needs a quotation. TURBINE is being designed to connect the whole customer-acquisition journey with the same operating system you use to deliver and get paid.",
+      "after": "Help customers discover your business, turn enquiries into opportunities and follow the resulting work through to payment. TURBINE is being designed to connect customer acquisition to the same operating environment you use to run the business."
+    },
+    {
+      "path": "website-studio.html",
+      "before": "Build your online presence around the business you actually run. Website Studio is intended to guide you from approved business information to a reviewed, customer-facing website.",
+      "after": "Give customers a clear reason to choose your business and an easy way to get in touch. Website Studio is intended to guide you from approved business information to a reviewed, customer-facing website."
+    },
+    {
+      "path": "search-and-seo.html",
+      "before": "Customers search for services, products and answers. TURBINE is intended to help business owners prepare useful website content and understand how search discovery contributes to customer demand.",
+      "after": "When someone searches for what you offer, useful and accurate content can help them discover your business. TURBINE is intended to guide website content preparation and help you understand how search contributes to customer demand."
+    },
+    {
+      "path": "digital-advertising.html",
+      "before": "Advertising should support a business outcome, not simply produce clicks. TURBINE is being designed to connect campaign planning and approved spending with customer enquiries and commercial results.",
+      "after": "Understand what your advertising budget is intended to achieve, who responds and what business results follow. TURBINE is being designed to connect campaign planning and approved spend with customer enquiries and commercial outcomes."
+    },
+    {
+      "path": "social-marketing.html",
+      "before": "Social media can help people discover a business, but the activity must connect to customer conversations and accountable work. TURBINE is intended to coordinate content and approved channel activity.",
+      "after": "Plan what your business wants to say, review the content and follow the customer conversations it generates. TURBINE is intended to coordinate content and approved social channel activity with accountable customer follow-up."
+    },
+    {
+      "path": "marketing-automation.html",
+      "before": "Marketing automation should remove routine work without removing responsibility. TURBINE is intended to bring the right follow-up into Today and Flow, within approved business rules.",
+      "after": "Know which enquiry needs a response, which customer needs a follow-up and what should happen next. TURBINE is intended to bring routine follow-up into Today and Flow within approved business rules, without removing human responsibility."
+    },
+    {
+      "path": "marketing-intelligence.html",
+      "before": "Marketing reports should answer business questions, not simply show clicks and impressions. TURBINE is intended to relate approved campaign and channel activity to real customer and financial outcomes.",
+      "after": "Which activity generated an enquiry? Which opportunities became customers? What did acquisition cost? TURBINE is intended to connect approved campaign and channel activity to customer and financial outcomes, rather than report clicks alone."
+    },
+    {
+      "path": "index.html",
+      "before": "Guided website creation, search, content, authorised advertising, social marketing, WhatsApp and email connect to customer relationships and sales.",
+      "after": "Help someone discover your business, keep the enquiry together and follow it through to a quotation. Intended growth tools connect website creation, search, content, authorised advertising, social marketing, WhatsApp and email to sales."
+    },
+    {
+      "path": "index.html",
+      "before": "Connect customers, orders, service, projects, people, purchasing, stock, production, assets and money in one business context.",
+      "after": "See what was promised, who is doing the work and what still needs paying. Intended operating tools connect customers, orders, service, projects, people, purchasing, stock, production, assets and money."
+    },
+    {
+      "path": "index.html",
+      "before": "Use Today, Flow and Guide, native automation, reporting and DataPort to keep growth manageable. Command manages the service behind the scenes.",
+      "after": "Find the next useful action, understand the result and bring existing records with you. Today, Flow, Guide, native automation, reporting and DataPort are intended to support growth. Command governs the service behind the scenes."
+    }
+  ]
+}
