@@ -1,0 +1,260 @@
+name: R53 Founding 500 enterprise preview and full regression
+on:
+  push:
+    branches: [r53-founding-enterprise-preview]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  cta_geometry:
+    name: Non-overlapping CTA and link geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r53-venv/bin/python .github/r52/cta_geometry.py --engine ${{ matrix.engine }} --output /tmp/r53-cta
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-cta-${{ matrix.engine }}
+          path: /tmp/r53-cta
+          retention-days: 14
+  enterprise_end_to_end:
+    name: Enterprise no-touch end-to-end (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r53-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r53-venv/bin/python .github/r53/enterprise.py --engine ${{ matrix.engine }} --axe /tmp/r53-axe/node_modules/axe-core/axe.min.js --output /tmp/r53-enterprise
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-enterprise-${{ matrix.engine }}
+          path: /tmp/r53-enterprise
+          retention-days: 14
+  pricing_geometry:
+    name: Pricing card row alignment (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r53-venv/bin/python .github/r51/pricing_alignment.py --engine ${{ matrix.engine }} --output /tmp/r53-pricing
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-pricing-${{ matrix.engine }}
+          path: /tmp/r53-pricing
+          retention-days: 14
+  source:
+    name: Whole-site narrative, links, SEO and preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r53/source_guard.py
+          python3 .github/r46/seo.py
+  capacity:
+    name: Fixed capacity catalogue and preservation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r53-venv/bin/python .github/r53/capacity.py --engine ${{ matrix.engine }} --output /tmp/r53-capacity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-capacity-${{ matrix.engine }}
+          path: /tmp/r53-capacity
+          retention-days: 14
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r53-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r53-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-geometry-${{ matrix.engine }}
+          path: /tmp/r53-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r53-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r53-venv/bin/python .github/r53/experience_qualification.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r53-axe/node_modules/axe-core/axe.min.js --output /tmp/r53-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r53-render
+          retention-days: 14
+
+  runtime:
+    name: Full runtime inventory and hostile holds ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r53-venv/bin/python .github/r46/runtime.py --profile ${{ matrix.profile }} --output /tmp/r53-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-runtime-${{ matrix.profile }}
+          path: /tmp/r53-runtime
+          retention-days: 14
+
+  synthetic:
+    name: Registration fail-closed and synthetic response contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r53-venv/bin/python .github/r46/commercial.py --output /tmp/r53-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-synthetic
+          path: /tmp/r53-synthetic
+          retention-days: 14
+
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r53-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r53-venv/bin/python .github/r46/performance.py --profile ${{ matrix.profile }} --output /tmp/r53-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-performance-${{ matrix.profile }}
+          path: /tmp/r53-performance
+          retention-days: 14
+
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r53-venv
+          /tmp/r53-venv/bin/pip install playwright==1.65.3
+          /tmp/r53-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r53-venv/bin/python .github/r53/experience_qualification.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r53-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r53-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r53-interactions
+          retention-days: 14
