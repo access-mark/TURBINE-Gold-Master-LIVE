@@ -1,0 +1,44 @@
+name: R65H P3 isolated native navigation and source preflight
+on:
+  push:
+    branches: [r65h-p3-navigation-preflight]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Exact candidate source and whole-site preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a"
+          test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+          python3 .github/r65h/source_guard.py
+          python3 .github/r58/seo.py
+  native:
+    name: WebKit native early and settled navigation comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/p3-venv
+          /tmp/p3-venv/bin/pip install playwright==1.65.3
+          /tmp/p3-venv/bin/python -m playwright install --with-deps webkit
+      - run: /tmp/p3-venv/bin/python .github/r65h-p3-preflight/navigation.py --output /tmp/p3-native
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65h-p3-native-navigation
+          path: /tmp/p3-native
+          retention-days: 14
