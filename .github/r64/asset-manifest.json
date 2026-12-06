@@ -1,5 +1,5 @@
 {
-  "status": "R64P4_ACCESSIBILITY_CORRECTION_NOT_QUALIFIED",
+  "status": "R64P4_QUALIFIED_DEPLOYED",
   "baseline": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c",
   "pages": [
     {
@@ -231,5 +231,13 @@
       "finding": "Chromium 768x1024 dark: existing Enterprise CRM link partially obscured; safe clickable diameter 23.6px vs required 24px. Reproduced on repeat.",
       "treatment": "Apply existing btn ghost class to the three operating-model card links only. Preserve all hrefs and labels; no CSS/JS modifications. Retain original axe scan and add scroll-position evidence, viewport screenshot, trial click, and 44px rendered size plus unobscured central 24px hit area checks."
     }
-  ]
+  ],
+  "deployedCommit": "6fd24e09da4b64ed6f55d649ac992ae0e895e009",
+  "qualifiedHead": "df1ff7c11ca4ac1af5d18910aa66dddf8780dfd6",
+  "qualificationRun": 47680397795,
+  "qualificationJobs": {
+    "passed": 28,
+    "total": 28
+  },
+  "deploymentRun": 47681186406
 }
