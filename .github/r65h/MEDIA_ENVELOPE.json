@@ -2,7 +2,7 @@
   "baseline": "b40fcf05eef0ebe6e7ac53b975e68da1ebd51063",
   "baselineTree": "d67f26f336478abbcd58e9b10aa443b2a68481e4",
   "status": "CANDIDATE_NOT_QUALIFIED",
-  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.",
+  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.",
   "limits": {
     "landscapeFrameCssPx": 1100,
     "articleFrameCssPx": 1000,
@@ -85,6 +85,21 @@
       "path": "founding-500.css",
       "before": ".f500-kit-details figure {\n  margin: 0;\n  overflow: hidden;",
       "after": ".f500-kit-details figure {\n  width: min(100%, 265px);\n  justify-self: center;\n  margin: 0;\n  overflow: hidden;"
+    },
+    {
+      "path": "enterprise.html",
+      "before": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), 720px\"",
+      "after": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), (max-width: 2156px) 50vw, 1078px\""
     }
-  ]
+  ],
+  "failedEvidence": {
+    "head": "135bfbc38d70fa4dcb3fd2ed333bc85219d33827",
+    "run": 47713648781,
+    "jobs": [
+      146284854959,
+      146284854985,
+      146284855009
+    ],
+    "result": "Each engine passed 184/192 cases. All eight failures per engine were Enterprise Today at 1920, 2560, 3440 and 3840, both themes. The authored 720px desktop sizes hint selected the 720px raster for rendered widths 868.4–1078px. Correct sizes only; retain all raster, geometry, performance and other gates."
+  }
 }
