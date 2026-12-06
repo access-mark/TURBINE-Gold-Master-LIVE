@@ -23,7 +23,7 @@ def measure(page,path,width,height):
         }""")
         flow=width<=768 or height<=384
         require(value["position"]==("relative" if flow else "fixed"),"wrong CTA positioning")
-        require(value["visibility"]=="visible" and value["width"]>0 and value["height"]>=44,"CTA not visible or usable")
+        require(value["visibility"]=="visible" and value["width"]>0 and value["height"]>=44,"CTA not visible or usable: "+json.dumps(value))
         require(value["left"]>=-1 and value["right"]<=width+1,"CTA horizontal overflow")
         if flow:
             require(value["precedes"] and value["bottom"]<=value["mainTop"]+1,"CTA overlaps main content")
@@ -72,11 +72,29 @@ def page_case(browser,origin,path,w,h,theme,out,js=True,interactive=False):
         response=p.goto(origin+"/"+path,wait_until="load",timeout=30000)
         require(response and (response.status==200 or (path=="404.html" and response.status==404)),"navigation failure")
         await_geometry_ready(p)
+        # The campaign's hero may hide a fixed desktop CTA, but must never
+        # suppress the normal-flow CTA. Prove the original desktop behaviour
+        # and the mobile behaviour rather than ignoring the homepage.
+        if js and path=="index.html":
+            p.wait_for_function("()=>document.documentElement.classList.contains('f500-campaign-in-view')",timeout=10000)
+            home_launch=p.locator(".trial-launch")
+            fixed=w>768 and h>384
+            if fixed:
+                require(home_launch.evaluate("e=>{const s=getComputedStyle(e);return s.position==='fixed'&&s.visibility==='hidden'&&s.pointerEvents==='none'}"),"desktop campaign suppression lost")
+                p.evaluate("()=>window.scrollTo(0,document.documentElement.scrollHeight)")
+                p.wait_for_function("()=>!document.documentElement.classList.contains('f500-campaign-in-view')",timeout=10000)
+                await_geometry_ready(p)
+                require(home_launch.evaluate("e=>getComputedStyle(e).visibility==='visible'"),"desktop CTA did not return after leaving campaign")
+            else:
+                expect(home_launch).to_be_visible()
+                require(home_launch.evaluate("e=>{const s=getComputedStyle(e);return s.position==='relative'&&s.visibility==='visible'&&s.pointerEvents!=='none'}"),"campaign incorrectly suppresses in-flow CTA")
         result=measure(p,path,w,h)
         if interactive and result and w<=768:
             launch=p.locator(".trial-launch")
             launch.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
             launch.click(trial=True,timeout=10000)
+            if js and path=="index.html":
+                launch.click();expect(p).to_have_url(re.compile(r"/trial\.html#request$"))
             if js and path=="pricing.html":
                 link=p.locator("#enterprise-plan [data-price-amount]")
                 link.click();expect(p.locator("#cost-turbine")).to_have_value("4999")
@@ -84,7 +102,7 @@ def page_case(browser,origin,path,w,h,theme,out,js=True,interactive=False):
                 launch.click();expect(p).to_have_url(re.compile(r"/enterprise\.html#enterprise-discovery$"))
                 p.locator('#enterprise-discovery a[href="pricing.html#capacity-packs"]').click()
                 expect(p).to_have_url(re.compile(r"/pricing\.html#capacity-packs$"))
-        if interactive and w in (390,1536) and js and path in ("pricing.html","enterprise.html","contact.html"):
+        if interactive and w in (390,1536) and js and path in ("index.html","pricing.html","enterprise.html","contact.html"):
             p.goto(origin+"/"+path,wait_until="load",timeout=30000)
             p.screenshot(path=str(out/f"{path[:-5]}-{w}-{theme}.png"),animations="disabled",timeout=20000)
         require(not(errors or blocked or bad or font),"browser or request failures: "+str((errors,blocked,bad,font)))
@@ -100,7 +118,7 @@ def main():
     # Every engine checks both themes, narrow/tablet/short/desktop profiles and the primary commercial pages.
     for w,h in PROFILES:
         for theme in ("dark","light"):
-            for path in ("pricing.html","enterprise.html","contact.html"):
+            for path in ("index.html","pricing.html","enterprise.html","contact.html"):
                 cases.append((path,w,h,theme,True,True))
     for path in PAGES:
         cases.append((path,390,844,"dark",False,False))
