@@ -7,6 +7,14 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE="bc4ac0addcb27f87b20e9f525f7902e44d87c3bf"
 spec=importlib.util.spec_from_file_location("lab",ROOT/".github/r26/performance_lab.py")
 lab=importlib.util.module_from_spec(spec);spec.loader.exec_module(lab)
+# Add attribution to the accepted measurement only; CLS calculation, timings and
+# qualification thresholds remain exactly the same.
+_old_shift="store.shifts.push({time:e.startTime,value:e.value})"
+_new_shift="""store.shifts.push({time:e.startTime,value:e.value,sources:(e.sources||[]).map(s=>({tag:s.node?.nodeName||null,id:s.node?.id||null,cls:String(s.node?.className?.baseVal||s.node?.className||'').slice(0,120),previous:[s.previousRect.x,s.previousRect.y,s.previousRect.width,s.previousRect.height],current:[s.currentRect.x,s.currentRect.y,s.currentRect.width,s.currentRect.height]}))})"""
+assert lab.OBS.count(_old_shift)==1
+lab.OBS=lab.OBS.replace(_old_shift,_new_shift)
+assert lab.READ.count("return {lcpMs:")==1
+lab.READ=lab.READ.replace("return {lcpMs:","return {layoutShiftSources:r.shifts,lcpMs:")
 PAGES=("index.html","founding-500.html","experience.html","enterprise.html","trade-partnerships.html")
 def main():
     a=argparse.ArgumentParser();a.add_argument("--profile",choices=lab.PROFILES,required=True);a.add_argument("--output",type=Path,required=True);args=a.parse_args()
