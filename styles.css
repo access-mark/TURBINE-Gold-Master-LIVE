@@ -21,11 +21,11 @@
   --bg: #081525;
   --panel: #12243a;
   --panel2: #192e47;
-  --finish-surface: linear-gradient(145deg,#c8eaff0b 0%,transparent 42%,#00000010 100%);
-  --finish-page-edge: linear-gradient(90deg,#71d3e50b 0%,transparent 7%,transparent 93%,#71d3e50b 100%);
-  --finish-rim: inset 0 1px 0 #e0f6ff19,inset 1px 0 0 #c6eaff0b,inset -1px 0 0 #00000020;
-  --finish-lift: 0 6px 18px #00000018;
+  --finish-surface: linear-gradient(180deg,#c8eaff12,transparent);
+  --finish-rim: inset 0 1px 0 #e0f6ff14;
   --finish-frame-shadow: 0 3px 10px #0003,0 18px 40px #0004;
+  --finish-edge-top: #3b576e;
+  --finish-edge-side: #304961;
   --ink: #eef4fb;
   --muted: #a4b7ce;
   --line: #2b425b;
@@ -65,11 +65,11 @@ html[data-theme=light] {
   --bg: #f3f7fb;
   --panel: #fff;
   --panel2: #e8f0f7;
-  --finish-surface: linear-gradient(145deg,#ffffffa6 0%,transparent 42%,#123b6610 100%);
-  --finish-page-edge: linear-gradient(90deg,#123b660b 0%,transparent 7%,transparent 93%,#123b660b 100%);
-  --finish-rim: inset 0 1px 0 #ffffffd9,inset 1px 0 0 #ffffff99,inset -1px 0 0 #1427400b;
-  --finish-lift: 0 6px 18px #1427400b;
+  --finish-surface: linear-gradient(180deg,#ffffffb3,transparent);
+  --finish-rim: inset 0 1px 0 #ffffffd9;
   --finish-frame-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;
+  --finish-edge-top: #c8d9e7;
+  --finish-edge-side: #cfdeea;
   --ink: #142740;
   --muted: #4c6480;
   --line: #d5e1ec;
@@ -558,7 +558,7 @@ p {
   display: block;
 }
 .section.alt {
-  background: var(--finish-page-edge),color-mix(in srgb,var(--panel) 25%,var(--bg));
+  background: color-mix(in srgb,var(--panel) 25%,var(--bg));
 }
 .three {
   display: grid;
@@ -668,9 +668,10 @@ p {
 .callout {
   padding: clamp(26px, 3.2vw, 52px);
   border: 1px solid var(--line);
-  background: var(--finish-surface),linear-gradient(125deg,var(--panel2),var(--panel));
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
+  background: linear-gradient(125deg,var(--panel2),var(--panel));
   border-radius: 12px;
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  box-shadow: var(--finish-rim);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -799,7 +800,7 @@ p {
 }
 body {
   margin: 0;
-  background: var(--finish-page-edge),var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font: 400 var(--body-size)/1.75 "DM Sans",Arial,sans-serif;
   letter-spacing: .005em;
@@ -846,9 +847,10 @@ h3 {
 }
 .industry-card {
   border: 1px solid var(--line);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   border-radius: 12px;
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);
   display: flex;
   flex-direction: column;
@@ -880,10 +882,11 @@ h3 {
 }
 .journey-step {
   border: 1px solid var(--line);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   border-radius: 12px;
   padding: 26px 22px 22px;
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
 }
 .journey-step span {
   display: block;
@@ -1167,8 +1170,9 @@ section[id] {
 }
 .entry-grid a {
   border: 1px solid var(--line);
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   border-radius: 11px;
   padding: 30px 22px 26px;
   text-decoration: none;
@@ -1385,9 +1389,10 @@ section[id] {
   margin: 30px 0;
 }
 .stage-card {
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   border: 1px solid var(--line);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   border-radius: 10px;
   padding: 28px 24px 24px;
   min-width: 0;
@@ -2442,8 +2447,9 @@ main [id], .article section, section[id] {
 .tile {
   padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);
   border: 1px solid var(--line);
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -2483,8 +2489,9 @@ main [id], .article section, section[id] {
   font-size: .875rem;
 }
 .screen {
-  background: var(--finish-surface),var(--panel);
+  background: var(--finish-surface) top / 100% 18px no-repeat,var(--panel);
   border: 1px solid var(--line);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   min-width: 0;
   margin: 0;
   padding: 10px;
@@ -2544,8 +2551,9 @@ main [id], .article section, section[id] {
 .belief-card {
   min-width: 0;
   border: 1px solid var(--line);
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   border-radius: 10px;
   padding: 22px 18px 18px;
 }
@@ -2917,8 +2925,8 @@ summary:focus-visible {
   grid-row: span 9;
   row-gap: 12px;
   align-items: start;
-  background: var(--finish-surface),var(--panel);
-  box-shadow: var(--finish-rim),var(--finish-lift);
+  background: var(--panel);
+  box-shadow: var(--finish-rim);
   border-color: color-mix(in srgb,var(--accent) 48%,var(--line));
 }
 .price-plan > p {
@@ -3868,7 +3876,7 @@ summary:focus-visible {
   border: 1px solid var(--chapter-rim);
   border-radius: 12px;
   padding: 12px 10px 10px;
-  background: var(--finish-surface),linear-gradient(150deg,color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)),var(--chapter-surface) 48%);
+  background: linear-gradient(150deg,color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)),var(--chapter-surface) 48%);
   box-shadow: var(--finish-rim),0 10px 30px color-mix(in srgb,var(--bg) 34%,transparent);
 }
 .aside[data-chapters].chapter-neural .chapter-label {
