@@ -1,0 +1,68 @@
+{
+  "baseline": "6d01d45b8742a9a338ad3fba83cc0f76d5181f8c",
+  "designation": "R65C-P2 reduced-paint satin finish; candidate only",
+  "scope": "Retain solid page/card surfaces, directional edge borders and a single inset rim; short non-repeating artwork-frame highlight; preserve original frame depth. No layout, content, artwork or activation changes.",
+  "edits": [
+    {
+      "before": "  --panel2: #192e47;\n",
+      "after": "  --panel2: #192e47;\n  --finish-surface: linear-gradient(180deg,#c8eaff12,transparent);\n  --finish-rim: inset 0 1px 0 #e0f6ff14;\n  --finish-frame-shadow: 0 3px 10px #0003,0 18px 40px #0004;\n  --finish-edge-top: #3b576e;\n  --finish-edge-side: #304961;\n"
+    },
+    {
+      "before": "  --panel2: #e8f0f7;\n",
+      "after": "  --panel2: #e8f0f7;\n  --finish-surface: linear-gradient(180deg,#ffffffb3,transparent);\n  --finish-rim: inset 0 1px 0 #ffffffd9;\n  --finish-frame-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;\n  --finish-edge-top: #c8d9e7;\n  --finish-edge-side: #cfdeea;\n"
+    },
+    {
+      "before": ".tile {\n  padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);\n  border: 1px solid var(--line);\n  background: var(--panel);\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}",
+      "after": ".tile {\n  padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}"
+    },
+    {
+      "before": ".industry-card {\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--panel);\n  padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}",
+      "after": ".industry-card {\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  border-radius: 12px;\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  padding: calc(var(--card-space) + 4px) var(--card-space) var(--card-space);\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}"
+    },
+    {
+      "before": ".journey-step {\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  padding: 26px 22px 22px;\n  background: var(--panel);\n}",
+      "after": ".journey-step {\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  border-radius: 12px;\n  padding: 26px 22px 22px;\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n}"
+    },
+    {
+      "before": ".entry-grid a {\n  border: 1px solid var(--line);\n  background: var(--panel);\n  border-radius: 11px;\n  padding: 30px 22px 26px;\n  text-decoration: none;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  transition: border-color .2s ease,transform .2s ease;\n}",
+      "after": ".entry-grid a {\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  border-radius: 11px;\n  padding: 30px 22px 26px;\n  text-decoration: none;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  transition: border-color .2s ease,transform .2s ease;\n}"
+    },
+    {
+      "before": ".stage-card {\n  background: var(--panel);\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  padding: 28px 24px 24px;\n  min-width: 0;\n  scroll-margin-top: 115px;\n}",
+      "after": ".stage-card {\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  border-radius: 10px;\n  padding: 28px 24px 24px;\n  min-width: 0;\n  scroll-margin-top: 115px;\n}"
+    },
+    {
+      "before": ".belief-card {\n  min-width: 0;\n  border: 1px solid var(--line);\n  background: var(--panel);\n  border-radius: 10px;\n  padding: 22px 18px 18px;\n}",
+      "after": ".belief-card {\n  min-width: 0;\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  border-radius: 10px;\n  padding: 22px 18px 18px;\n}"
+    },
+    {
+      "before": ".screen {\n  background: var(--panel);\n  border: 1px solid var(--line);\n  min-width: 0;\n  margin: 0;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: 0 3px 10px #0003,0 18px 40px #0004;\n}",
+      "after": ".screen {\n  background: var(--finish-surface) top / 100% 18px no-repeat,var(--panel);\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  min-width: 0;\n  margin: 0;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: var(--finish-rim),var(--finish-frame-shadow);\n}"
+    },
+    {
+      "before": "html[data-theme=light] .screen {\n  box-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;\n}\n",
+      "after": ""
+    },
+    {
+      "before": ".callout {\n  padding: clamp(26px, 3.2vw, 52px);\n  border: 1px solid var(--line);\n  background: linear-gradient(125deg,var(--panel2),var(--panel));\n  border-radius: 12px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: clamp(22px, 2.5vw, 38px);\n}",
+      "after": ".callout {\n  padding: clamp(26px, 3.2vw, 52px);\n  border: 1px solid var(--line);\n  border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);\n  background: linear-gradient(125deg,var(--panel2),var(--panel));\n  border-radius: 12px;\n  box-shadow: var(--finish-rim);\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: clamp(22px, 2.5vw, 38px);\n}"
+    },
+    {
+      "before": ".price-plan {\n  display: grid;\n  grid-template-columns: minmax(0,1fr);\n  grid-template-rows: subgrid;\n  grid-row: span 9;\n  row-gap: 12px;\n  align-items: start;\n  background: var(--panel);\n  border-color: color-mix(in srgb,var(--accent) 48%,var(--line));\n}",
+      "after": ".price-plan {\n  display: grid;\n  grid-template-columns: minmax(0,1fr);\n  grid-template-rows: subgrid;\n  grid-row: span 9;\n  row-gap: 12px;\n  align-items: start;\n  background: var(--panel);\n  box-shadow: var(--finish-rim);\n  border-color: color-mix(in srgb,var(--accent) 48%,var(--line));\n}"
+    },
+    {
+      "before": ".aside[data-chapters].chapter-neural {\n  --chapter-rim: color-mix(in srgb,var(--accent) 28%,var(--line));\n  --chapter-node: color-mix(in srgb,var(--accent) 46%,var(--line));\n  --chapter-surface: color-mix(in srgb,var(--panel) 42%,var(--bg));\n  --chapter-glow: color-mix(in srgb,var(--accent) 18%,transparent);\n  border: 1px solid var(--chapter-rim);\n  border-radius: 12px;\n  padding: 12px 10px 10px;\n  background: linear-gradient(150deg,color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)),var(--chapter-surface) 48%);\n  box-shadow: 0 10px 30px color-mix(in srgb,var(--bg) 34%,transparent);\n}",
+      "after": ".aside[data-chapters].chapter-neural {\n  --chapter-rim: color-mix(in srgb,var(--accent) 28%,var(--line));\n  --chapter-node: color-mix(in srgb,var(--accent) 46%,var(--line));\n  --chapter-surface: color-mix(in srgb,var(--panel) 42%,var(--bg));\n  --chapter-glow: color-mix(in srgb,var(--accent) 18%,transparent);\n  border: 1px solid var(--chapter-rim);\n  border-radius: 12px;\n  padding: 12px 10px 10px;\n  background: linear-gradient(150deg,color-mix(in srgb,var(--accent) 4%,var(--chapter-surface)),var(--chapter-surface) 48%);\n  box-shadow: var(--finish-rim),0 10px 30px color-mix(in srgb,var(--bg) 34%,transparent);\n}"
+    },
+    {
+      "before": "  box-shadow: 0 8px 24px #1427400b;\n",
+      "after": "  box-shadow: var(--finish-rim),0 8px 24px #1427400b;\n"
+    },
+    {
+      "before": "    box-shadow: 0 16px 35px #0002;\n",
+      "after": "    box-shadow: var(--finish-rim),0 16px 35px #0002;\n"
+    }
+  ],
+  "predecessorFailedRun": 47689008366
+}
