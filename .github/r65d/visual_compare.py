@@ -29,7 +29,19 @@ def capture(browser,origin,path,selector,w,h,theme,out,prefix):
         p.screenshot(path=str(out/(prefix+"-viewport.png")),animations="disabled",timeout=30000)
         data=hero.screenshot(path=str(out/(prefix+"-hero.png")),animations="disabled",timeout=30000)
         require(not(errors or blocked or bad or font),"browser/request issues "+str((errors,blocked,bad,font)))
-        return Image.open(io.BytesIO(data)).convert("RGB")
+        fonts=p.evaluate("""async()=>{
+          const samples=['Everything connects around your business.','One connected operating environment, from your first customer enquiry to your final payment.','Start with my business'];
+          await Promise.all([400,500,600].map(w=>document.fonts.load(w+' 17px "DM Sans"',samples.join(' '))));
+          await document.fonts.ready;
+          const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+          const widths=[400,500,600].flatMap(w=>[17,32,40].flatMap(size=>samples.map(text=>{ctx.font=w+' '+size+'px "DM Sans"';return ctx.measureText(text).width})));
+          return {widths,loaded:[...document.fonts].filter(f=>f.family.replace(/["']/g,'')==='DM Sans'&&f.status==='loaded').length,
+            resources:performance.getEntriesByType('resource').map(x=>x.name).filter(x=>x.includes('fonts.googleapis.com')||x.includes('fonts.gstatic.com')||x.includes('/assets/fonts/'))};
+        }""")
+        require(fonts["loaded"]>0,"DM Sans not loaded "+path)
+        if prefix.endswith("-after"):
+            require(any("/assets/fonts/" in x for x in fonts["resources"]) and not any("fonts.googleapis.com" in x or "fonts.gstatic.com" in x for x in fonts["resources"]),"external font request or missing local receipt "+path)
+        return Image.open(io.BytesIO(data)).convert("RGB"),fonts
     finally:c.close()
 def compare(before,after,out,prefix):
     require(abs(before.width-after.width)<=1 and abs(before.height-after.height)<=1,"hero geometry changed "+prefix)
@@ -65,7 +77,11 @@ def main():
                         row={"page":path,"viewport":[w,h],"theme":theme,"pass":False}
                         try:
                             images={v:capture(browser,o,path,selector,w,h,theme,out,prefix+"-"+v) for v,o in origins.items()}
-                            row["changedEdgePixelFraction"]=compare(images["before"],images["after"],out,prefix)
+                            before,bfonts=images["before"];after,afonts=images["after"]
+                            row["fontWidthMaxDeltaPx"]=max(abs(a-b) for a,b in zip(bfonts["widths"],afonts["widths"]))
+                            row["fontResources"]={"before":bfonts["resources"],"after":afonts["resources"]}
+                            require(row["fontWidthMaxDeltaPx"]<=1,"typography width regression "+prefix+" "+str(row["fontWidthMaxDeltaPx"]))
+                            row["changedEdgePixelFraction"]=compare(before,after,out,prefix)
                             row["pass"]=True
                         except Exception as e:row["error"]=str(e)
                         rows.append(row);print("R65D_VISUAL "+json.dumps(row),flush=True)
