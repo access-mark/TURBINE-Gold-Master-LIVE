@@ -1,0 +1,444 @@
+name: R65H-P3 full qualification on exact isolated candidate
+on:
+  push:
+    branches: [r65h-p3-full-qualification]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  cta_geometry:
+    name: Non-overlapping CTA and link geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r64-venv/bin/python .github/r65c/finish.py --engine ${{ matrix.engine }} --output /tmp/r64-cta
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-cta-${{ matrix.engine }}
+          path: /tmp/r64-cta
+          retention-days: 14
+  enterprise_end_to_end:
+    name: Enterprise no-touch end-to-end (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r64-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r64-venv/bin/python .github/r63a/enterprise.py --engine ${{ matrix.engine }} --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r64-enterprise
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-enterprise-${{ matrix.engine }}
+          path: /tmp/r64-enterprise
+          retention-days: 14
+  pricing_geometry:
+    name: Pricing card row alignment (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r64-venv/bin/python .github/r56/pricing_alignment.py --engine ${{ matrix.engine }} --output /tmp/r64-pricing
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-pricing-${{ matrix.engine }}
+          path: /tmp/r64-pricing
+          retention-days: 14
+  source:
+    name: Whole-site narrative, links, SEO and preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 .github/r65h/source_guard.py
+          python3 .github/r58/seo.py
+  capacity:
+    name: Fixed capacity catalogue and preservation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r64-venv/bin/python .github/r56/capacity.py --engine ${{ matrix.engine }} --output /tmp/r64-capacity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-capacity-${{ matrix.engine }}
+          path: /tmp/r64-capacity
+          retention-days: 14
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r64-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r64-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-geometry-${{ matrix.engine }}
+          path: /tmp/r64-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r64-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r64-venv/bin/python .github/r58/experience.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r64-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r64-render
+          retention-days: 14
+
+  runtime:
+    name: Full runtime inventory and hostile holds ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r58/runtime.py --profile ${{ matrix.profile }} --output /tmp/r64-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-runtime-${{ matrix.profile }}
+          path: /tmp/r64-runtime
+          retention-days: 14
+
+  synthetic:
+    name: Registration fail-closed and synthetic response contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r46/commercial.py --output /tmp/r64-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-synthetic
+          path: /tmp/r64-synthetic
+          retention-days: 14
+
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r64/performance.py --profile ${{ matrix.profile }} --output /tmp/r64-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-performance-${{ matrix.profile }}
+          path: /tmp/r64-performance
+          retention-days: 14
+
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r58/experience.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r64-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r64-interactions
+          retention-days: 14
+
+  architecture_artwork:
+    name: Enterprise architecture artwork geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3
+          /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r64-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r64-venv/bin/python .github/r65c/artwork.py --engine ${{ matrix.engine }} --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r64-artwork
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r64-artwork-${{ matrix.engine }}
+          path: /tmp/r64-artwork
+          retention-days: 14
+
+  direct_predecessor_performance:
+    name: Direct R65G comparison on media and priority pages ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r65h/performance.py --profile ${{ matrix.profile }} --output /tmp/r65h-direct-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65h-direct-performance-${{ matrix.profile }}
+          path: /tmp/r65h-direct-performance
+          retention-days: 14
+
+
+  media_geometry:
+    name: Media envelope 320 to 3840 (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a" && test "$(git rev-parse HEAD^{tree})" = "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0"
+      - run: |
+          python3 -m venv /tmp/r65h-venv
+          /tmp/r65h-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65h-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r65h-venv/bin/python .github/r65h/media_geometry.py --engine ${{ matrix.engine }} --output /tmp/r65h-media
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65h-media-${{ matrix.engine }}
+          path: /tmp/r65h-media
+          retention-days: 14
+
+  product_stack_cls_attribution:
+    name: Product Stack mobile light CLS attribution (diagnostic)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a785a6f7cf4baf1697269bc04873428ea2754f4a
+          fetch-depth: 0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "a785a6f7cf4baf1697269bc04873428ea2754f4a"
+      - run: |
+          python3 -m venv /tmp/p3-cls-venv
+          /tmp/p3-cls-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/p3-cls-venv/bin/python -m playwright install --with-deps chromium
+      - run: |
+          /tmp/p3-cls-venv/bin/python - <<'PY'
+          import importlib.util,json,subprocess,tarfile,tempfile,statistics
+          from pathlib import Path
+          from contextlib import ExitStack
+          from playwright.sync_api import sync_playwright
+          spec=importlib.util.spec_from_file_location("perf",Path(".github/r64/performance.py").resolve())
+          perf=importlib.util.module_from_spec(spec);spec.loader.exec_module(perf)
+          lab=perf.lab
+          # Attribution only, retain the original measurement algorithm and timing.
+          original=lab.OBS
+          assert original.endswith("}")
+          extra=""";store.fontEvents=[];store.geometry=[];store.readyEvents=[];
+          const geo=()=>[...document.querySelectorAll('.header,.head-inner,main .page-hero h1,main .page-hero .lead,main .page-hero .cta-row')].map(e=>{const r=e.getBoundingClientRect();return {tag:e.tagName,cls:e.className,rect:[r.x,r.y,r.width,r.height],font:getComputedStyle(e).fontFamily}});
+          for(const name of ['loading','loadingdone','loadingerror']) document.fonts.addEventListener(name,e=>store.fontEvents.push({name,time:performance.now(),status:document.fonts.status,faces:[...e.fontfaces].map(f=>({family:f.family,status:f.status})),geometry:geo()}));
+          document.addEventListener('readystatechange',()=>store.readyEvents.push({time:performance.now(),state:document.readyState}));
+          let last='';const observe=()=>{const g=geo(),key=JSON.stringify(g);if(key!==last){store.geometry.push({time:performance.now(),fonts:document.fonts.status,geometry:g});last=key}if(performance.now()<6000)requestAnimationFrame(observe)};requestAnimationFrame(observe);"""
+          lab.OBS=original[:-1]+extra+"}"
+          assert lab.READ.count("return {layoutShiftSources:")==1
+          lab.READ=lab.READ.replace("return {layoutShiftSources:","return {fontEvents:r.fontEvents,geometryTimeline:r.geometry,readyEvents:r.readyEvents,layoutShiftSources:")
+          out=Path("/tmp/p3-cls");out.mkdir()
+          releases={"historical":"aa9d80cfc81ac43725b7e3345b3e6365cfd3550c","R65C":"2ea09a328654e715d85f06b5b63a294a0f558378","R65G":"b40fcf05eef0ebe6e7ac53b975e68da1ebd51063","P3":"a785a6f7cf4baf1697269bc04873428ea2754f4a"}
+          rows=[]
+          with tempfile.TemporaryDirectory() as td,ExitStack() as stack,sync_playwright() as pw:
+              origins={}
+              for name,sha in releases.items():
+                  stage=Path(td)/name;stage.mkdir()
+                  arc=Path(td)/(name+".tar")
+                  with arc.open("wb") as f:subprocess.run(["git","archive",sha],check=True,stdout=f)
+                  with tarfile.open(arc) as t:t.extractall(stage,filter="data")
+                  origins[name]=lab.start_server(stack,stage)
+              browser=pw.chromium.launch(headless=True)
+              for rep in range(1,6):
+                  for name in (list(origins) if rep%2 else list(reversed(origins))):
+                      try:
+                          m=lab.one(browser,origins[name],"product-stack.html",lab.PROFILES["mobile"],"light")
+                          row={"release":name,"repeat":rep,"metrics":m}
+                      except Exception as e:row={"release":name,"repeat":rep,"error":str(e)}
+                      rows.append(row)
+                      (out/"cases.json").write_text(json.dumps(rows,indent=2))
+                      print("P3_CLS_CASE "+json.dumps(row),flush=True)
+              browser.close()
+          result={}
+          for name in releases:
+              valid=[r["metrics"] for r in rows if r["release"]==name and r.get("metrics",{}).get("valid")]
+              result[name]={"valid":len(valid),"medianCLS":statistics.median(m["cls"] for m in valid) if valid else None,"maxCLS":max((m["cls"] for m in valid),default=None),"medianLCP":statistics.median(m["lcpMs"] for m in valid) if valid else None}
+          print("P3_CLS_DIAGNOSTIC "+json.dumps(result),flush=True)
+          (out/"summary.json").write_text(json.dumps(result,indent=2))
+          if any(r["valid"]!=5 for r in result.values()):raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p3-product-stack-cls-attribution
+          path: /tmp/p3-cls
+          retention-days: 14
