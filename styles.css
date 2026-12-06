@@ -565,10 +565,12 @@ p {
   margin-bottom: 0;
 }
 .tile a {
-  display: inline-block;
-  color: var(--accent);
   margin-top: 18px;
   font-size: 13px;
+}
+.tile a:where(:not(.btn)) {
+  display: inline-block;
+  color: var(--accent);
 }
 .rule-list {
   border-top: 1px solid var(--line);
@@ -2457,6 +2459,8 @@ main [id], .article section, section[id] {
 }
 .tile > a:last-child {
   margin-top: auto;
+}
+.tile > a:last-child:where(:not(.btn)) {
   padding-top: 14px;
 }
 .tile a,.industry-card a,.entry-grid a strong,.story-next-link {

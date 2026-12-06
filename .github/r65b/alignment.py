@@ -15,12 +15,15 @@ def measure(page,path,width,height):
       const range=document.createRange();range.selectNodeContents(e);
       const text=range.getBoundingClientRect();
       return {label:e.textContent.trim(),top:s.paddingTop,bottom:s.paddingBottom,align:s.alignItems,
-      justify:s.justifyContent,height:r.height,delta:Math.abs((text.top+text.bottom-r.top-r.bottom)/2),
+      justify:s.justifyContent,display:s.display,next:e.closest('.next-buttons')!==null,tile:e.closest('.tile')!==null,height:r.height,delta:Math.abs((text.top+text.bottom-r.top-r.bottom)/2),
       hasContent:text.width>0&&text.height>0};
     })""")
     for b in buttons:
-        geo.require(b["top"]==b["bottom"] and b["align"]=="center" and b["justify"]=="center" and b["height"]>=43.5,
+        geo.require(b["top"]==b["bottom"] and b["align"]=="center" and b["justify"]=="center" and b["display"] in ("flex","inline-flex") and b["height"]>=43.5,
                     "standard button alignment: "+path+" "+json.dumps(b))
+    for b in buttons:
+        if b["next"] or b["tile"]:
+            geo.require(b["hasContent"] and b["delta"]<=3.5,"narrative/card CTA text centre: "+path+" "+json.dumps(b))
     if path=="trade-partnerships.html":
         for label in ("Explore sponsored onboarding","Explore commercial governance"):
             found=[b for b in buttons if b["label"].startswith(label)]
