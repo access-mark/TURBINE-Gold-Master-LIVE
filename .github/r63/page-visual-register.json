@@ -21,7 +21,11 @@
       "release": "R64",
       "visualRole": "Corporate identity",
       "treatment": "Consistent brand story without unverified claims",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-purpose.webp",
+        "assets/turbine-r64-purpose-840.webp"
+      ]
     },
     {
       "path": "accessibility.html",
@@ -70,14 +74,22 @@
       "release": "R64",
       "visualRole": "Native capability architecture",
       "treatment": "Describe intended scope and preserve qualification boundaries",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-capabilities.webp",
+        "assets/turbine-r64-capabilities-840.webp"
+      ]
     },
     {
       "path": "command.html",
       "release": "R64",
       "visualRole": "Commercial control plane",
       "treatment": "Identity, consent, entitlements, billing, audit and recovery; separate customer tenants",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-command.webp",
+        "assets/turbine-r64-command-840.webp"
+      ]
     },
     {
       "path": "commerce-and-orders.html",
@@ -133,7 +145,11 @@
       "release": "R64",
       "visualRole": "Enterprise governance and operating scale",
       "treatment": "One operating environment; qualify entities, capacity, identity and recovery",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-enterprise.webp",
+        "assets/turbine-r64-enterprise-840.webp"
+      ]
     },
     {
       "path": "experience.html",
@@ -182,7 +198,8 @@
       "release": "R63",
       "visualRole": "Flagship brand and partner network",
       "treatment": "Approved partnership artwork; preserve Founding 500 and genuine Today/Flow images",
-      "status": "planned-not-qualified"
+      "status": "implemented-qualified-deployed-r63a",
+      "deployedCommit": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c"
     },
     {
       "path": "industries.html",
@@ -378,7 +395,11 @@
       "release": "R64",
       "visualRole": "Connected operating model",
       "treatment": "Show the authoritative relationship between business records and actions",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-platform.webp",
+        "assets/turbine-r64-platform-840.webp"
+      ]
     },
     {
       "path": "pricing.html",
@@ -406,7 +427,11 @@
       "release": "R64",
       "visualRole": "Grow / Run / Scale architecture",
       "treatment": "Three working areas, one native BusinessOS; no separate editions",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-operating-model.webp",
+        "assets/turbine-r64-operating-model-840.webp"
+      ]
     },
     {
       "path": "projects-and-delivery.html",
@@ -672,7 +697,8 @@
       "release": "R63",
       "visualRole": "Corporate network distribution",
       "treatment": "Same approved artwork; preserve independent-business, sponsorship and preview boundaries",
-      "status": "planned-not-qualified"
+      "status": "implemented-qualified-deployed-r63a",
+      "deployedCommit": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c"
     },
     {
       "path": "trial.html",
@@ -693,7 +719,11 @@
       "release": "R64",
       "visualRole": "Connected versus fragmented operations",
       "treatment": "One coherent journey, not invented competitor data",
-      "status": "planned-not-qualified"
+      "status": "candidate-implemented-not-qualified",
+      "artwork": [
+        "assets/turbine-r64-difference.webp",
+        "assets/turbine-r64-difference-840.webp"
+      ]
     },
     {
       "path": "workflow-and-automation.html",
@@ -709,5 +739,6 @@
       "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
       "status": "planned-not-qualified"
     }
-  ]
+  ],
+  "statusNote": "R63A deployed and qualified. R64 seven-page candidate implemented; qualification and Founder visual acceptance pending. R65/R66 remain planned."
 }

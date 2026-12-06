@@ -1,0 +1,76 @@
+"""R64: three-engine responsive artwork, geometry and accessibility qualification."""
+import argparse, functools, http.server, importlib.util, json, threading, subprocess
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location("qa",ROOT/".github/r46/experience_qualification.py")
+qa=importlib.util.module_from_spec(spec);spec.loader.exec_module(qa)
+PROFILES={"desktop":(1920,1080),"tablet":(768,1024),"mobile":(390,844),"reflow":(320,900)}
+PAGES=json.loads((ROOT/".github/r64/asset-manifest.json").read_text())["pages"]
+def require(ok,msg):
+    if not ok:raise AssertionError(msg)
+def case(browser,origin,entry,profile,theme,out,axe):
+    w,h=PROFILES[profile]
+    c,errors,blocked,bad,font=qa.make_context(browser,origin,w,h,theme)
+    p=c.new_page();row={"page":entry["page"],"profile":profile,"theme":theme,"pass":False}
+    try:
+        require(qa.ready(p,origin,entry["page"]),"unstable page")
+        hero=p.locator("#r64-architecture-hero");expect(hero).to_have_count(1)
+        fig=hero.locator("figure[data-r64-artwork]");expect(fig).to_have_count(1)
+        img=fig.locator("img");expect(img).to_be_visible()
+        img.evaluate("async img=>{await img.decode();await document.fonts.ready}")
+        link=fig.locator("a");expect(link).to_have_attribute("href",entry["assets"][0]["path"])
+        expect(link).to_have_attribute("target","_blank")
+        expect(fig.locator("figcaption")).to_contain_text("Click to enlarge")
+        expect(p.locator('meta[name="robots"]')).to_have_attribute("content","noindex, follow")
+        geo=hero.evaluate("""s=>{
+          const copy=s.children[0],fig=s.children[1],img=fig.querySelector('img'),wrap=s.closest('.wrap');
+          const r=e=>e.getBoundingClientRect(),a=r(copy),b=r(fig),i=r(img),w=r(wrap),f=r(fig.querySelector('figcaption'));
+          const separation=Math.max(b.left-a.right,b.top-a.bottom);
+          return {viewport:innerWidth,docWidth:document.documentElement.scrollWidth,
+            theme:document.documentElement.dataset.theme||'dark',
+            contained:[a,b,i,f].every(x=>x.left>=w.left-1&&x.right<=w.right+1),
+            separation, imageWidth:i.width,imageHeight:i.height,decoded:img.complete&&img.naturalWidth>0,
+            src:new URL(img.currentSrc).pathname.slice(1),alt:img.alt,
+            h1:copy.querySelectorAll('h1').length,actions:copy.querySelectorAll('.cta-row a').length,
+            captionGap:f.top-i.bottom};
+        }""")
+        row["geometry"]=geo
+        require(geo["docWidth"]<=w+1 and geo["contained"] and geo["theme"]==theme,"overflow or theme "+json.dumps(geo))
+        require(geo["separation"]>=16 and geo["captionGap"]>=-1,"hero overlap or insufficient spacing "+json.dumps(geo))
+        require(geo["decoded"] and geo["imageWidth"]>=240 and abs(geo["imageWidth"]/geo["imageHeight"]-1600/900)<.035,"artwork dimensions or decode "+json.dumps(geo))
+        require(geo["src"] in {a["path"] for a in entry["assets"]} and len(geo["alt"])>=70,"image source or accessibility "+json.dumps(geo))
+        require(geo["h1"]==1 and geo["actions"]>=1,"original hero route missing")
+        metrics=p.evaluate(qa.METRICS)
+        require(metrics["loadedDMFaces"]>0 and not metrics["brokenVisibleImages"],"font or image regression")
+        scan=qa.axe_scan(p,axe)
+        row["axe"]=scan
+        require(not scan["violations"],"axe "+json.dumps(scan["violations"]))
+        hero.screenshot(path=str(out/(entry["page"][:-5]+"-"+profile+"-"+theme+".png")),animations="disabled",timeout=30000)
+        require(not(errors or blocked or bad or font),"browser/request issues "+str((errors,blocked,bad,font)))
+        row["pass"]=True
+    except Exception as e:row["error"]=str(e)
+    finally:c.close()
+    return row
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--engine",required=True,choices=("chromium","firefox","webkit"));p.add_argument("--axe",required=True,type=Path);p.add_argument("--output",required=True,type=Path);args=p.parse_args()
+    out=args.output.resolve();require(out!=ROOT and ROOT not in out.parents,"external evidence required");out.mkdir(parents=True,exist_ok=True)
+    rows=[]
+    with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(qa.Handler,directory=str(ROOT))) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        origin="http://127.0.0.1:"+str(server.server_port)
+        try:
+            with sync_playwright() as pw:
+                browser=getattr(pw,args.engine).launch(headless=True)
+                for entry in PAGES:
+                    for profile in PROFILES:
+                        for theme in ("dark","light"):
+                            row=case(browser,origin,entry,profile,theme,out,args.axe)
+                            rows.append(row);print("R64_ARTWORK_CASE "+json.dumps(row,ensure_ascii=True),flush=True)
+                            (out/"cases.json").write_text(json.dumps(rows,indent=2,ensure_ascii=True))
+                browser.close()
+        finally:server.shutdown()
+    report={"source":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"engine":args.engine,"expected":len(PAGES)*len(PROFILES)*2,"passed":sum(x["pass"] for x in rows),"scope":"Conceptual artwork responsive geometry and automated accessibility; founder visual acceptance remains separate."}
+    print("R64_ARTWORK_RESULT "+json.dumps(report),flush=True)
+    require(report["expected"]==56 and report["passed"]==56,"artwork qualification incomplete")
+if __name__=="__main__":main()
