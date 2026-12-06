@@ -1294,7 +1294,7 @@
 
 .f500-exec-hero {
   overflow: hidden;
-  background: radial-gradient(ellipse at 82% 27%,#20516a 0%,#152e3f 25%,transparent 64%),linear-gradient(119deg,#07131e,#0e202d 62%,#0a1925);
+  background: radial-gradient(ellipse at 82% 27%,#30637b 0%,#193a4e 25%,transparent 64%),linear-gradient(105deg,#203e51 0%,#102534 15%,#07131e 42%,#102735 72%,#26495e 100%);
   padding-block: clamp(30px,4vw,58px) 26px;
   box-shadow: inset 0 1px 0 #a68b5244;
 }
@@ -1411,11 +1411,11 @@
 .f500-exec-product {
   margin: 0;
   position: relative;
-  border: 1px solid #537383;
+  border: 1px solid #789dac;
   border-radius: 12px;
   background: #0b1b29;
   overflow: hidden;
-  box-shadow: 0 4px 12px #0004,0 27px 54px #0008,0 0 0 4px #38546933;
+  box-shadow: 0 4px 12px #0004,0 27px 54px #0008,0 0 0 4px #678da54d;
   z-index: 1;
 }
 
@@ -1425,7 +1425,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 10px 13px;
-  background: linear-gradient(110deg,#233b50,#122534);
+  background: linear-gradient(110deg,#36566d,#142d40);
   color: #c9d8e3;
   font-size: var(--type-caption);
   letter-spacing: .09em;

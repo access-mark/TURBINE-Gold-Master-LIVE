@@ -21,11 +21,13 @@
   --bg: #081525;
   --panel: #12243a;
   --panel2: #192e47;
-  --finish-surface: linear-gradient(180deg,#c8eaff12,transparent);
-  --finish-rim: inset 0 1px 0 #e0f6ff14;
+  --finish-surface: linear-gradient(180deg,#d0f5ff38,transparent);
+  --finish-rim: inset 0 1px 0 #e0f6ff30;
   --finish-frame-shadow: 0 3px 10px #0003,0 18px 40px #0004;
-  --finish-edge-top: #3b576e;
-  --finish-edge-side: #304961;
+  --finish-edge-top: #567f96;
+  --finish-edge-side: #3d5d74;
+  --finish-frame-base: #1b3349;
+  --finish-hero: linear-gradient(105deg,#1e4055 0%,#102a40 12%,#081525 42%,#0c2134 73%,#21495e 100%);
   --ink: #eef4fb;
   --muted: #a4b7ce;
   --line: #2b425b;
@@ -65,11 +67,13 @@ html[data-theme=light] {
   --bg: #f3f7fb;
   --panel: #fff;
   --panel2: #e8f0f7;
-  --finish-surface: linear-gradient(180deg,#ffffffb3,transparent);
-  --finish-rim: inset 0 1px 0 #ffffffd9;
+  --finish-surface: linear-gradient(180deg,#ffffff,transparent);
+  --finish-rim: inset 0 1px 0 #ffffff;
   --finish-frame-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;
-  --finish-edge-top: #c8d9e7;
-  --finish-edge-side: #cfdeea;
+  --finish-edge-top: #aec4d6;
+  --finish-edge-side: #bdcfdd;
+  --finish-frame-base: #dfeaf3;
+  --finish-hero: linear-gradient(105deg,#d8e8f4 0%,#e6f0f8 12%,#f3f7fb 42%,#edf4fa 73%,#d4e6f2 100%);
   --ink: #142740;
   --muted: #4c6480;
   --line: #d5e1ec;
@@ -558,7 +562,7 @@ p {
   display: block;
 }
 .section.alt {
-  background: color-mix(in srgb,var(--panel) 25%,var(--bg));
+  background: color-mix(in srgb,var(--panel2) 48%,var(--bg));
 }
 .three {
   display: grid;
@@ -960,7 +964,7 @@ h3 {
   padding: var(--section-space) 0;
 }
 .page-hero {
-  background: radial-gradient(ellipse at 80% 20%,rgba(26,120,152,.16),transparent 45%);
+  background: var(--finish-hero);
   border-bottom: 1px solid var(--line);
   padding: clamp(50px, 5.5vw, 92px) 0;
 }
@@ -2381,7 +2385,7 @@ main [id], .article section, section[id] {
   scroll-margin-top: 8px;
 }
 .hero {
-  background: radial-gradient(ellipse at 75% 45%,rgba(32,119,154,.18),transparent 45%);
+  background: var(--finish-hero);
   padding: clamp(58px, 6vw, 96px) 0;
   padding-block: clamp(46px, 4.5vw, 76px);
 }
@@ -2489,7 +2493,7 @@ main [id], .article section, section[id] {
   font-size: .875rem;
 }
 .screen {
-  background: var(--finish-surface) top / 100% 18px no-repeat,var(--panel);
+  background: var(--finish-surface) top / 100% 18px no-repeat,var(--finish-frame-base);
   border: 1px solid var(--line);
   border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   min-width: 0;
