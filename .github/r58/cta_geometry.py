@@ -102,6 +102,9 @@ def page_case(browser,origin,path,w,h,theme,out,js=True,interactive=False):
                 launch.click();expect(p).to_have_url(re.compile(r"/enterprise\.html#enterprise-discovery$"))
                 p.locator('#enterprise-discovery a[href="pricing.html#capacity-packs"]').click()
                 expect(p).to_have_url(re.compile(r"/pricing\.html#capacity-packs$"))
+            if js and path=="trade-partnerships.html":
+                launch.click();expect(p).to_have_url(re.compile(r"/trade-partnerships\.html#how-partnerships-work$"))
+                expect(p.locator("#how-partnerships-work")).to_be_visible()
         if interactive and w in (390,1536) and js and path in ("index.html","pricing.html","enterprise.html","contact.html","trade-partnerships.html"):
             p.goto(origin+"/"+path,wait_until="load",timeout=30000)
             p.screenshot(path=str(out/f"{path[:-5]}-{w}-{theme}.png"),animations="disabled",timeout=20000)
@@ -118,7 +121,7 @@ def main():
     # Every engine checks both themes, narrow/tablet/short/desktop profiles and the primary commercial pages.
     for w,h in PROFILES:
         for theme in ("dark","light"):
-            for path in ("index.html","pricing.html","enterprise.html","contact.html"):
+            for path in ("index.html","pricing.html","enterprise.html","contact.html","trade-partnerships.html"):
                 cases.append((path,w,h,theme,True,True))
     for path in PAGES:
         cases.append((path,390,844,"dark",False,False))

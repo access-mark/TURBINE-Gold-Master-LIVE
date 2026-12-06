@@ -60,5 +60,5 @@ def main():
                 if cls>.05 or lcp>=2500:issues.append([page,theme,"absolute cold-load budget",lcp,cls])
     result={"source":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"baseline":BASE,"profile":args.profile,"expected":48,"valid":sum(bool(x.get("metrics",{}).get("valid")) for x in rows),"summary":summary,"issues":issues,"scope":"3 samples per source/page/theme. Predeclared LCP noise allowance max(100ms,10%); median CLS <=0.05 and increase <=0.005. Not field performance."}
     (out/"performance.json").write_text(json.dumps({"result":result,"rows":rows},indent=2)+"\n");print("R58_PERFORMANCE_RESULT "+json.dumps(result),flush=True)
-    if result["valid"]!=42 or issues:raise SystemExit(1)
+    if len(rows)!=result["expected"] or result["valid"]!=result["expected"] or issues:raise SystemExit(1)
 if __name__=="__main__":main()
