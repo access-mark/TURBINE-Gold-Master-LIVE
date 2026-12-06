@@ -1,0 +1,22 @@
+name: R65D accepted font reference capture (read only)
+on:
+  push:
+    branches: [r65d-exact-font-reference]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  reference:
+    name: Capture accepted public font response and provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/reference-venv
+          /tmp/reference-venv/bin/pip install playwright==1.65.3
+          /tmp/reference-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/reference-venv/bin/python .github/r65d-reference/capture.py
