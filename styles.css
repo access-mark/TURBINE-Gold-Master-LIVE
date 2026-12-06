@@ -208,7 +208,7 @@ html[data-theme=light] .brand-mark .logo-light {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 13px 17px 9px;
+  padding: 11px 17px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
