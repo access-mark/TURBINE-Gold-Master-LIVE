@@ -1,0 +1,107 @@
+{
+  "base": "866520eee03f263b6136095bb03857839e987e06",
+  "changes": {
+    "index.html": [
+      [
+        "</figcaption></figure></div></section><section class=\"f500 f500-section f500-section-alt\" aria-labelledby=\"f500-home-kit\">",
+        "</figcaption></figure></div></section><section class=\"section\" aria-labelledby=\"market-routes-heading\" id=\"market-routes\"><div class=\"wrap\"><div class=\"section-head\"><div class=\"eyebrow\">TWO ROUTES. ONE BUSINESSOS.</div><h2 id=\"market-routes-heading\">Grow your business. Or help thousands grow.</h2><p class=\"lead\">Individual businesses and established distribution networks can participate through two distinct proposed routes, with the same native operating system.</p></div><div class=\"two\"><article class=\"tile\"><div class=\"eyebrow\">DIRECT TO BUSINESS</div><h3>Founding 500</h3><p>Our limited public early-access programme is designed to measure direct market interest through pre-registration and five controlled waves. No purchase or reservation is open yet.</p><a class=\"btn ghost\" href=\"founding-500.html#f500-registration\">Explore public pre-registration →</a></article><article class=\"tile\"><div class=\"eyebrow\">CORPORATE DISTRIBUTION</div><h3>TURBINE Trade Partnerships</h3><p>Distributors, manufacturers and corporate groups can explore sponsoring annual subscriptions for eligible independent businesses in their customer networks. A repeatable channel, separate from the Founding 500.</p><a class=\"btn primary\" href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a></article></div></div></section><section class=\"f500 f500-section f500-section-alt\" aria-labelledby=\"f500-home-kit\">"
+      ],
+      [
+        "Explore self-service direct adoption and supplier development.",
+        "Explore self-service direct adoption, Trade Partnerships and supplier development."
+      ],
+      [
+        "<div class=\"price-figure\"><strong>R599</strong><span>/ business / month</span></div>",
+        "<div class=\"price-figure\"><strong>R599</strong><span>/ business / month · excl. VAT</span></div>"
+      ]
+    ],
+    "enterprise.html": [
+      [
+        "<a class=\"btn ghost\" href=\"pricing.html#enterprise-plan\">Enterprise commercial model →</a></div>",
+        "<a class=\"btn ghost\" href=\"pricing.html#enterprise-plan\">Enterprise commercial model →</a><a class=\"btn ghost\" href=\"#trade-partnerships\">Trade Partnerships →</a></div>"
+      ],
+      [
+        "<section class=\"section alt\" aria-labelledby=\"enterprise-ecosystem-heading\" id=\"enterprise-ecosystem\">",
+        "<section class=\"section\" aria-labelledby=\"trade-partnerships-heading\" id=\"trade-partnerships\"><div class=\"wrap\"><div class=\"section-head\"><div class=\"eyebrow\">TURBINE TRADE PARTNERSHIPS</div><h2 id=\"trade-partnerships-heading\">Give your customers more than a product.</h2><p class=\"lead\">For distributors, manufacturers, trade networks and corporate groups: invest in the independent businesses that buy from you, work with you and grow with you. The proposed Trade Partnerships channel lets an approved corporate partner sponsor annual BusinessOS subscriptions for eligible businesses through its existing sales force or distribution network.</p></div><div class=\"three\"><article class=\"tile\"><div class=\"number\">01 / PARTNER</div><h3>Reward your customer network.</h3><p>Offer eligible businesses a sponsored subscription as a customer loyalty, retention or business development benefit. Agree an annual commitment suited to your network, without a predetermined programme-wide allocation ceiling.</p></article><article class=\"tile\"><div class=\"number\">02 / BUSINESS</div><h3>One BusinessOS. Their own business.</h3><p>Each eligible business follows the same intended self-service setup, with its own isolated environment, records and standard subscription capacity. Sponsors do not acquire access to private tenant records.</p></article><article class=\"tile\"><div class=\"number\">03 / GROW</div><h3>Measure value. Renew with confidence.</h3><p>Review permitted aggregate adoption and programme outcomes, then renew sponsorship or offer the business an explicit choice to continue independently. No automatic paid conversion is implied.</p></article></div><div class=\"enterprise-scope-followup\"><p class=\"enterprise-scope-note\">Proposed commercial model. Annual prepaid sponsorship, approved volume terms and any partner incentives require a qualified agreement. Existing subscription bands and capacity packs remain standard; no discount rate, payment, partner commitment, guaranteed purchasing growth or immediate activation is offered. Capacity packs are not discounted under the proposed sponsorship model. Trade Partnerships are separate from the public Founding 500 allocation; admission depends on qualified capacity, security, insurance, consent and commercial readiness.</p><div class=\"enterprise-scope-actions\"><a class=\"btn primary\" href=\"contact.html#trade-partnership-enquiry\">Explore a trade partnership (preview) →</a><a class=\"btn ghost\" href=\"founding-500.html\">Explore the public Founding 500 →</a><a class=\"btn ghost\" href=\"pricing.html\">Review standard subscriptions →</a></div></div></div></section>\n<section class=\"section alt\" aria-labelledby=\"enterprise-ecosystem-heading\" id=\"enterprise-ecosystem\">"
+      ],
+      [
+        "Alongside direct corporate adoption, TURBINE proposes a separately governed route for enterprises supporting independent businesses through supplier development, outplacement and entrepreneurship programmes.",
+        "Alongside direct corporate adoption and <a href=\"#trade-partnerships\">Trade Partnerships</a>, TURBINE proposes separately governed supplier development, outplacement and entrepreneurship programmes."
+      ]
+    ],
+    "pricing.html": [
+      [
+        "<section class=\"section alt\" id=\"capacity-packs\" aria-labelledby=\"capacity-packs-heading\">",
+        "<section class=\"section\" id=\"trade-pricing\" aria-labelledby=\"trade-pricing-heading\"><div class=\"wrap\"><div class=\"section-head\"><div class=\"eyebrow\">CORPORATE SPONSORSHIP</div><h2 id=\"trade-pricing-heading\">Sponsor the businesses in your network.</h2><p class=\"lead\">Trade Partnerships are a separate proposed distribution channel. Corporate partners may fund annual subscriptions for eligible independent businesses under an approved commitment and commercial agreement. The five published base subscription bands and nine capacity profiles remain standard. No partner discount, incentive or payment terms are offered here; these require qualification. The public Founding 500 allocation remains separate.</p></div><div class=\"cta-row\"><a class=\"btn primary\" href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a><a class=\"btn ghost\" href=\"founding-500.html\">Explore Founding 500 →</a></div></div></section><section class=\"section alt\" id=\"capacity-packs\" aria-labelledby=\"capacity-packs-heading\">"
+      ]
+    ],
+    "founding-500.html": [
+      [
+        "<details><summary>Is a subscription price guaranteed?</summary>",
+        "<details><summary>Do corporate sponsorships use Founding 500 places?</summary><p>No. The Founding 500 is intended to remain a distinct public pre-registration and early-access programme. Proposed <a href=\"enterprise.html#trade-partnerships\">Trade Partnerships</a> would operate separately through approved annual corporate sponsorship agreements. They do not consume the 500 public places or confer founding discounts or recognition. No sponsorship or registration is active in this preview.</p></details><details><summary>Is a subscription price guaranteed?</summary>"
+      ]
+    ],
+    "contact.html": [
+      [
+        "<section id=\"request\"><h2>Prepare your enquiry</h2>",
+        "<section id=\"trade-partnership-enquiry\"><div class=\"eyebrow\">TURBINE TRADE PARTNERSHIPS</div><h2>Explore a sponsored customer programme.</h2><p>For distributors, manufacturers and corporate groups, consider your eligible business network, intended annual commitment, programme outcomes and distribution route. Sponsorship pricing, partner incentives and activation schedules remain subject to approval. This is a non-sending preview; no live enquiry, payment or commitment can be submitted.</p><div class=\"cta-row\"><a class=\"btn primary\" href=\"#request\">Explore the enquiry preview →</a><a class=\"btn ghost\" href=\"enterprise.html#trade-partnerships\">Review Trade Partnerships →</a></div></section><section id=\"request\"><h2>Prepare your enquiry</h2>"
+      ],
+      [
+        "<option>Partnership enquiry</option></select>",
+        "<option>Partnership enquiry</option><option>Trade partnership sponsorship</option></select>"
+      ],
+      [
+        "<a href=\"#enterprise-enquiry\">Enterprise &amp; corporate discovery</a>",
+        "<a href=\"#enterprise-enquiry\">Enterprise &amp; corporate discovery</a><a href=\"#trade-partnership-enquiry\">Trade partnership sponsorship</a>"
+      ]
+    ],
+    "faq.html": [
+      [
+        "<section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>",
+        "<section id=\"trade-partnership-questions\"><div class=\"eyebrow\">TRADE PARTNERSHIPS</div><h2>Can a corporate partner sponsor its customers?</h2><p>That is the intended Trade Partnerships route. An approved sponsor could fund annual subscriptions for eligible independent businesses, with a flexible commitment and controlled activation. It is separate from Founding 500 and uses the same standard BusinessOS subscriptions. Each business retains its own records and tenant boundary. Partner terms, incentives and capacity must be qualified; no active sponsorship or automatic paid conversion is offered.</p><p><a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a> · <a href=\"founding-500.html\">Explore the public programme →</a></p></section><section id=\"section-6\"><div class=\"eyebrow\">06 / 07</div>"
+      ],
+      [
+        "<a href=\"#enterprise-questions\">How does enterprise adoption work?</a>",
+        "<a href=\"#enterprise-questions\">How does enterprise adoption work?</a><a href=\"#trade-partnership-questions\">Can a corporate partner sponsor its customers?</a>"
+      ]
+    ],
+    "getting-started.html": [
+      [
+        "Corporate supplier development and sponsored founder programmes need separately approved eligibility, consent, tenant boundaries and commercial arrangements.",
+        "Trade Partnerships would allow approved corporate sponsors to distribute annual subscription invitations to eligible businesses. Each business would complete the same guided self-service checks independently. Corporate supplier development and sponsored founder programmes need separately approved eligibility, consent, tenant boundaries and commercial arrangements. <a href=\"enterprise.html#trade-partnerships\">Explore sponsored adoption →</a>."
+      ]
+    ],
+    "command.html": [
+      [
+        "Partner attribution and approved referral/discount terms belong to the commercial record. Validate versioned agreements and preserve separation between provider usage, ad spend and subscription revenue.",
+        "Partner attribution and approved referral/discount terms belong to the commercial record. Trade Partnerships require versioned annual sponsor agreements, verified payment, sponsored entitlement pools, invitation redemption, capacity admission, reconciliation and renewal controls. Customer identity and tenant isolation remain independent from sponsor reporting. Approved rebates or commissions must be governed and reconciled separately from subscription revenue, provider usage and ad spend. No sponsor service is active. <a href=\"enterprise.html#trade-partnerships\">Explore the proposed Trade Partnerships model →</a>."
+      ]
+    ],
+    "commercial-adoption.html": [
+      [
+        "<h2>Partner and referral journeys</h2><p>Where an approved partner arrangement exists, referral and discount terms can be applied transparently during registration or an assisted agreement. No specific partner, commission or discount is promised by this preview.</p>",
+        "<h2>Trade Partnerships and referral journeys</h2><p>Trade Partnerships are intended as a repeatable corporate distribution channel alongside direct public adoption. Approved sponsors could fund annual standard subscriptions, distribute governed invitations through their sales networks and review permitted programme outcomes. Each recipient follows the intended self-service onboarding journey. Partner attribution, approved discounts and any incentives must be transparently reconciled; no specific partner, commission or discount is promised by this preview. <a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a>.</p>"
+      ],
+      [
+        "<a href=\"#partners\">Partner and referral journeys</a>",
+        "<a href=\"#partners\">Trade Partnerships and referral journeys</a>"
+      ]
+    ],
+    "guide.html": [
+      [
+        "<section id=\"guide-evidence\"><div class=\"eyebrow\">QUALIFICATION IMAGE</div>",
+        "<section id=\"guide-trade\"><div class=\"eyebrow\">SPONSORED ADOPTION</div><h2>Same guided journey, whoever funds the subscription.</h2><p>For approved sponsored businesses, Guide is intended to explain invitation eligibility, included capacity, consent and renewal choices without requiring a separate implementation. A sponsor does not control a business’s private records. <a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships →</a>.</p></section><section id=\"guide-evidence\"><div class=\"eyebrow\">QUALIFICATION IMAGE</div>"
+      ],
+      [
+        "<a href=\"#guide-adoption\">A more confident adoption journey</a>",
+        "<a href=\"#guide-adoption\">A more confident adoption journey</a><a href=\"#guide-trade\">Sponsored adoption</a>"
+      ]
+    ],
+    "my-business.html": [
+      [
+        "<a href=\"pricing.html#capacity-packs\">Explore the proposed expansion profiles</a>.</p>",
+        "<a href=\"pricing.html#capacity-packs\">Explore the proposed expansion profiles</a>.</p><p>If a corporate partner sponsors your subscription in future, you would still choose the business situation that fits you and follow the same guided setup. <a href=\"enterprise.html#trade-partnerships\">Explore Trade Partnerships</a>.</p>"
+      ]
+    ]
+  }
+}
