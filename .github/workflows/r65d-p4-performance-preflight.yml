@@ -1,0 +1,33 @@
+name: R65D P4 focused delivery preflight (diagnostic only)
+on:
+  push:
+    branches: [r65d-p4-performance-preflight]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  delivery:
+    name: Focused cold-load comparison (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/preflight-venv
+          /tmp/preflight-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/preflight-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/preflight-venv/bin/python .github/r65d-preflight/preflight.py --profile ${{ matrix.profile }} --output /tmp/r65d-preflight
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65d-delivery-preflight-${{ matrix.profile }}
+          path: /tmp/r65d-preflight
+          retention-days: 14
