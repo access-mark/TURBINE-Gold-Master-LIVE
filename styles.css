@@ -2967,25 +2967,25 @@ summary:focus-visible {
  .price-plan.startup-plan h2 {
   color: var(--startup-gold);
 }
-.price-figure {
+.price-figure, .capacity-pack-price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
   margin: 16px 0 12px;
 }
-.price-figure strong {
+.price-figure strong, .capacity-pack-price strong {
   color: var(--ink);
   font-size: clamp(2rem,4vw,3.5rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -.035em;
 }
-.price-figure span {
+.price-figure span, .capacity-pack-price span {
   color: var(--muted);
   font-size: 1rem;
 }
-.price-plan > .price-figure {
+.price-plan > .price-figure, .capacity-pack-price {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
@@ -3804,11 +3804,31 @@ summary:focus-visible {
     grid-template-columns: repeat(5,minmax(0,1fr));
   }
 }
+/* Capacity cards share corresponding header, Mini and Standard tracks. */
+.capacity-pack-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: subgrid;
+  grid-row: span 9;
+  row-gap: 12px;
+  align-items: start;
+}
+.capacity-pack-card > h3,
+.capacity-pack-card > p {
+  margin: 0;
+}
 .capacity-pack-option {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 12px;
+  align-items: start;
   width: 100%;
+  min-width: 0;
   border-top: 1px solid var(--line);
   padding-top: 14px;
-  margin-top: 14px;
+  margin: 0;
 }
 .capacity-pack-option h4 {
   margin: 0;
@@ -3816,7 +3836,7 @@ summary:focus-visible {
   color: var(--ink);
 }
 .capacity-pack-option .value-checks {
-  margin: 12px 0 0;
+  margin: 0;
 }
 
 
