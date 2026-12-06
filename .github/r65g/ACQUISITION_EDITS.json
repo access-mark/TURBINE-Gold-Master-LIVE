@@ -1,0 +1,108 @@
+{
+  "baseline": "5bb1fec1d2626cf816204535af2059b6247b440c",
+  "baselineTree": "aeb7dd3b8321d6972f975e4d0ece3c03e1e3c6a8",
+  "status": "CANDIDATE_NOT_QUALIFIED",
+  "intent": "Founder correction: Founding 500 is controlled closed-beta testing and pre-adoption; two permanent routes are Trade Partnerships and standard-price public self-service conversion. Preserve commercial holds.",
+  "edits": [
+    {
+      "path": "index.html",
+      "before": "TURBINE is being built to connect your website, customers, work, people and finances. Help shape it through five exclusive closed-beta waves.",
+      "after": "Help test TURBINE through five planned closed-beta waves. Evaluate qualified business workflows, share practical feedback and prepare for adoption of one connected operating system."
+    },
+    {
+      "path": "index.html",
+      "before": "Explore pricing →",
+      "after": "Explore standard pricing →"
+    },
+    {
+      "path": "index.html",
+      "before": "Two enduring routes to market: direct self-service adoption, starting with the separate <a href=\"founding-500.html#f500-registration\">Founding 500</a> early-access programme, and approved corporate-sponsored distribution. Sponsorship does not consume public founding places.",
+      "after": "Three acquisition chains: the finite <a href=\"founding-500.html#f500-registration\">Founding 500</a> closed-beta and pre-adoption programme, permanent Trade Partnerships and permanent <a href=\"pricing.html\">standard-price public adoption</a>. Sponsorship does not consume founding places. All admission and activation remain subject to qualification."
+    },
+    {
+      "path": "index.html",
+      "before": "<p class=\"capability-small-note\">Development evidence and illustrative journeys only. Final service availability, pricing and commercial activation remain subject to qualification.</p></div></section>",
+      "after": "<p class=\"capability-small-note\">Development evidence and illustrative journeys only. Final service availability, pricing and commercial activation remain subject to qualification.</p><div class=\"context-note\" id=\"three-acquisition-chains\"><div class=\"eyebrow\">THREE WAYS TO START. ONE BUSINESSOS.</div><h3>Choose the route that fits your business.</h3><p>Help validate the product as a founding beta participant, explore sponsored access through a corporate partner, or evaluate the standard subscription directly. You do not need to be a founding member or receive a sponsored invitation to adopt TURBINE after general availability.</p><div class=\"cta-row\"><a class=\"btn ghost\" href=\"founding-500.html\">Closed beta and pre-adoption →</a><a class=\"btn ghost\" href=\"trade-partnerships.html\">Trade Partnerships →</a><a class=\"btn primary\" href=\"getting-started.html#sponsored-start\">Standard self-service adoption →</a></div><p class=\"r5-preview\">All three routes are previews. No live registration, invitation redemption, payment or provisioning is open.</p></div></div></section>"
+    },
+    {
+      "path": "founding-500.html",
+      "before": "Five exclusive closed-beta waves for South African businesses. Help shape one connected operating environment, from customer enquiry to payment.",
+      "after": "A controlled closed-beta and pre-adoption programme for South African businesses. Test qualified workflows, share feedback and prepare to adopt one connected operating environment."
+    },
+    {
+      "path": "founding-500.html",
+      "before": "A proposed limited early-access programme for up to 500 verified South African businesses. Admission is staged in five closed-beta waves, subject to technical, operational and commercial readiness.",
+      "after": "A proposed closed-beta testing and pre-adoption programme for up to 500 verified South African businesses. Its purpose is to evaluate qualified workflows, collect feedback, identify issues and prepare for adoption. Five controlled waves depend on technical, operational and commercial readiness. Founding benefits recognise participation; they do not make beta a paid subscription or guarantee admission."
+    },
+    {
+      "path": "founding-500.html",
+      "before": "A closed beta is a partnership, not an unrestricted commercial launch. We plan to open access in controlled stages so each business can evaluate qualified capabilities and provide practical feedback.",
+      "after": "A closed beta is a testing and pre-adoption partnership, not an unrestricted commercial launch. We plan controlled admissions so each business can evaluate qualified capabilities, identify friction and provide practical feedback. Each wave informs the decision to admit the next. Commercial adoption follows only after the relevant release gates and explicit customer agreement."
+    },
+    {
+      "path": "founding-500.html",
+      "before": "Corporate partners do not need their own TURBINE subscription.</p><div class=\"cta-row\"><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore Trade Partnerships →</a></div>",
+      "after": "Corporate partners do not need their own TURBINE subscription. Businesses that do not join the beta can independently explore standard-price adoption after general availability.</p><div class=\"cta-row\"><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore Trade Partnerships →</a><a class=\"btn ghost\" href=\"pricing.html\">Explore standard subscriptions →</a></div>"
+    },
+    {
+      "path": "about.html",
+      "before": "One BusinessOS, two complementary routes.",
+      "after": "One BusinessOS. Three acquisition chains."
+    },
+    {
+      "path": "about.html",
+      "before": "Direct self-service adoption is a permanent route to market, beginning with the proposed public Founding 500 early-access programme. Trade Partnerships is a second permanent route through approved annual sponsorship and existing sales and customer networks. Independent businesses use the same native platform, regardless of who funds the subscription.",
+      "after": "Founding 500 is the finite closed-beta testing and pre-adoption programme. Trade Partnerships is a permanent route through approved annual sponsorship and established commercial networks. Standard-price public self-service adoption is the permanent direct route, independent of founding and sponsorship. All three lead to the same intended native BusinessOS and independent tenant ownership after qualification."
+    },
+    {
+      "path": "about.html",
+      "before": "<div class=\"cta-row\"><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore Trade Partnerships →</a></div></div></div></section>",
+      "after": "<div class=\"cta-row\"><a class=\"btn ghost\" href=\"founding-500.html\">Explore closed-beta pre-adoption →</a><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore Trade Partnerships →</a><a class=\"btn primary\" href=\"getting-started.html#sponsored-start\">Explore standard adoption →</a></div></div></div></section>"
+    },
+    {
+      "path": "getting-started.html",
+      "before": "TWO ROUTES. ONE SETUP.",
+      "after": "THREE ROUTES. ONE BUSINESSOS."
+    },
+    {
+      "path": "getting-started.html",
+      "before": "Start directly or through a sponsored invitation.",
+      "after": "Choose how you want to start."
+    },
+    {
+      "path": "getting-started.html",
+      "before": "A direct business chooses its standard subscription. An eligible sponsored business would independently redeem an approved invitation, confirm consent, qualify fit and capacity, and complete the same guided self-service checks. The sponsor introduces the opportunity; it does not administer the business. No separate product, sponsor access to private records or automatic paid renewal.",
+      "after": "Founding 500 is a limited closed-beta and pre-adoption programme for testing qualified workflows and providing feedback. Standard-price public adoption is a permanent direct self-service route after general availability; founding membership is not required. An eligible sponsored business would independently redeem an approved invitation, confirm consent and qualify fit and capacity. All use the same intended BusinessOS. Sponsors do not administer private records, and paid continuation requires explicit agreement."
+    },
+    {
+      "path": "getting-started.html",
+      "before": "<a class=\"btn ghost\" href=\"trial.html#request\">Direct trial setup (preview) →</a><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore sponsored adoption →</a>",
+      "after": "<a class=\"btn ghost\" href=\"founding-500.html\">Explore closed-beta pre-adoption →</a><a class=\"btn ghost\" href=\"trade-partnerships.html\">Explore sponsored adoption →</a><a class=\"btn primary\" href=\"trial.html#request\">Standard trial setup (preview) →</a>"
+    },
+    {
+      "path": "commercial-adoption.html",
+      "before": "Trade Partnerships are intended as a permanent, repeatable corporate distribution channel alongside direct self-service adoption; Founding 500 is the separate initial public early-access programme.",
+      "after": "The finite Founding 500 closed-beta and pre-adoption programme is intended to validate qualified workflows and prepare businesses for adoption. Trade Partnerships and standard-price public self-service adoption are two separate permanent acquisition chains. Neither requires founding membership."
+    },
+    {
+      "path": "trade-partnerships.html",
+      "before": "A proposed permanent distribution channel, separate from Founding 500. Your organisation does not need its own TURBINE subscription.",
+      "after": "A proposed permanent corporate distribution channel, separate from Founding 500 closed-beta pre-adoption and standard-price public conversion. Your organisation does not need its own TURBINE subscription."
+    },
+    {
+      "path": "pricing.html",
+      "before": "Five proposed subscriptions, one complete native BusinessOS. Choose a standard subscription.",
+      "after": "Five proposed subscriptions, one complete native BusinessOS. Standard-price public adoption is independent of Founding 500 closed-beta pre-adoption and sponsored access. Choose a standard subscription."
+    },
+    {
+      "path": "trial.html",
+      "before": "The intended standard self-service route starts with three basic details, without a mandatory sales call or payment details.",
+      "after": "The intended standard self-service trial is independent of Founding 500 closed-beta pre-adoption and sponsored access. It starts with three basic details, without a mandatory sales call or payment details."
+    },
+    {
+      "path": "faq.html",
+      "before": "It is separate from Founding 500 and uses the same standard BusinessOS subscriptions.",
+      "after": "It is separate from the Founding 500 closed-beta and pre-adoption programme and from permanent standard-price public adoption. All three use the same intended BusinessOS catalogue."
+    }
+  ]
+}
