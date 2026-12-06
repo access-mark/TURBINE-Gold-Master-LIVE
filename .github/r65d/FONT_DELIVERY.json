@@ -152,5 +152,9 @@
     "bytes": 3484,
     "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap"
   },
-  "preloadAsset": "assets/fonts/dm-sans-v17-reference-latin.woff2"
+  "preloadAsset": "assets/fonts/dm-sans-v17-reference-latin.woff2",
+  "performancePreflightRun": 47696225685,
+  "performanceCandidate": "local-combined",
+  "preloadOrder": "shared stylesheet immediately before single exact-reference Latin font preload",
+  "logoPolicy": "native lazy loading for four existing theme-logo images per page, all other image attributes unchanged"
 }

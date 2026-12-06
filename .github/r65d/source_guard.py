@@ -1,4 +1,4 @@
-"""R65D-P3 exact paint and reference-font delivery source guard."""
+"""R65D-P4 exact paint, reference-font and measured delivery source guard."""
 from pathlib import Path
 import json, subprocess, re, hashlib
 ROOT=Path(__file__).resolve().parents[2]
@@ -7,10 +7,21 @@ def git(*a):return subprocess.check_output(["git",*a],cwd=ROOT).decode("utf-8")
 def require(ok,msg):
     if not ok:raise AssertionError(msg)
 def main():
-    expected={"styles.css","founding-500.css",".github/r65d/FINISH_EDITS.json",".github/r65d/source_guard.py",".github/r65d/visual_compare.py",".github/workflows/r65d-blue-steel-depth.yml",".github/r65d/FONT_DELIVERY.json"}
+    expected={"styles.css","founding-500.css",".github/r65d/FINISH_EDITS.json",".github/r65d/source_guard.py",".github/r65d/visual_compare.py",".github/workflows/r65d-blue-steel-depth.yml",".github/r65d/FONT_DELIVERY.json",".github/r65d/PERFORMANCE_PREFLIGHT.json"}
     font=json.loads((ROOT/".github/r65d/FONT_DELIVERY.json").read_text(encoding="utf-8"))
     require(font["baseline"]==BASE and font["status"]=="CANDIDATE_NOT_QUALIFIED","font authority")
     require(font["referenceRun"]==47694522328 and font["referenceJob"]==146224354975,"reference provenance")
+    evidence=json.loads((ROOT/".github/r65d/PERFORMANCE_PREFLIGHT.json").read_text(encoding="utf-8"))
+    require(evidence["status"]=="CANDIDATE_NOT_QUALIFIED" and evidence["preflightRun"]==47696225685 and evidence["selected"]=="local-combined","preflight provenance")
+    require(evidence["predecessor"]=="cb7eaaa43f1e0109e27cae0b2fdd3c4e2afb12ba" and font["performancePreflightRun"]==47696225685 and font["performanceCandidate"]=="local-combined","preflight admission")
+    results=evidence["results"]
+    require(len(results)==2 and {r["profile"] for r in results}=={"mobile","desktop"},"preflight profiles")
+    require(sum(r["observed"] for r in results)==126 and all(r["observed"]==r["expected"] and r["eligibleForFullRegression"]["local-combined"] for r in results),"preflight coverage")
+    for r in results:
+        for case in r["cases"]:
+            selected=case["variants"]["local-combined"]
+            require(selected["valid"]==3 and not selected["issues"] and selected["median"]["cls"]==0,"selected diagnostic failure")
+    require(evidence["scope"]=={"pages":100,"stylesheetOrderChanges":100,"logoLoadingAttributes":400,"cssChanges":0,"assetChanges":0},"preflight scope")
     pages=set(font["pages"])
     public_pages={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if not any(x.startswith(".") for x in p.relative_to(ROOT).parts)}
     require(len(pages)==len(font["pages"])==100 and pages==public_pages,"page inventory")
@@ -44,6 +55,14 @@ def main():
         require(head.count(font["oldPre"])==1,"font preload inventory "+path)
         head=head.replace(font["oldPre"],preload,1)
         require(head.count('as="font"')==1 and "fonts.googleapis.com" not in head and "fonts.gstatic.com" not in head,"local font policy "+path)
+        stylesheet=f'<link href="{prefix}styles.css" rel="stylesheet"/>'
+        require(head.count(preload+stylesheet)==1,"original font/stylesheet order "+path)
+        head=head.replace(preload+stylesheet,stylesheet+preload,1)
+        def defer_logo(match):
+            require(not re.search(r'\bloading=',match.group(1)),"existing logo loading attribute "+path)
+            return match.group(1)+' loading="lazy"'+match.group(2)
+        body,count=re.subn(r'(<img\b[^>]*class="logo-(?:dark|light)"[^>]*)(/>)',defer_logo,body)
+        require(count==4,"theme-logo inventory "+path)
         require((ROOT/path).read_text(encoding="utf-8")==head+sep+body,"unexpected HTML changes "+path)
     paint=json.loads((ROOT/".github/r65d/FINISH_EDITS.json").read_text(encoding="utf-8"))
     require(paint["baseline"]==BASE and paint["status"]=="CANDIDATE_NOT_QUALIFIED" and len(paint["edits"])==10,"paint scope")
@@ -57,5 +76,5 @@ def main():
             require(candidate.count(font["oldImport"])==1,"font import inventory")
             candidate=candidate.replace(font["oldImport"],font["newFaces"],1)
         require((ROOT/path).read_text(encoding="utf-8")==candidate,"unexpected CSS changes "+path)
-    print("R65D P3 PASS: ten paint edits, 100 exact font-head changes, two original WOFF2 reference assets and OFL license, all page bodies and original assets preserved")
+    print("R65D P4 PASS: ten paint edits, 100 exact font/stylesheet head changes, 400 native logo-loading attributes, two original WOFF2 reference assets and OFL license; all other content and original assets preserved")
 if __name__=="__main__":main()
