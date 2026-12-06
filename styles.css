@@ -1,79 +1,7 @@
 /* TURBINE BusinessOS | V4 GOLD R20 | Shared design system */
 /* Brand tokens, layout primitives, component styles and responsive conditions. */
 /* The shared header adapts to text size using a named inline-size container. */
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(assets/fonts/dm-sans-v17-reference-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
 
 :root {
   --type-caption: .75rem;
@@ -93,13 +21,11 @@
   --bg: #081525;
   --panel: #12243a;
   --panel2: #192e47;
-  --finish-surface: linear-gradient(180deg,#d0f5ff38,transparent);
-  --finish-rim: inset 0 1px 0 #e0f6ff30;
+  --finish-surface: linear-gradient(180deg,#c8eaff12,transparent);
+  --finish-rim: inset 0 1px 0 #e0f6ff14;
   --finish-frame-shadow: 0 3px 10px #0003,0 18px 40px #0004;
-  --finish-edge-top: #567f96;
-  --finish-edge-side: #3d5d74;
-  --finish-frame-base: #1b3349;
-  --finish-hero: linear-gradient(105deg,#1e4055 0%,#102a40 12%,#081525 42%,#0c2134 73%,#21495e 100%);
+  --finish-edge-top: #3b576e;
+  --finish-edge-side: #304961;
   --ink: #eef4fb;
   --muted: #a4b7ce;
   --line: #2b425b;
@@ -139,13 +65,11 @@ html[data-theme=light] {
   --bg: #f3f7fb;
   --panel: #fff;
   --panel2: #e8f0f7;
-  --finish-surface: linear-gradient(180deg,#ffffff,transparent);
-  --finish-rim: inset 0 1px 0 #ffffff;
+  --finish-surface: linear-gradient(180deg,#ffffffb3,transparent);
+  --finish-rim: inset 0 1px 0 #ffffffd9;
   --finish-frame-shadow: 0 3px 10px #14274012,0 18px 38px #14274024;
-  --finish-edge-top: #aec4d6;
-  --finish-edge-side: #bdcfdd;
-  --finish-frame-base: #dfeaf3;
-  --finish-hero: linear-gradient(105deg,#d8e8f4 0%,#e6f0f8 12%,#f3f7fb 42%,#edf4fa 73%,#d4e6f2 100%);
+  --finish-edge-top: #c8d9e7;
+  --finish-edge-side: #cfdeea;
   --ink: #142740;
   --muted: #4c6480;
   --line: #d5e1ec;
@@ -634,7 +558,7 @@ p {
   display: block;
 }
 .section.alt {
-  background: color-mix(in srgb,var(--panel2) 48%,var(--bg));
+  background: color-mix(in srgb,var(--panel) 25%,var(--bg));
 }
 .three {
   display: grid;
@@ -1036,7 +960,7 @@ h3 {
   padding: var(--section-space) 0;
 }
 .page-hero {
-  background: var(--finish-hero);
+  background: radial-gradient(ellipse at 80% 20%,rgba(26,120,152,.16),transparent 45%);
   border-bottom: 1px solid var(--line);
   padding: clamp(50px, 5.5vw, 92px) 0;
 }
@@ -2457,7 +2381,7 @@ main [id], .article section, section[id] {
   scroll-margin-top: 8px;
 }
 .hero {
-  background: var(--finish-hero);
+  background: radial-gradient(ellipse at 75% 45%,rgba(32,119,154,.18),transparent 45%);
   padding: clamp(58px, 6vw, 96px) 0;
   padding-block: clamp(46px, 4.5vw, 76px);
 }
@@ -2565,7 +2489,7 @@ main [id], .article section, section[id] {
   font-size: .875rem;
 }
 .screen {
-  background: var(--finish-surface) top / 100% 18px no-repeat,var(--finish-frame-base);
+  background: var(--finish-surface) top / 100% 18px no-repeat,var(--panel);
   border: 1px solid var(--line);
   border-color: var(--finish-edge-top) var(--finish-edge-side) var(--line);
   min-width: 0;
