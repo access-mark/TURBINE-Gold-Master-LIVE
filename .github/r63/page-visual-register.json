@@ -1,0 +1,713 @@
+{
+  "baseline": "fa7e2a2ab49c85b238293567750b7753a15273ef",
+  "counts": {
+    "PROTECTED": 11,
+    "R64": 7,
+    "R65": 29,
+    "R66": 51,
+    "R63": 2
+  },
+  "total": 100,
+  "entries": [
+    {
+      "path": "404.html",
+      "release": "PROTECTED",
+      "visualRole": "Navigation recovery",
+      "treatment": "No additional artwork or complexity",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "about.html",
+      "release": "R64",
+      "visualRole": "Corporate identity",
+      "treatment": "Consistent brand story without unverified claims",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "accessibility.html",
+      "release": "PROTECTED",
+      "visualRole": "Accessibility information",
+      "treatment": "Prioritise plain accessible text",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "adoption.html",
+      "release": "R65",
+      "visualRole": "Adoption options",
+      "treatment": "Self-service and optional governed migration",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "assets-and-field-service.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "business-foundation.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "business-intelligence.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "business-types.html",
+      "release": "R66",
+      "visualRole": "Business stages",
+      "treatment": "Accessible hierarchy from sole proprietor to enterprise",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "capabilities.html",
+      "release": "R64",
+      "visualRole": "Native capability architecture",
+      "treatment": "Describe intended scope and preserve qualification boundaries",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "command.html",
+      "release": "R64",
+      "visualRole": "Commercial control plane",
+      "treatment": "Identity, consent, entitlements, billing, audit and recovery; separate customer tenants",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "commerce-and-orders.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "commercial-adoption.html",
+      "release": "R65",
+      "visualRole": "Commercial lifecycle",
+      "treatment": "Direct and sponsored adoption, entitlements and renewals without contract changes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "contact.html",
+      "release": "PROTECTED",
+      "visualRole": "Enquiry preview",
+      "treatment": "Preserve forms, disabled submissions and consent",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "customer-communications.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "customer-service.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "digital-advertising.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "documents-and-approvals.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "enterprise.html",
+      "release": "R64",
+      "visualRole": "Enterprise governance and operating scale",
+      "treatment": "One operating environment; qualify entities, capacity, identity and recovery",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "experience.html",
+      "release": "PROTECTED",
+      "visualRole": "Actual product evidence",
+      "treatment": "Do not replace, alter or stylise genuine qualification screenshots",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "faq.html",
+      "release": "PROTECTED",
+      "visualRole": "Clear answers",
+      "treatment": "Readability over decoration",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "finance-and-banking.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "founding-500.html",
+      "release": "PROTECTED",
+      "visualRole": "Exclusive founding identity",
+      "treatment": "Preserve gold treatment, benefits, allocation and registration state",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "getting-started.html",
+      "release": "R65",
+      "visualRole": "Self-service adoption",
+      "treatment": "Direct or sponsored route; eligibility, qualification and guided setup",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "guide.html",
+      "release": "R65",
+      "visualRole": "Context-aware guided operation",
+      "treatment": "Existing records, next action, explanation and consent; preserve real screenshot",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "index.html",
+      "release": "R63",
+      "visualRole": "Flagship brand and partner network",
+      "treatment": "Approved partnership artwork; preserve Founding 500 and genuine Today/Flow images",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industries.html",
+      "release": "R66",
+      "visualRole": "Industry discovery",
+      "treatment": "Consistent industry artwork, no invented customers or deployments",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-01.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-02.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-03.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-04.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-05.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-06.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-07.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-08.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-09.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-10.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-11.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-12.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-13.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-14.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-15.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "industry-16.html",
+      "release": "R66",
+      "visualRole": "Sector-specific identity",
+      "treatment": "A distinct industry illustration only if it supports that sector's real narrative; preserve partner CTA",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "integrations.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "journeys.html",
+      "release": "R65",
+      "visualRole": "Connected business journeys",
+      "treatment": "Use meaningful illustrations of actual intended journeys",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "manufacturing.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "marketing-automation.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "marketing-intelligence.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "marketing.html",
+      "release": "R65",
+      "visualRole": "Marketing to revenue",
+      "treatment": "Connect website, search, social, approved campaigns, CRM, sales and measured outcomes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "migration.html",
+      "release": "R65",
+      "visualRole": "DataPort migration and portability",
+      "treatment": "Map, validate, reconcile, import and export; no live transfer promise",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "my-business.html",
+      "release": "R65",
+      "visualRole": "Business-specific guided journeys",
+      "treatment": "Maintain existing selection and navigation; no added complexity",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "occupation.html",
+      "release": "R66",
+      "visualRole": "Occupation context",
+      "treatment": "Use relevant visual identity only where it assists discovery",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "occupations.html",
+      "release": "R66",
+      "visualRole": "Occupation discovery",
+      "treatment": "Improve visual hierarchy while preserving directory and search behaviour",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "platform.html",
+      "release": "R64",
+      "visualRole": "Connected operating model",
+      "treatment": "Show the authoritative relationship between business records and actions",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "pricing.html",
+      "release": "PROTECTED",
+      "visualRole": "Commercial clarity",
+      "treatment": "Keep five prices, nine packs and accessible selectors; no graphic obscuring terms",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "privacy.html",
+      "release": "PROTECTED",
+      "visualRole": "Legal information",
+      "treatment": "Prioritise plain accessible text; no decorative artwork",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "procurement-and-inventory.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "product-stack.html",
+      "release": "R64",
+      "visualRole": "Grow / Run / Scale architecture",
+      "treatment": "Three working areas, one native BusinessOS; no separate editions",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "projects-and-delivery.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/accountant.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/architect.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/bookkeeper.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/business-consultant.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/car-mechanic.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/chief-executive-officer.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/cleaning-company-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/commercial-farmer.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/construction-company-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/dentist-practice-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/electrician.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/estate-agent.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/garden-services-business-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/gardener.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/hair-salon-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/logistics-company-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/managed-service-provider-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/manufacturing-business-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/marketing-agency-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/mining-services-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/nonprofit-director.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/plumber.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/property-manager.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/qse-finance-manager.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/qse-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/real-estate-agency-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/restaurant-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/retail-store-owner.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "roles/school-principal.html",
+      "release": "R66",
+      "visualRole": "Occupation-specific identity",
+      "treatment": "Practical context, no fictional testimonial, no repeated decorative hero",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "sales-and-crm.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "search-and-seo.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "security.html",
+      "release": "PROTECTED",
+      "visualRole": "Security and qualification boundaries",
+      "treatment": "No certification imagery or unqualified assurance",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "social-marketing.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "solutions.html",
+      "release": "R66",
+      "visualRole": "Business problem to solution",
+      "treatment": "Use visual hierarchy to clarify operating model",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "startups.html",
+      "release": "R66",
+      "visualRole": "Entrepreneurship",
+      "treatment": "Respect existing start-up / Founding 500 story",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "terms.html",
+      "release": "PROTECTED",
+      "visualRole": "Legal information",
+      "treatment": "Prioritise plain accessible text; no decorative artwork",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "trade-partnerships.html",
+      "release": "R63",
+      "visualRole": "Corporate network distribution",
+      "treatment": "Same approved artwork; preserve independent-business, sponsorship and preview boundaries",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "trial.html",
+      "release": "PROTECTED",
+      "visualRole": "Closed trial preview",
+      "treatment": "Preserve forms, permissions and activation controls",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "website-studio.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "why-turbine.html",
+      "release": "R64",
+      "visualRole": "Connected versus fragmented operations",
+      "treatment": "One coherent journey, not invented competitor data",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "workflow-and-automation.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    },
+    {
+      "path": "workforce.html",
+      "release": "R65",
+      "visualRole": "Capability explanation",
+      "treatment": "Purpose-built visual only if it clarifies this capability; maintain existing factual copy and routes",
+      "status": "planned-not-qualified"
+    }
+  ]
+}
