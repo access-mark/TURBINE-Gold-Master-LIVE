@@ -30,15 +30,30 @@ def main():
         entry=target[name]
         matches=list(pattern.finditer(original))
         require(len(matches)==1 and "<h1" in matches[0].group(2),"original hero structure "+name)
-        expected=pattern.sub(lambda m:m.group(1)+'<div class="split" id="r64-architecture-hero"><div>'+m.group(2)+'</div>'+entry["figure"]+'</div></div></div>',original,count=1)
+        context_pages={"enterprise.html","platform.html","why-turbine.html","capabilities.html"}
+        if name in context_pages:
+            placement=entry.get("placement",{})
+            require(placement.get("mode")=="context" and not entry.get("preload") and not entry.get("paragraphClassRemovals"),"context placement scope "+name)
+            anchor=placement["anchor"]
+            require(original.count(anchor)==1,"unique contextual anchor "+name)
+            wrapper='<div class="enterprise-scope-followup" id="r64-architecture-visual">'+entry["figure"]+'</div>'
+            if name=="capabilities.html":
+                marker='<section class="r5-chapter" id="marketing-growth">'
+                require(anchor.endswith(marker),"capability introduction boundary")
+                insert=anchor.replace(marker,wrapper+marker,1)
+            else:
+                insert=anchor+wrapper
+            require(insert==placement["insert"],"exact contextual artwork insertion "+name)
+            require('loading="lazy" fetchpriority="low"' in entry["figure"],"deferred artwork discovery "+name)
+            expected=original.replace(anchor,insert,1)
+            require(matches[0].group(0) in actual,"original hero altered "+name)
+        else:
+            require(not entry.get("placement"),"unexpected contextual placement "+name)
+            expected=pattern.sub(lambda m:m.group(1)+'<div class="split" id="r64-architecture-hero"><div>'+m.group(2)+'</div>'+entry["figure"]+'</div></div></div>',original,count=1)
         if entry.get("preload"):
-            require(name in {"platform.html","capabilities.html","product-stack.html"} and expected.count("</head>")==1,"preload scope "+name)
+            require(name=="product-stack.html" and expected.count("</head>")==1,"preload scope "+name)
             expected=expected.replace("</head>",entry["preload"]+"</head>")
-        if entry.get("paragraphClassRemovals"):
-            require(name=="enterprise.html" and len(entry["paragraphClassRemovals"])==2,"paragraph typography scope")
-            for original_paragraph in entry["paragraphClassRemovals"]:
-                require(expected.count(original_paragraph)==1 and original_paragraph.startswith('<p class="lead">'),"original enterprise paragraph")
-                expected=expected.replace(original_paragraph,original_paragraph.replace(' class="lead"',"",1),1)
+        require(not entry.get("paragraphClassRemovals"),"original paragraph typography must remain intact")
         require(actual==expected and actual.count(entry["figure"])==1,"change outside approved hero artwork and bounded performance correction "+name)
         for tag in ("form","select","h1"):
             pat=rf'<{tag}\b[^>]*>[\s\S]*?</{tag}>'
@@ -53,5 +68,5 @@ def main():
     require(sum(a["bytes"] for a in assets)==manifest["totalAssetBytes"]<=850000,"asset family budget")
     original=(ROOT/"assets/turbine-r63-partner-1672.webp").read_bytes()
     require(len(original)==91648 and hashlib.sha256(original).hexdigest()=="cce8b18509c994031de3ae74574d791edba56110aa22e06c3006f72e4e477c25","accepted partnership image changed")
-    print("R64P1_SOURCE_RESULT PASS: seven exact hero integrations, 15 verified WebPs, 93 other pages and all original content/control files preserved")
+    print("R64P2_SOURCE_RESULT PASS: three hero and four contextual integrations, 15 verified WebPs, 93 other pages and all original content/control files preserved")
 if __name__=="__main__":main()

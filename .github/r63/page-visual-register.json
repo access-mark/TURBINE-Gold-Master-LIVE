@@ -25,7 +25,8 @@
       "artwork": [
         "assets/turbine-r64-purpose.webp",
         "assets/turbine-r64-purpose-840.webp"
-      ]
+      ],
+      "placement": "hero architecture illustration"
     },
     {
       "path": "accessibility.html",
@@ -78,7 +79,8 @@
       "artwork": [
         "assets/turbine-r64-capabilities.webp",
         "assets/turbine-r64-capabilities-720.webp"
-      ]
+      ],
+      "placement": "contextual architecture illustration"
     },
     {
       "path": "command.html",
@@ -89,7 +91,8 @@
       "artwork": [
         "assets/turbine-r64-command.webp",
         "assets/turbine-r64-command-840.webp"
-      ]
+      ],
+      "placement": "hero architecture illustration"
     },
     {
       "path": "commerce-and-orders.html",
@@ -149,7 +152,8 @@
       "artwork": [
         "assets/turbine-r64-enterprise.webp",
         "assets/turbine-r64-enterprise-840.webp"
-      ]
+      ],
+      "placement": "contextual architecture illustration"
     },
     {
       "path": "experience.html",
@@ -399,7 +403,8 @@
       "artwork": [
         "assets/turbine-r64-platform.webp",
         "assets/turbine-r64-platform-720.webp"
-      ]
+      ],
+      "placement": "contextual architecture illustration"
     },
     {
       "path": "pricing.html",
@@ -432,7 +437,8 @@
         "assets/turbine-r64-operating-model.webp",
         "assets/turbine-r64-operating-model-840.webp",
         "assets/turbine-r64-operating-model-1120.webp"
-      ]
+      ],
+      "placement": "hero architecture illustration"
     },
     {
       "path": "projects-and-delivery.html",
@@ -724,7 +730,8 @@
       "artwork": [
         "assets/turbine-r64-difference.webp",
         "assets/turbine-r64-difference-840.webp"
-      ]
+      ],
+      "placement": "contextual architecture illustration"
     },
     {
       "path": "workflow-and-automation.html",
@@ -741,5 +748,5 @@
       "status": "planned-not-qualified"
     }
   ],
-  "statusNote": "R63A remains deployed. R64P1 candidate implements seven hero visuals; original desktop/mobile performance failures require requalification. R65/R66 remain planned."
+  "statusNote": "R63A deployed; R64P2 retains seven artworks, three hero integrations and four contextual placements. Two performance gates failed R64P1; full qualification pending."
 }

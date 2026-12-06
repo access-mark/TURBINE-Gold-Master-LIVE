@@ -1,12 +1,12 @@
 {
-  "status": "R64P1_PERFORMANCE_CORRECTION_NOT_QUALIFIED",
+  "status": "R64P2_CONTEXTUAL_ARTWORK_CORRECTION_NOT_QUALIFIED",
   "baseline": "aa9d80cfc81ac43725b7e3345b3e6365cfd3550c",
   "pages": [
     {
       "page": "platform.html",
       "role": "platform",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"platform\"><a aria-label=\"Open full-size platform illustration\" href=\"assets/turbine-r64-platform.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative connected operating model. Customer, quote, delivery, invoice and payment are linked to the same TURBINE BusinessOS business records and actions. Today, Flow and Guide provide context. Original records retain authority.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-platform.webp\" srcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual operating model · Connected records from enquiry to payment · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"platform\"><a aria-label=\"Open full-size platform illustration\" href=\"assets/turbine-r64-platform.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative connected operating model. Customer, quote, delivery, invoice and payment are linked to the same TURBINE BusinessOS business records and actions. Today, Flow and Guide provide context. Original records retain authority.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-platform.webp\" srcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual operating model · Connected records from enquiry to payment · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-platform.webp",
@@ -25,7 +25,12 @@
           "git": "1a7fdf17d9914d928edcb4be637f356268a8a601"
         }
       ],
-      "preload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>"
+      "placement": {
+        "mode": "context",
+        "anchor": "<p>Turbine Flow makes the stages of a business journey visible. Customer, quotation, acceptance, work, invoice and payment can be understood as connected events, with the original records retaining authority.</p>",
+        "insert": "<p>Turbine Flow makes the stages of a business journey visible. Customer, quotation, acceptance, work, invoice and payment can be understood as connected events, with the original records retaining authority.</p><div class=\"enterprise-scope-followup\" id=\"r64-architecture-visual\"><figure class=\"screen\" data-r64-artwork=\"platform\"><a aria-label=\"Open full-size platform illustration\" href=\"assets/turbine-r64-platform.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative connected operating model. Customer, quote, delivery, invoice and payment are linked to the same TURBINE BusinessOS business records and actions. Today, Flow and Guide provide context. Original records retain authority.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-platform.webp\" srcset=\"assets/turbine-r64-platform-720.webp 720w, assets/turbine-r64-platform.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual operating model · Connected records from enquiry to payment · Click to enlarge</figcaption></figure></div>",
+        "reason": "Inside Follow work from beginning to end, where the customer-to-payment artwork explains the original workflow."
+      }
     },
     {
       "page": "product-stack.html",
@@ -64,7 +69,7 @@
       "page": "enterprise.html",
       "role": "enterprise",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"enterprise\"><a aria-label=\"Open full-size enterprise illustration\" href=\"assets/turbine-r64-enterprise.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual enterprise operating model. Commercial commitments, operations and financial evidence connect through one native BusinessOS. Expansion depends on qualified identity, capacity, permissions, recovery and entity or workload fit.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-enterprise.webp\" srcset=\"assets/turbine-r64-enterprise-840.webp 840w, assets/turbine-r64-enterprise.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative enterprise operating model · Qualified scale and governance · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"enterprise\"><a aria-label=\"Open full-size enterprise illustration\" href=\"assets/turbine-r64-enterprise.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual enterprise operating model. Commercial commitments, operations and financial evidence connect through one native BusinessOS. Expansion depends on qualified identity, capacity, permissions, recovery and entity or workload fit.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-enterprise.webp\" srcset=\"assets/turbine-r64-enterprise-840.webp 840w, assets/turbine-r64-enterprise.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative enterprise operating model · Qualified scale and governance · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-enterprise.webp",
@@ -83,10 +88,12 @@
           "git": "1bada89a226b242d8b9862ac766692eddad7cda6"
         }
       ],
-      "paragraphClassRemovals": [
-        "<p class=\"lead\">Connect the work behind your organisation: customer commitments, people, procurement, delivery, financial evidence and decisions across teams, entities and locations.</p>",
-        "<p class=\"lead\">TURBINE BusinessOS is designed around one native operating environment. Large Enterprise starts at a proposed R4,999 per month excluding VAT. Expand through a recommended predefined capacity pack as your organisation grows, without a mandatory sales meeting, bespoke quotation or an unqualified promise to replace your ERP.</p>"
-      ]
+      "placement": {
+        "mode": "context",
+        "anchor": "<p class=\"enterprise-scope-note\">Intended scope; qualification is required for each enterprise workflow, integration and workload.</p></div>",
+        "insert": "<p class=\"enterprise-scope-note\">Intended scope; qualification is required for each enterprise workflow, integration and workload.</p></div><div class=\"enterprise-scope-followup\" id=\"r64-architecture-visual\"><figure class=\"screen\" data-r64-artwork=\"enterprise\"><a aria-label=\"Open full-size enterprise illustration\" href=\"assets/turbine-r64-enterprise.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual enterprise operating model. Commercial commitments, operations and financial evidence connect through one native BusinessOS. Expansion depends on qualified identity, capacity, permissions, recovery and entity or workload fit.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-enterprise.webp\" srcset=\"assets/turbine-r64-enterprise-840.webp 840w, assets/turbine-r64-enterprise.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative enterprise operating model · Qualified scale and governance · Click to enlarge</figcaption></figure></div>",
+        "reason": "After the existing three operating-model cards, with all original hero commitments, typography and actions restored."
+      }
     },
     {
       "page": "command.html",
@@ -116,7 +123,7 @@
       "page": "why-turbine.html",
       "role": "difference",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"difference\"><a aria-label=\"Open full-size difference illustration\" href=\"assets/turbine-r64-difference.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual comparison: CRM, projects, stock and finance in separate tools create handoffs and separate records, while the intended BusinessOS connects these responsibilities in a single business context. No measured competitor or cost claim.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-difference.webp\" srcset=\"assets/turbine-r64-difference-840.webp 840w, assets/turbine-r64-difference.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual comparison · Fragmented work versus one connected context · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"difference\"><a aria-label=\"Open full-size difference illustration\" href=\"assets/turbine-r64-difference.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual comparison: CRM, projects, stock and finance in separate tools create handoffs and separate records, while the intended BusinessOS connects these responsibilities in a single business context. No measured competitor or cost claim.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-difference.webp\" srcset=\"assets/turbine-r64-difference-840.webp 840w, assets/turbine-r64-difference.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual comparison · Fragmented work versus one connected context · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-difference.webp",
@@ -134,13 +141,19 @@
           "sha256": "db27fc1e7b82cbb7330ed2e1999cc114c8f8e8184be73ac68b8a550901b66f40",
           "git": "6e9fdf7473bc115fe2579f3a313d86a0a9f0b3b3"
         }
-      ]
+      ],
+      "placement": {
+        "mode": "context",
+        "anchor": "<p>TURBINE’s operating model centres the original customer, commercial, operational and financial records. The intention is to reduce repeated capture and make relationships visible without manufacturing parallel sources of truth.</p>",
+        "insert": "<p>TURBINE’s operating model centres the original customer, commercial, operational and financial records. The intention is to reduce repeated capture and make relationships visible without manufacturing parallel sources of truth.</p><div class=\"enterprise-scope-followup\" id=\"r64-architecture-visual\"><figure class=\"screen\" data-r64-artwork=\"difference\"><a aria-label=\"Open full-size difference illustration\" href=\"assets/turbine-r64-difference.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual comparison: CRM, projects, stock and finance in separate tools create handoffs and separate records, while the intended BusinessOS connects these responsibilities in a single business context. No measured competitor or cost claim.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-difference.webp\" srcset=\"assets/turbine-r64-difference-840.webp 840w, assets/turbine-r64-difference.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual comparison · Fragmented work versus one connected context · Click to enlarge</figcaption></figure></div>",
+        "reason": "Inside One promise, one story, where the comparison supports the connected operating model."
+      }
     },
     {
       "page": "capabilities.html",
       "role": "capabilities",
       "origin": "purpose-built vector artwork rasterised to WebP",
-      "figure": "<figure class=\"screen\" data-r64-artwork=\"capabilities\"><a aria-label=\"Open full-size capabilities illustration\" href=\"assets/turbine-r64-capabilities.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative native capability landscape. Grow includes marketing, CRM and sales; Run includes work, procurement and finance; Scale includes reporting, Guide and DataPort. All are intended working areas within the same BusinessOS.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-capabilities.webp\" srcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative capability groups · One native platform, not feature packs · Click to enlarge</figcaption></figure>",
+      "figure": "<figure class=\"screen\" data-r64-artwork=\"capabilities\"><a aria-label=\"Open full-size capabilities illustration\" href=\"assets/turbine-r64-capabilities.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative native capability landscape. Grow includes marketing, CRM and sales; Run includes work, procurement and finance; Scale includes reporting, Guide and DataPort. All are intended working areas within the same BusinessOS.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-capabilities.webp\" srcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative capability groups · One native platform, not feature packs · Click to enlarge</figcaption></figure>",
       "assets": [
         {
           "path": "assets/turbine-r64-capabilities.webp",
@@ -159,7 +172,12 @@
           "git": "635c47f2b69e5585455ad6e3d6e5dc98d49bcc41"
         }
       ],
-      "preload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>"
+      "placement": {
+        "mode": "context",
+        "anchor": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a></p></div><section class=\"r5-chapter\" id=\"marketing-growth\">",
+        "insert": "<p><a href=\"product-stack.html\">Explore the complete operating model ↗</a></p></div><div class=\"enterprise-scope-followup\" id=\"r64-architecture-visual\"><figure class=\"screen\" data-r64-artwork=\"capabilities\"><a aria-label=\"Open full-size capabilities illustration\" href=\"assets/turbine-r64-capabilities.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative native capability landscape. Grow includes marketing, CRM and sales; Run includes work, procurement and finance; Scale includes reporting, Guide and DataPort. All are intended working areas within the same BusinessOS.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 760px) calc(100vw - 60px), (max-width: 1120px) 90vw, 75vw\" src=\"assets/turbine-r64-capabilities.webp\" srcset=\"assets/turbine-r64-capabilities-720.webp 720w, assets/turbine-r64-capabilities.webp 1600w\" width=\"1600\"/></a><figcaption>Illustrative capability groups · One native platform, not feature packs · Click to enlarge</figcaption></figure></div><section class=\"r5-chapter\" id=\"marketing-growth\">",
+        "reason": "After the existing connected-business introduction and before the detailed capability catalogue."
+      }
     },
     {
       "page": "about.html",
@@ -188,11 +206,20 @@
   ],
   "totalAssetBytes": 826898,
   "boundaries": "Conceptual artwork only. Existing product evidence, live activation, commercial scope and all original hero copy and routes preserved.",
-  "remediation": {
-    "predecessor": "9c90f83383a601c44be919eff328beddd9a0d3b0",
-    "originalRun": 47676170902,
-    "desktop": "Enterprise font-dependent lead width caused 64px reflow; Product Stack image was LCP.",
-    "mobile": "Platform and Capabilities image LCP regressions.",
-    "treatment": "Retain full resolution. Add intermediate Product Stack and smaller mobile variants, matching responsive image preload, standard enterprise paragraph typography. No CSS, JS or performance threshold changes."
-  }
+  "remediationHistory": [
+    {
+      "predecessor": "9c90f83383a601c44be919eff328beddd9a0d3b0",
+      "originalRun": 47676170902,
+      "desktop": "Enterprise font-dependent lead width caused 64px reflow; Product Stack image was LCP.",
+      "mobile": "Platform and Capabilities image LCP regressions.",
+      "treatment": "Retain full resolution. Add intermediate Product Stack and smaller mobile variants, matching responsive image preload, standard enterprise paragraph typography. No CSS, JS or performance threshold changes."
+    },
+    {
+      "predecessor": "f0dee9ddf3728e71365289474517a4bf306b6a81",
+      "failedRun": 47677134814,
+      "desktop": "Enterprise CLS 0.047 vs 0.018, image LCP 288ms vs 160/176ms; Why TURBINE light LCP 268ms vs 164ms.",
+      "mobile": "Platform 800/812ms and Capabilities 824/852ms exceeded original comparison limits.",
+      "treatment": "Restore four original text-first heroes exactly. Integrate the same artwork in relevant early explanatory content, use native spacing and lazy low-priority image loading. Preserve three passing hero layouts. No performance harness or limit changes."
+    }
+  ]
 }

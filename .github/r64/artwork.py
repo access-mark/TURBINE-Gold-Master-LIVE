@@ -15,29 +15,38 @@ def case(browser,origin,entry,profile,theme,out,axe):
     p=c.new_page();row={"page":entry["page"],"profile":profile,"theme":theme,"pass":False}
     try:
         require(qa.ready(p,origin,entry["page"]),"unstable page")
-        hero=p.locator("#r64-architecture-hero");expect(hero).to_have_count(1)
-        fig=hero.locator("figure[data-r64-artwork]");expect(fig).to_have_count(1)
+        contextual=entry.get("placement",{}).get("mode")=="context"
+        layout=p.locator("#r64-architecture-visual" if contextual else "#r64-architecture-hero");expect(layout).to_have_count(1)
+        fig=layout.locator("figure[data-r64-artwork]");expect(fig).to_have_count(1)
         img=fig.locator("img");expect(img).to_be_visible()
+        if contextual:
+            expect(img).to_have_attribute("loading","lazy")
+            expect(img).to_have_attribute("fetchpriority","low")
+        img.scroll_into_view_if_needed()
         img.evaluate("async img=>{await img.decode();await document.fonts.ready}")
         link=fig.locator("a");expect(link).to_have_attribute("href",entry["assets"][0]["path"])
         expect(link).to_have_attribute("target","_blank")
         expect(fig.locator("figcaption")).to_contain_text("Click to enlarge")
         expect(p.locator('meta[name="robots"]')).to_have_attribute("content","noindex, follow")
-        geo=hero.evaluate("""s=>{
-          const copy=s.children[0],fig=s.children[1],img=fig.querySelector('img'),wrap=s.closest('.wrap');
-          const r=e=>e.getBoundingClientRect(),a=r(copy),b=r(fig),i=r(img),w=r(wrap),f=r(fig.querySelector('figcaption'));
-          const separation=Math.max(b.left-a.right,b.top-a.bottom);
+        geo=layout.evaluate("""s=>{
+          const contextual=s.id==='r64-architecture-visual',fig=s.querySelector('figure[data-r64-artwork]'),img=fig.querySelector('img'),wrap=s.closest('.wrap');
+          const pageHero=document.querySelector('main .page-hero');
+          const r=e=>e.getBoundingClientRect(),b=r(fig),i=r(img),w=r(wrap),f=r(fig.querySelector('figcaption')),g=r(s);
+          const previous=contextual?s.previousElementSibling:null;
+          const copy=contextual?pageHero:s.children[0];
+          const a=r(copy),expectedGap=contextual?parseFloat(getComputedStyle(s).marginBlockStart):16;
+          const separation=contextual?(previous?g.top-r(previous).bottom:-1):Math.max(b.left-a.right,b.top-a.bottom);
           return {viewport:innerWidth,docWidth:document.documentElement.scrollWidth,
             theme:document.documentElement.dataset.theme||'dark',
-            contained:[a,b,i,f].every(x=>x.left>=w.left-1&&x.right<=w.right+1),
-            separation, imageWidth:i.width,imageHeight:i.height,decoded:img.complete&&img.naturalWidth>0,
+            contextual,contained:[b,i,f,g].every(x=>x.left>=w.left-1&&x.right<=w.right+1)&&i.left>=g.left-1&&i.right<=g.right+1,
+            separation,expectedGap,imageWidth:i.width,imageHeight:i.height,decoded:img.complete&&img.naturalWidth>0,
             src:new URL(img.currentSrc).pathname.slice(1),alt:img.alt,
             h1:copy.querySelectorAll('h1').length,actions:copy.querySelectorAll('.cta-row a').length,
             captionGap:f.top-i.bottom};
         }""")
         row["geometry"]=geo
         require(geo["docWidth"]<=w+1 and geo["contained"] and geo["theme"]==theme,"overflow or theme "+json.dumps(geo))
-        require(geo["separation"]>=16 and geo["captionGap"]>=-1,"hero overlap or insufficient spacing "+json.dumps(geo))
+        require(geo["separation"]>=max(13.5,geo["expectedGap"]-1) and (contextual or geo["separation"]>=16) and geo["captionGap"]>=-1,"hero overlap or insufficient spacing "+json.dumps(geo))
         require(geo["decoded"] and geo["imageWidth"]>=240 and abs(geo["imageWidth"]/geo["imageHeight"]-1600/900)<.035,"artwork dimensions or decode "+json.dumps(geo))
         require(geo["src"] in {a["path"] for a in entry["assets"]} and len(geo["alt"])>=70,"image source or accessibility "+json.dumps(geo))
         require(geo["h1"]==1 and geo["actions"]>=1,"original hero route missing")
@@ -46,7 +55,7 @@ def case(browser,origin,entry,profile,theme,out,axe):
         scan=qa.axe_scan(p,axe)
         row["axe"]=scan
         require(not scan["violations"],"axe "+json.dumps(scan["violations"]))
-        hero.screenshot(path=str(out/(entry["page"][:-5]+"-"+profile+"-"+theme+".png")),animations="disabled",timeout=30000)
+        layout.screenshot(path=str(out/(entry["page"][:-5]+"-"+profile+"-"+theme+".png")),animations="disabled",timeout=30000)
         require(not(errors or blocked or bad or font),"browser/request issues "+str((errors,blocked,bad,font)))
         row["pass"]=True
     except Exception as e:row["error"]=str(e)
