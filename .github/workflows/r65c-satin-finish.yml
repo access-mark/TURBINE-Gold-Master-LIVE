@@ -276,7 +276,7 @@ jobs:
           /tmp/r64-venv/bin/pip install playwright==1.65.3
           /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
           npm install --prefix /tmp/r64-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
-      - run: /tmp/r64-venv/bin/python .github/r64/artwork.py --engine ${{ matrix.engine }} --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r64-artwork
+      - run: /tmp/r64-venv/bin/python .github/r65c/artwork.py --engine ${{ matrix.engine }} --axe /tmp/r64-axe/node_modules/axe-core/axe.min.js --output /tmp/r64-artwork
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -1,0 +1,42 @@
+{
+  "status": "R65C_P3_CANDIDATE_NOT_QUALIFIED",
+  "baseline": "6d01d45b8742a9a338ad3fba83cc0f76d5181f8c",
+  "priorFailedRun": 47689931878,
+  "reason": "The four mobile failures identify P.lead as LCP; 28–46KB of eager hero imagery was added over pre-R64 baseline. Use native lazy image discovery and low priority, while matching wide-layout desktop preload with high priority. No change to dimensions, placement, image bytes, captions, text, link or responsive candidate inventory.",
+  "entries": [
+    {
+      "path": "product-stack.html",
+      "before": "<figure class=\"screen\" data-r64-artwork=\"operating-model\"><a aria-label=\"Open full-size operating model illustration\" href=\"assets/turbine-r64-operating-model.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual TURBINE BusinessOS illustration with Grow, Run and Scale connected to one central operating environment. These are native working areas, not separate products or feature packs.\" decoding=\"async\" height=\"900\" loading=\"eager\" fetchpriority=\"high\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-operating-model.webp\" srcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" width=\"1600\"/></a><figcaption>One native BusinessOS · Grow, Run and Scale are connected working areas · Click to enlarge</figcaption></figure>",
+      "after": "<figure class=\"screen\" data-r64-artwork=\"operating-model\"><a aria-label=\"Open full-size operating model illustration\" href=\"assets/turbine-r64-operating-model.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual TURBINE BusinessOS illustration with Grow, Run and Scale connected to one central operating environment. These are native working areas, not separate products or feature packs.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 1120px) 92vw, 45vw\" src=\"assets/turbine-r64-operating-model.webp\" srcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" width=\"1600\"/></a><figcaption>One native BusinessOS · Grow, Run and Scale are connected working areas · Click to enlarge</figcaption></figure>",
+      "oldPreload": "<link rel=\"preload\" as=\"image\" imagesrcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" imagesizes=\"(max-width: 1100px) 92vw, 45vw\" fetchpriority=\"high\"/>",
+      "newPreload": "<link rel=\"preload\" as=\"image\" media=\"(min-width: 1121px)\" imagesrcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" imagesizes=\"45vw\" fetchpriority=\"high\"/>",
+      "assets": [
+        "assets/turbine-r64-operating-model.webp",
+        "assets/turbine-r64-operating-model-840.webp",
+        "assets/turbine-r64-operating-model-1120.webp"
+      ]
+    },
+    {
+      "path": "command.html",
+      "before": "<figure class=\"screen\" data-r64-artwork=\"command\"><a aria-label=\"Open full-size command illustration\" href=\"assets/turbine-r64-command.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative TURBINE Command control plane coordinating identity, entitlements, billing and recovery across independent BusinessOS tenants. Central service governance does not confer access to private business records.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-command.webp\" srcset=\"assets/turbine-r64-command-840.webp 840w, assets/turbine-r64-command.webp 1600w\" width=\"1600\"/></a><figcaption>Intended commercial control plane · Independent customer tenants · Click to enlarge</figcaption></figure>",
+      "after": "<figure class=\"screen\" data-r64-artwork=\"command\"><a aria-label=\"Open full-size command illustration\" href=\"assets/turbine-r64-command.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Illustrative TURBINE Command control plane coordinating identity, entitlements, billing and recovery across independent BusinessOS tenants. Central service governance does not confer access to private business records.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 1120px) 92vw, 45vw\" src=\"assets/turbine-r64-command.webp\" srcset=\"assets/turbine-r64-command-840.webp 840w, assets/turbine-r64-command.webp 1600w\" width=\"1600\"/></a><figcaption>Intended commercial control plane · Independent customer tenants · Click to enlarge</figcaption></figure>",
+      "oldPreload": null,
+      "newPreload": "<link rel=\"preload\" as=\"image\" media=\"(min-width: 1121px)\" imagesrcset=\"assets/turbine-r64-command-840.webp 840w, assets/turbine-r64-command.webp 1600w\" imagesizes=\"45vw\" fetchpriority=\"high\"/>",
+      "assets": [
+        "assets/turbine-r64-command.webp",
+        "assets/turbine-r64-command-840.webp"
+      ]
+    },
+    {
+      "path": "about.html",
+      "before": "<figure class=\"screen\" data-r64-artwork=\"purpose\"><a aria-label=\"Open full-size purpose illustration\" href=\"assets/turbine-r64-purpose.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual South African business journey. People starting out, starting again or growing can explore one TURBINE BusinessOS operating foundation, subject to independent commercial and technical qualification.\" decoding=\"async\" height=\"900\" loading=\"eager\" sizes=\"(max-width: 1100px) 92vw, 45vw\" src=\"assets/turbine-r64-purpose.webp\" srcset=\"assets/turbine-r64-purpose-840.webp 840w, assets/turbine-r64-purpose.webp 1600w\" width=\"1600\"/></a><figcaption>TURBINE design purpose · One operating foundation at every business stage · Click to enlarge</figcaption></figure>",
+      "after": "<figure class=\"screen\" data-r64-artwork=\"purpose\"><a aria-label=\"Open full-size purpose illustration\" href=\"assets/turbine-r64-purpose.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual South African business journey. People starting out, starting again or growing can explore one TURBINE BusinessOS operating foundation, subject to independent commercial and technical qualification.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 1120px) 92vw, 45vw\" src=\"assets/turbine-r64-purpose.webp\" srcset=\"assets/turbine-r64-purpose-840.webp 840w, assets/turbine-r64-purpose.webp 1600w\" width=\"1600\"/></a><figcaption>TURBINE design purpose · One operating foundation at every business stage · Click to enlarge</figcaption></figure>",
+      "oldPreload": null,
+      "newPreload": "<link rel=\"preload\" as=\"image\" media=\"(min-width: 1121px)\" imagesrcset=\"assets/turbine-r64-purpose-840.webp 840w, assets/turbine-r64-purpose.webp 1600w\" imagesizes=\"45vw\" fetchpriority=\"high\"/>",
+      "assets": [
+        "assets/turbine-r64-purpose.webp",
+        "assets/turbine-r64-purpose-840.webp"
+      ]
+    }
+  ]
+}
