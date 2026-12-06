@@ -1,0 +1,186 @@
+{
+  "base": "3de109b67c9e60e2f0dd93d3aff217766afe3374",
+  "changes": {
+    "pricing.html": [
+      [
+        "Storage, Compute and combined Scale packs are available in two predefined sizes. TURBINE is intended to monitor usage and recommend the suitable qualified pack or subscription change. One active pack per subscription is proposed; packs are not stacked. Customers approve paid changes before activation. All figures are proposed, excluding VAT; capacity and pricing remain subject to measured qualification.",
+        "Storage, Compute and combined Scale each have three proposed fixed sizes: Mini, Standard and Large. TURBINE is intended to monitor usage and recommend a suitable qualified pack or subscription change. One active pack per subscription is proposed; packs are not stacked. Customers approve paid changes before activation. Requirements beyond the largest qualified profile must remain unavailable until a suitable standard profile is qualified. All figures are proposed, excluding VAT; capacity and pricing remain subject to measured qualification."
+      ],
+      [
+        "<div class=\"capacity-pack-option\"><h4>Storage Standard</h4><div class=\"capacity-pack-price\"><strong>R699</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+100 GB files / +10 GB database</li></ul></div></article>",
+        "<div class=\"capacity-pack-option\"><h4>Storage Standard</h4><div class=\"capacity-pack-price\"><strong>R699</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+100 GB files / +10 GB database</li></ul></div><div class=\"capacity-pack-option\"><h4>Storage Large</h4><div class=\"capacity-pack-price\"><strong>R2,499</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+400 GB files / +40 GB database</li></ul></div></article>"
+      ],
+      [
+        "<div class=\"capacity-pack-option\"><h4>Compute Standard</h4><div class=\"capacity-pack-price\"><strong>R999</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+50 named users / +10 concurrent users</li><li>+100 vCPU-hours / +400 GiB-hours per month</li></ul></div></article>",
+        "<div class=\"capacity-pack-option\"><h4>Compute Standard</h4><div class=\"capacity-pack-price\"><strong>R999</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+50 named users / +10 concurrent users</li><li>+100 vCPU-hours / +400 GiB-hours per month</li></ul></div><div class=\"capacity-pack-option\"><h4>Compute Large</h4><div class=\"capacity-pack-price\"><strong>R3,499</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+200 named users / +40 concurrent users</li><li>+400 vCPU-hours / +1,600 GiB-hours per month</li></ul></div></article>"
+      ],
+      [
+        "<div class=\"capacity-pack-option\"><h4>Scale Standard</h4><div class=\"capacity-pack-price\"><strong>R1,499</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+50 named users / +10 concurrent users</li><li>+100 GB files / +10 GB database</li><li>+100 vCPU-hours / +400 GiB-hours per month</li></ul></div></article>",
+        "<div class=\"capacity-pack-option\"><h4>Scale Standard</h4><div class=\"capacity-pack-price\"><strong>R1,499</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+50 named users / +10 concurrent users</li><li>+100 GB files / +10 GB database</li><li>+100 vCPU-hours / +400 GiB-hours per month</li></ul></div><div class=\"capacity-pack-option\"><h4>Scale Large</h4><div class=\"capacity-pack-price\"><strong>R4,999</strong><span>/ month · excl. VAT</span></div><ul class=\"value-checks\"><li>+200 named users / +40 concurrent users</li><li>+400 GB files / +40 GB database</li><li>+400 vCPU-hours / +1,600 GiB-hours per month</li></ul></div></article>"
+      ],
+      [
+        "Mini and Standard packs provide additional capacity for any segment.",
+        "Mini, Standard and Large packs provide additional capacity for any subscription band, subject to qualification."
+      ],
+      [
+        "Include any capacity packs in your recurring cost. Use the proposed base subscription and any applicable capacity-pack price shown above in your comparison.",
+        "Include the price of the one applicable capacity pack, if needed, in your recurring cost. Use the proposed base subscription and applicable capacity-pack price shown above in your comparison."
+      ]
+    ],
+    "enterprise.html": [
+      [
+        "Expand through a recommended standard capacity pack as your organisation grows",
+        "Expand through a recommended predefined capacity pack as your organisation grows"
+      ],
+      [
+        "Mini and Standard Storage, Compute and Scale packs provide predefined expansion profiles. TURBINE is intended to recommend a suitable profile as usage grows.",
+        "Storage, Compute and combined Scale each offer proposed Mini, Standard and Large expansion profiles. TURBINE is intended to recommend one suitable qualified pack as usage grows, without stacking."
+      ],
+      [
+        "Dedicated capacity or a different isolation topology requires a separately qualified design.",
+        "Dedicated capacity or a different isolation topology remains unavailable unless offered through a separately qualified standard profile."
+      ],
+      [
+        "Review the standard expansion profiles. TURBINE Command and Guide are intended to monitor usage and recommend a suitable capacity change, subject to qualification and customer approval.",
+        "Review the fixed Mini, Standard and Large expansion profiles. TURBINE Command and Guide are intended to monitor usage and recommend one suitable pack or a subscription change, subject to qualification and customer approval. Requirements beyond qualified profiles must remain unavailable."
+      ]
+    ],
+    "faq.html": [
+      [
+        "All bands are intended to support qualified Mini and Standard Storage, Compute or Scale profiles. TURBINE recommends one suitable pack or a subscription change; no arbitrary stacking or compulsory tier change solely for storage.",
+        "All five bands are intended to support qualified Mini, Standard and Large Storage, Compute or combined Scale profiles. TURBINE is intended to recommend one suitable pack or a subscription change; no arbitrary stacking or compulsory tier change solely for storage. Customers must approve paid changes."
+      ],
+      [
+        "between Sole Proprietor (R499) and Small Business (R999).",
+        "between Sole Proprietor (R499) and Small Business (R999), all excluding VAT."
+      ],
+      [
+        "Expand through the same predefined capacity profiles as other bands, subject to automated fit checks and customer approval.",
+        "Expand through the same Mini, Standard and Large profiles as other bands, subject to automated fit checks and customer approval. Workloads beyond qualified profiles remain unavailable; no bespoke capacity arrangement is implied."
+      ]
+    ],
+    "getting-started.html": [
+      [
+        "with predefined capacity expansion profiles recommended through TURBINE.",
+        "with predefined Mini, Standard and Large Storage, Compute or combined Scale profiles recommended through TURBINE. Only one qualified pack can be active at a time, and paid changes require customer approval."
+      ]
+    ],
+    "command.html": [
+      [
+        "Usage monitoring and Guide recommendations must select from predefined qualified capacity profiles, with customer approval before paid changes.",
+        "Usage monitoring and Guide recommendations must select from the qualified catalogue: Storage, Compute and combined Scale, each in Mini, Standard and Large sizes. One active pack per subscription is proposed; paid changes require customer approval. Command must automate entitlement, billing and resource changes within approved limits and decline unsupported capacity requests. <a href=\"pricing.html#capacity-packs\">Explore the proposed capacity catalogue →</a>."
+      ]
+    ],
+    "guide.html": [
+      [
+        "<a href=\"startups.html\">See the startup journey →</a>.</p></section><section id=\"guide-evidence\">",
+        "<a href=\"startups.html\">See the startup journey →</a>.</p><p>As workloads grow, Guide is intended to explain usage and recommend one qualified Storage, Compute or combined Scale pack in Mini, Standard or Large, or a better-fit subscription. Customers approve paid changes; there is no build-your-own resource configuration. <a href=\"pricing.html#capacity-packs\">Explore the proposed capacity catalogue →</a>.</p></section><section id=\"guide-evidence\">"
+      ]
+    ],
+    "contact.html": [
+      [
+        "For direct enterprise adoption, review the predefined subscription and capacity profiles and the guided compatibility route.",
+        "For direct enterprise adoption, review the predefined subscription and Mini, Standard and Large capacity profiles, then follow the guided compatibility route."
+      ]
+    ],
+    "founding-500.html": [
+      [
+        "Additional capacity packs are excluded. All admissions remain subject to qualified programme eligibility;",
+        "Mini, Standard and Large capacity packs are excluded from the discount; <a href=\"pricing.html#capacity-packs\">review the proposed expansion prices</a>. All admissions remain subject to qualified programme eligibility;"
+      ]
+    ],
+    "index.html": [
+      [
+        "Multi-entity and multi-location operations, controlled integrations, financial integrity and predefined qualified capacity profiles. Explore self-service direct adoption and supplier development.",
+        "Multi-entity and multi-location operations, controlled integrations, financial integrity and predefined Mini, Standard and Large capacity expansion profiles. Explore self-service direct adoption and supplier development."
+      ]
+    ],
+    "my-business.html": [
+      [
+        "Add capacity as your team and workload grow, with the same native operating model.",
+        "Expand through a recommended Mini, Standard or Large capacity pack as your team and workload grow, with the same native operating model."
+      ]
+    ],
+    "styles.css": [
+      [
+        "/* Capacity cards share corresponding header, Mini and Standard tracks. */\n.capacity-pack-card {\n  display: grid;\n  grid-template-columns: minmax(0,1fr);\n  grid-template-rows: subgrid;\n  grid-row: span 9;",
+        "/* Capacity cards share corresponding header, Mini, Standard and Large tracks. */\n.capacity-pack-card {\n  display: grid;\n  grid-template-columns: minmax(0,1fr);\n  grid-template-rows: subgrid;\n  grid-row: span 12;"
+      ]
+    ]
+  },
+  "packs": [
+    [
+      "Storage Mini",
+      "R199",
+      [
+        "+25 GB files / +2.5 GB database"
+      ]
+    ],
+    [
+      "Storage Standard",
+      "R699",
+      [
+        "+100 GB files / +10 GB database"
+      ]
+    ],
+    [
+      "Storage Large",
+      "R2,499",
+      [
+        "+400 GB files / +40 GB database"
+      ]
+    ],
+    [
+      "Compute Mini",
+      "R299",
+      [
+        "+10 named users / +2 concurrent users",
+        "+25 vCPU-hours / +100 GiB-hours per month"
+      ]
+    ],
+    [
+      "Compute Standard",
+      "R999",
+      [
+        "+50 named users / +10 concurrent users",
+        "+100 vCPU-hours / +400 GiB-hours per month"
+      ]
+    ],
+    [
+      "Compute Large",
+      "R3,499",
+      [
+        "+200 named users / +40 concurrent users",
+        "+400 vCPU-hours / +1,600 GiB-hours per month"
+      ]
+    ],
+    [
+      "Scale Mini",
+      "R449",
+      [
+        "+10 named users / +2 concurrent users",
+        "+25 GB files / +2.5 GB database",
+        "+25 vCPU-hours / +100 GiB-hours per month"
+      ]
+    ],
+    [
+      "Scale Standard",
+      "R1,499",
+      [
+        "+50 named users / +10 concurrent users",
+        "+100 GB files / +10 GB database",
+        "+100 vCPU-hours / +400 GiB-hours per month"
+      ]
+    ],
+    [
+      "Scale Large",
+      "R4,999",
+      [
+        "+200 named users / +40 concurrent users",
+        "+400 GB files / +40 GB database",
+        "+400 vCPU-hours / +1,600 GiB-hours per month"
+      ]
+    ]
+  ],
+  "unit": "/ month · excl. VAT"
+}
