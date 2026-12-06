@@ -1,0 +1,260 @@
+name: R63A Approved Corporate Artwork and full regression
+on:
+  push:
+    branches: [r63a-approved-artwork]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  cta_geometry:
+    name: Non-overlapping CTA and link geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r63a-venv/bin/python .github/r58/cta_geometry.py --engine ${{ matrix.engine }} --output /tmp/r63a-cta
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-cta-${{ matrix.engine }}
+          path: /tmp/r63a-cta
+          retention-days: 14
+  enterprise_end_to_end:
+    name: Enterprise no-touch end-to-end (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+          npm install --prefix /tmp/r63a-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r63a-venv/bin/python .github/r63a/enterprise.py --engine ${{ matrix.engine }} --axe /tmp/r63a-axe/node_modules/axe-core/axe.min.js --output /tmp/r63a-enterprise
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-enterprise-${{ matrix.engine }}
+          path: /tmp/r63a-enterprise
+          retention-days: 14
+  pricing_geometry:
+    name: Pricing card row alignment (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r63a-venv/bin/python .github/r56/pricing_alignment.py --engine ${{ matrix.engine }} --output /tmp/r63a-pricing
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-pricing-${{ matrix.engine }}
+          path: /tmp/r63a-pricing
+          retention-days: 14
+  source:
+    name: Whole-site narrative, links, SEO and preservation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r63a/source_guard.py
+          python3 .github/r58/seo.py
+  capacity:
+    name: Fixed capacity catalogue and preservation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r63a-venv/bin/python .github/r56/capacity.py --engine ${{ matrix.engine }} --output /tmp/r63a-capacity
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-capacity-${{ matrix.engine }}
+          path: /tmp/r63a-capacity
+          retention-days: 14
+  geometry:
+    name: Enterprise section geometry (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r63a-venv/bin/python .github/r48/enterprise_spacing.py --engine ${{ matrix.engine }} --output /tmp/r63a-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-geometry-${{ matrix.engine }}
+          path: /tmp/r63a-geometry
+          retention-days: 14
+  render:
+    name: Render and axe ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r63a-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r63a-venv/bin/python .github/r58/experience.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r63a-axe/node_modules/axe-core/axe.min.js --output /tmp/r63a-render
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-render-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r63a-render
+          retention-days: 14
+
+  runtime:
+    name: Full runtime inventory and hostile holds ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r63a-venv/bin/python .github/r58/runtime.py --profile ${{ matrix.profile }} --output /tmp/r63a-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-runtime-${{ matrix.profile }}
+          path: /tmp/r63a-runtime
+          retention-days: 14
+
+  synthetic:
+    name: Registration fail-closed and synthetic response contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r63a-venv/bin/python .github/r46/commercial.py --output /tmp/r63a-synthetic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-synthetic
+          path: /tmp/r63a-synthetic
+          retention-days: 14
+
+  performance:
+    name: Cold-load regression ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r63a-venv/bin/python .github/r63a/performance.py --profile ${{ matrix.profile }} --output /tmp/r63a-performance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-performance-${{ matrix.profile }}
+          path: /tmp/r63a-performance
+          retention-days: 14
+
+  interaction:
+    name: Interaction regression ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r63a-venv
+          /tmp/r63a-venv/bin/pip install playwright==1.65.3
+          /tmp/r63a-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r63a-venv/bin/python .github/r58/experience.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/unused --output /tmp/r63a-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r63a-interactions-${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+          path: /tmp/r63a-interactions
+          retention-days: 14
