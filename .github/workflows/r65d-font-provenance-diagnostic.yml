@@ -1,0 +1,29 @@
+name: R65D font provenance diagnostic (no deployment)
+on:
+  push:
+    branches: [r65d-font-provenance-diagnostic]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  provenance:
+    name: Pinned reference and remote reference font provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65d-venv
+          /tmp/r65d-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65d-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r65d-venv/bin/python .github/r65d/font_provenance_diagnostic.py --output /tmp/r65d-provenance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65d-font-provenance
+          path: /tmp/r65d-provenance
+          retention-days: 14
