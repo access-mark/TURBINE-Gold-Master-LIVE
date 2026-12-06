@@ -44,7 +44,9 @@ def case(browser,origin,path,w,h,theme,out):
             if src.suffix.lower() in (".webp",".png",".jpg",".jpeg"):
                 with Image.open(src) as im:sw,sh=im.size
                 x["deliveredPixels"]=[sw,sh]
-                require(iw<=sw+1 and ih<=sh+1,"1x raster enlargement "+str(x))
+                scale=min(iw/sw,ih/sh) if x["fit"]=="contain" else max(iw/sw,ih/sh)
+                x["effectiveRasterScale"]=scale
+                require(scale<=1+1/min(sw,sh),"1x raster enlargement "+str(x))
                 if x["screen"]:
                     require(abs(iw/ih-sw/sh)<.035,"screenshot or illustration distorted "+str(x))
             if x["portrait"]:require(iw<=391,"portrait enlargement "+str(x))
