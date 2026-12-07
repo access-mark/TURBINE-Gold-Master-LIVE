@@ -1,0 +1,102 @@
+name: WEB01 R65L final live-site audit
+on:
+  push:
+    branches: [web01-r65l-final-live-audit]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  crawl:
+    name: Public DNS TLS and exact deployed file parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/live-final/audit.py crawl --output /tmp/live-audit
+      - run: python3 .github/r58/seo.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-crawl
+          path: /tmp/live-audit
+          retention-days: 14
+  render:
+    name: Live 100-page render and axe (${{ matrix.profile }}, ${{ matrix.theme }}, shard ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+        theme: [dark, light]
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/live-venv
+          /tmp/live-venv/bin/pip install playwright==1.65.3
+          /tmp/live-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/live-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/live-venv/bin/python .github/live-final/audit.py render --profile ${{ matrix.profile }} --theme ${{ matrix.theme }} --shard ${{ matrix.shard }} --axe /tmp/live-axe/node_modules/axe-core/axe.min.js --output /tmp/live-audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-render-${{ matrix.profile }}-${{ matrix.theme }}-${{ matrix.shard }}
+          path: /tmp/live-audit
+          retention-days: 14
+  performance:
+    name: Live cold-load performance (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/live-venv
+          /tmp/live-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/live-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/live-venv/bin/python .github/live-final/audit.py performance --profile ${{ matrix.profile }} --output /tmp/live-audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-performance-${{ matrix.profile }}
+          path: /tmp/live-audit
+          retention-days: 14
+  interactions:
+    needs: crawl
+    name: Live read-only interaction families (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/live-venv
+          /tmp/live-venv/bin/pip install playwright==1.65.3
+          /tmp/live-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/live-venv/bin/python .github/live-final/audit.py interactions --profile ${{ matrix.profile }} --output /tmp/live-audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-interactions-${{ matrix.profile }}
+          path: /tmp/live-audit
+          retention-days: 14
