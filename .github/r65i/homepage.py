@@ -26,9 +26,16 @@ def visual(browser,origin,w,h,theme,out):
             ('main figure[data-homepage-visual="adoption"] a','assets/turbine-r64-difference.webp')):
             a=p.locator(selector);expect(a).to_have_count(1);expect(a).to_have_attribute("href",href)
             if not a.is_visible():
-                d=p.locator("details").filter(has=a)
-                require(d.count()==1,"unexpected adoption disclosure")
-                d.locator(":scope > summary").click()
+                require(href=="assets/turbine-r64-difference.webp","unexpected hidden image link "+href)
+                # Resolve the actual ancestor of this link. The former has=a filter
+                # incorrectly reused a main-rooted locator inside each details node.
+                d=a.locator("xpath=ancestor::details[1]")
+                expect(d).to_have_count(1)
+                summary=d.locator(":scope > summary")
+                expect(summary).to_have_text("Explore trial setup and adoption")
+                expect(d).to_have_js_property("open",False)
+                summary.click()
+                expect(d).to_have_js_property("open",True)
             expect(a).to_be_visible()
             with p.expect_popup() as event:a.click()
             q=event.value
