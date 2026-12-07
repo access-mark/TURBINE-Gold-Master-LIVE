@@ -2,7 +2,7 @@
   "baseline": "b40fcf05eef0ebe6e7ac53b975e68da1ebd51063",
   "baselineTree": "d67f26f336478abbcd58e9b10aa443b2a68481e4",
   "status": "CANDIDATE_NOT_QUALIFIED",
-  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.; P3: remove ambiguous two-route heading in the sponsor-specific section without changing sponsorship terms.",
+  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.; P3: remove ambiguous two-route heading in the sponsor-specific section without changing sponsorship terms.; P4 bounded text-flow correction candidate for reproducible desktop font/layout reflow in Journeys and My Business. Preserve every link, element, qualification statement and pricing rule. No font/CSS/JS changes beyond qualified P3.",
   "limits": {
     "landscapeFrameCssPx": 1100,
     "articleFrameCssPx": 1000,
@@ -95,6 +95,21 @@
       "path": "trade-partnerships.html",
       "before": "<div class=\"eyebrow\">ONE PRODUCT. TWO ROUTES.</div>",
       "after": "<div class=\"eyebrow\">ONE PRODUCT. INDEPENDENT BUSINESSES.</div>"
+    },
+    {
+      "path": "journeys.html",
+      "before": "Follow a customer enquiry through to payment, or a purchasing decision through to delivery. Explore how customers, work, stock and money could stay connected in one business environment. These illustrative journeys depend on validated product capabilities.",
+      "after": "Follow a customer enquiry to payment, or a purchase to delivery. See how customers, work, stock and money could stay connected. These illustrative journeys depend on validated product capabilities."
+    },
+    {
+      "path": "my-business.html",
+      "before": "Choose the situation closest to yours. You can change your answer at any point. As your workload grows, TURBINE is intended to recommend one qualified Mini, Standard or Large capacity pack or a better-fit subscription.",
+      "after": "Choose your situation and change it at any time. As work grows, TURBINE is intended to recommend one qualified Mini, Standard or Large capacity pack or a better-fit subscription."
+    },
+    {
+      "path": "my-business.html",
+      "before": "If a corporate partner sponsors your subscription in future, you would still choose the business situation that fits you and follow the same guided setup.",
+      "after": "Future corporate sponsorship would not change your starting point: choose your business situation and follow the same guided setup."
     }
   ],
   "failedEvidence": {
@@ -113,5 +128,26 @@
     "diagnosticRun": 47716209612,
     "independentAudit": 47717093406,
     "disposition": "Intermittent native navigation failures on R65G and P2. Comparative diagnostic R65G 4/6, P2 6/6; original repeat audit R65C 3/3, R65G 3/3. Font/layout readiness suspected but not proven. Retain original gate and investigate early native clicks. No speculative product navigation changes."
+  },
+  "expandedAudit": {
+    "run": 47717093406,
+    "passed": 35,
+    "expected": 37,
+    "desktopJob": 146295813168,
+    "journeys": {
+      "R65C": 0.003,
+      "R65G": 0.011,
+      "deltaBudget": 0.005
+    },
+    "myBusiness": {
+      "R65C": 0.069,
+      "R65G": 0.069,
+      "absoluteBudget": 0.05
+    },
+    "mobileJob": 146295812929,
+    "productStack": "historical intermittent 0.017; subsequent exact P3 full gate passed and 20 focused measurements across four releases all zero; no deterministic root cause proven",
+    "P3QualificationRun": 47718323266,
+    "P3Jobs": "34/34",
+    "disposition": "P3 is not full expanded-audit acceptance; P4 is unqualified until fixed-scope comparison and full gates pass."
   }
 }
