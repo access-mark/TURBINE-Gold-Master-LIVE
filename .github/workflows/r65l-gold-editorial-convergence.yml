@@ -1,4 +1,4 @@
-name: R65L GOLD editorial and visual convergence qualification
+name: R65L-P2 GOLD convergence and corrective qualification
 on:
   push:
     branches: [r65l-gold-editorial-convergence]
@@ -23,7 +23,7 @@ jobs:
           python3 -m venv /tmp/r64-venv
           /tmp/r64-venv/bin/pip install playwright==1.65.3
           /tmp/r64-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
-      - run: /tmp/r64-venv/bin/python .github/r65c/finish.py --engine ${{ matrix.engine }} --output /tmp/r64-cta
+      - run: /tmp/r64-venv/bin/python .github/r65l/cta_finish.py --engine ${{ matrix.engine }} --output /tmp/r64-cta
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -399,4 +399,29 @@ jobs:
         with:
           name: r65k-home-${{ matrix.engine }}
           path: /tmp/r65k-home
+          retention-days: 14
+
+  performance_diagnostic:
+    name: Three-way historical R65K and candidate diagnostic ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r64-venv
+          /tmp/r64-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r64-venv/bin/python -m playwright install --with-deps chromium
+      - run: /tmp/r64-venv/bin/python .github/r65l/performance_diagnostic.py --profile ${{ matrix.profile }} --output /tmp/r65l-p2-performance-diagnostic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65l-p2-performance-diagnostic-${{ matrix.profile }}
+          path: /tmp/r65l-p2-performance-diagnostic
           retention-days: 14
