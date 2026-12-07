@@ -1,0 +1,83 @@
+name: WEB01 R65K full release audit (evidence only)
+on:
+  push:
+    branches: [web01-r65k-full-release-audit]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  narrative:
+    name: All 100 page authored narrative, commercial and link inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/web01-audit/narrative.py --output /tmp/web01-narrative
+          python3 .github/r58/seo.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web01-narrative
+          path: /tmp/web01-narrative
+          retention-days: 30
+  geometry:
+    name: Measured spacing and render audit ${{ matrix.target.engine }} ${{ matrix.target.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - {engine: chromium, profile: '390'}
+          - {engine: chromium, profile: '1920'}
+          - {engine: chromium, profile: '3440'}
+          - {engine: chromium, profile: boundary}
+          - {engine: firefox, profile: priority}
+          - {engine: webkit, profile: priority}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/web01-venv
+          /tmp/web01-venv/bin/pip install playwright==1.65.3
+          /tmp/web01-venv/bin/python -m playwright install --with-deps ${{ matrix.target.engine }}
+          npm install --prefix /tmp/web01-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/web01-venv/bin/python .github/web01-audit/geometry.py --engine ${{ matrix.target.engine }} --profile ${{ matrix.target.profile }} --axe /tmp/web01-axe/node_modules/axe-core/axe.min.js --output /tmp/web01-geometry
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web01-geometry-${{ matrix.target.engine }}-${{ matrix.target.profile }}
+          path: /tmp/web01-geometry
+          retention-days: 30
+  interactions:
+    name: Existing native interaction families ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 390, height: 844}
+          - {width: 1920, height: 1080}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/web01-venv
+          /tmp/web01-venv/bin/pip install playwright==1.65.3
+          /tmp/web01-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/web01-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/web01-venv/bin/python .github/r58/experience.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/web01-axe/node_modules/axe-core/axe.min.js --output /tmp/web01-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web01-interactions-${{ matrix.viewport.width }}
+          path: /tmp/web01-interactions
+          retention-days: 30
