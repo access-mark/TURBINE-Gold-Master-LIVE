@@ -1,0 +1,360 @@
+{
+  "release": "R65L",
+  "baseline": "1b66b09a6073631d38ab9c8d3dab7bbd8fab77c7",
+  "baselineTree": "7bcba28121b87b9d8570e7f0db9abe2d8c6672a3",
+  "status": "CANDIDATE_NOT_QUALIFIED",
+  "sourcePaths": [
+    "styles.css",
+    "index.html",
+    "pricing.html",
+    "business-types.html",
+    "capabilities.html",
+    "product-stack.html",
+    "industry-01.html",
+    "industry-02.html",
+    "industry-03.html",
+    "industry-04.html",
+    "industry-05.html",
+    "industry-06.html",
+    "industry-07.html",
+    "industry-08.html",
+    "industry-09.html",
+    "industry-10.html",
+    "industry-11.html",
+    "industry-12.html",
+    "industry-13.html",
+    "industry-14.html",
+    "industry-15.html",
+    "industry-16.html"
+  ],
+  "edits": [
+    {
+      "path": "industry-01.html",
+      "before": "<p class=\"lead-small\">A consultant receives a referral on Monday. Before Friday, a proposal has changed twice, a colleague has done work and the client wants an update. The point is not to open five systems. It is to see the original promise, the current work and the next decision together.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-02.html",
+      "before": "<p class=\"lead-small\">A technology client needs laptops, deployment support and an annual service renewal. Sales promises a date; procurement must confirm stock; delivery needs engineers; finance needs the right invoice. One customer request should remain recognisable all the way through.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-03.html",
+      "before": "<p class=\"lead-small\">A customer orders a custom product. The sales team quotes it, production needs materials, purchasing has a supplier delay and finance must protect margin. The end in mind is not another dashboard. It is a reliable answer to the customer and a truthful picture of the order.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-04.html",
+      "before": "<p class=\"lead-small\">A regular trade customer asks for 40 units. Sales needs a price, operations checks available stock, purchasing has 15 more on order and finance is watching overdue balances. Those are not four separate stories. They are one decision about whether to accept and fulfil the order.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-05.html",
+      "before": "<p class=\"lead-small\">A contractor prices a renovation. Two weeks later the client requests an additional room, the supplier changes a lead time and a subcontractor has not finished. TURBINE’s intended journey keeps the accepted scope, variations, programme, material costs and payments in context.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-06.html",
+      "before": "<p class=\"lead-small\">A wellness practice has bookings, consumables, staff availability and billing to manage. The experience should feel calm to a receptionist and accountable to the owner, while regulated clinical systems and sensitive records remain outside unqualified claims.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-07.html",
+      "before": "<p class=\"lead-small\">An industrial customer issues a site request. Pricing, access, equipment, subcontractors, completion evidence and invoicing all have to agree. The intended operating story is understandable to both the field supervisor and the commercial director.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-08.html",
+      "before": "<p class=\"lead-small\">An estate agent meets a buyer at a viewing while a landlord reports a maintenance problem. One person needs a follow-up, the other needs a contractor, and both need a clear history. TURBINE’s intended operating approach connects those commitments without pretending to replace specialist property regulatory systems.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-09.html",
+      "before": "<p class=\"lead-small\">A training provider sells a course to a company. Then it must coordinate trainers, seats, venue, materials and invoicing. Keeping the original agreement connected to the session plan gives the coordinator a trustworthy starting point.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-10.html",
+      "before": "<p class=\"lead-small\">A small agency wins a retainer. The client sends a revised brief, a freelancer is booked and production is behind schedule. The value is seeing the scope, next approval, delivery work and related costs in a single account story.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-11.html",
+      "before": "<p class=\"lead-small\">A field team has five jobs to complete today. One address changes, one vehicle has a problem, and a customer needs proof of completion. A useful BusinessOS should follow the job through scheduling, field execution and the invoice.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-12.html",
+      "before": "<p class=\"lead-small\">A guesthouse receives a group event enquiry. Before it confirms, it must understand staffing, supplier needs, room or event requirements and pricing. The website describes that business administration journey, not a live hotel reservation or booking engine.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-13.html",
+      "before": "<p class=\"lead-small\">An agribusiness supplies a seasonal customer order while managing seed, feed, repairs and labour. Demand is not constant and a missed delivery window matters. One connected operating view should clarify the relationship between seasonal promises, purchasing, work and receipts.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-14.html",
+      "before": "<p class=\"lead-small\">A repair technician receives a photo of a broken gate. She needs a diagnosis, a price, the right part, an appointment and proof that the client is satisfied. The intended journey connects the job instead of requiring the technician to manage each piece from memory.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-15.html",
+      "before": "<p class=\"lead-small\">A one-person business answers messages, travels to appointments, completes work and invoices late at night. Whether you are a bookkeeper, designer or gardener building a professional practice, the desired result is simple: less remembering, more finishing.</p>",
+      "after": ""
+    },
+    {
+      "path": "industry-16.html",
+      "before": "<p class=\"lead-small\">A community organisation receives a donation for a programme, schedules volunteers, orders supplies and reports progress to trustees. It needs a clear operating account of decisions and delivery, without claiming specialist grants compliance is already qualified.</p>",
+      "after": ""
+    },
+    {
+      "path": "styles.css",
+      "before": ".tile p {\n  font-size: 14px;\n  margin-bottom: 0;\n}",
+      "after": ".tile p {\n  font-size: 14px;\n  margin-bottom: 12px;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".tile a {\n  margin-top: 18px;\n  font-size: 13px;\n}",
+      "after": ".tile a {\n  font-size: 13px;\n}\n.tile a:not(.tile > a:first-child:has(> img)) {\n  margin-top: 18px;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".two {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: var(--grid-space);\n}",
+      "after": ".two {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: var(--grid-space);\n}\n:is(.three,.two,.gallery,.scale-note,.price-plans,.grid,.feature-strip,.pricing-grid,.price-grid,.tile) + p.capability-small-note {\n  margin-block-start: 16px;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": "  .hero-grid--media-first {\n    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);\n  }",
+      "after": "  .hero-grid--media-first {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }"
+    },
+    {
+      "path": "styles.css",
+      "before": ".r5-home-detail > .r5-disclosure-body .wrap {\n  width: 100%;\n}",
+      "after": ".r5-home-detail > .r5-disclosure-body .wrap {\n  width: 100%;\n}\n.split > .r5-flow-detail {\n  grid-column: 1 / -1;\n}"
+    },
+    {
+      "path": "index.html",
+      "before": "href=\"getting-started.html#sponsored-start\">Standard self-service adoption →",
+      "after": "href=\"trial.html#request\">Standard self-service adoption →"
+    },
+    {
+      "path": "index.html",
+      "before": "Three acquisition chains: the finite",
+      "after": "Three ways to get started: the finite"
+    },
+    {
+      "path": "index.html",
+      "before": "Find customers, keep track of commitments, deliver the work and understand your money. TURBINE is being built to replace fragmented business applications with one complete operating system, so you can focus on running your business instead of managing software.",
+      "after": "Find customers, manage commitments, deliver the work and understand your money. TURBINE is being built to bring these together in one operating system, so you can focus on your business instead of disconnected software."
+    },
+    {
+      "path": "pricing.html",
+      "before": "<div class=\"price-plan-links\"><a class=\"text-link\" href=\"enterprise.html\">Explore enterprise BusinessOS&nbsp;→</a></div>",
+      "after": "<div class=\"price-plan-links\"><a class=\"text-link\" href=\"founding-500.html?tier=4999#f500-offer\">Compare proposed Founding 500 offer&nbsp;→</a><a class=\"text-link\" href=\"enterprise.html\">Explore enterprise BusinessOS&nbsp;→</a></div>"
+    },
+    {
+      "path": "pricing.html",
+      "before": "Authorised-user and resource allowances will be published before launch.",
+      "after": "The proposed user and resource allowances are shown above; final limits and terms remain subject to qualification and approval before launch."
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Capture enquiries and referrals</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Capture enquiries and referrals</h3><p>Record who contacted you, what they need and the next follow-up, so potential work does not disappear into messages or notes.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Keep one customer and contact history</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Keep one customer and contact history</h3><p>Keep the conversation, agreed work and payment history together when a returning customer calls.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Prepare and revise quotations</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Prepare and revise quotations</h3><p>Prepare a clear offer, preserve the agreed version and keep any change connected to the original request.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Schedule appointments and commitments</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Schedule appointments and commitments</h3><p>See when you have promised to be somewhere and what needs to happen before that appointment.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Track work and deliverables</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Track work and deliverables</h3><p>Follow accepted work from the first task to completion, with a clear record of what remains outstanding.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Issue invoices and monitor receipts</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Issue invoices and monitor receipts</h3><p>Connect the invoice to the work agreed and delivered, then follow outstanding balances and recorded receipts.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Record expenses and purchasing</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Record expenses and purchasing</h3><p>Keep purchases and business expenses associated with the work they support, so their cost remains visible.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>See overdue work and cash priorities</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>See overdue work and cash priorities</h3><p>Bring outstanding customer work, follow-ups and cash commitments into view before deciding what to do next.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Assign customer ownership</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Assign customer ownership</h3><p>Give each customer relationship a responsible team member while keeping relevant history available to authorised colleagues.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Share pipeline and opportunity visibility</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Share pipeline and opportunity visibility</h3><p>Let the team see the status of opportunities, agreed next steps and responsibilities without maintaining separate sales lists.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Approve quotations</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Approve quotations</h3><p>Review scope, price and approval authority before an offer becomes a commitment for the delivery team.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Schedule people and resources</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Schedule people and resources</h3><p>Plan the people, dates and resources needed to fulfil commitments, with responsibilities visible to the team.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Track jobs and service delivery</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Track jobs and service delivery</h3><p>Follow each accepted job through assignment, progress, completion and the related billing record.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Manage suppliers and purchases</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Manage suppliers and purchases</h3><p>Connect supplier requests, approvals, orders and receipts to the work or stock that created the need.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Monitor receivables</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Monitor receivables</h3><p>Keep customer balances and follow-up responsibilities visible, with access governed by the business.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Review team workload and exceptions</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Review team workload and exceptions</h3><p>See overdue work, competing commitments and unresolved decisions before they interrupt service.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Manage commercial approvals</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Manage commercial approvals</h3><p>Route significant commitments through the applicable delegated authority and retain the recorded decision.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Coordinate multi-stage work</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Coordinate multi-stage work</h3><p>Keep handoffs, dependencies, scope changes and completion evidence associated with the original customer commitment.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Track procurement and inventory</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Track procurement and inventory</h3><p>Link demand, purchasing and stock movements to the relevant work, within the qualified operating scope.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Control access by responsibility</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Control access by responsibility</h3><p>Keep business records available to authorised roles while separating responsibilities and restricted information.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Preserve financial audit trails</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Preserve financial audit trails</h3><p>Retain the relationship between commercial decisions, underlying records and approved financial activity.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Review customer and project performance</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Review customer and project performance</h3><p>Use connected records to examine delivery progress, customer commitments and financial outcomes before making decisions.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Manage data migration and cutover</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Manage data migration and cutover</h3><p>Assess existing records, map and reconcile data, and qualify the proposed transition before retiring existing systems.</p>"
+    },
+    {
+      "path": "business-types.html",
+      "before": "<h3>Operate common reporting and decisions</h3><p>Part of the connected operating journey, not a separate standalone tool.</p><p>This activity is part of the complete business lifecycle: establish the responsible person and required information, carry the resulting commitment into the next stage, and retain the evidence needed for operational and financial review.</p>",
+      "after": "<h3>Operate common reporting and decisions</h3><p>Give authorised teams a consistent view of the underlying records, with exceptions and decisions traceable to their source.</p>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"marketing-growth\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Marketing, customer acquisition and retention</h2><p>Plan and coordinate the business’s customer-acquisition activity. Keep eligible leads, follow-ups and customer retention connected to the business context.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"marketing-growth\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Marketing, customer acquisition and retention</h2><p>Plan and coordinate the business’s customer-acquisition activity. Keep eligible leads, follow-ups and customer retention connected to the business context.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Marketing planning and customer follow-up are intended capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"website-creation\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Website Studio and online presence</h2><p>Guide website creation from approved business information, branding, templates and content through review, publishing and maintenance.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"website-studio.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"website-creation\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Website Studio and online presence</h2><p>Guide website creation from approved business information, branding, templates and content through review, publishing and maintenance.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"website-studio.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Website creation and publishing are intended capabilities, not a live website service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"search-discovery\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Search optimisation and discovery</h2><p>Prepare search-friendly pages and use authorised search reporting to understand how visitors find the business.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"search-and-seo.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"search-discovery\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Search optimisation and discovery</h2><p>Prepare search-friendly pages and use authorised search reporting to understand how visitors find the business.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"search-and-seo.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Search planning and optimisation are intended capabilities, not a guarantee of ranking or traffic. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"advertising\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Paid advertising and spend governance</h2><p>Prepare campaign objectives, content and budgets. Actual Google Ads or other advertising actions require approved provider rights and spending authority.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"digital-advertising.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"advertising\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Paid advertising and spend governance</h2><p>Prepare campaign objectives, content and budgets. Actual Google Ads or other advertising actions require approved provider rights and spending authority.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"digital-advertising.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Campaign planning and spend governance are intended capabilities, not a live advertising service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"social-content\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Social media and Content Studio</h2><p>Plan and review content, coordinate eligible LinkedIn, Facebook and Instagram activity, and connect permitted responses to CRM.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"social-marketing.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"social-content\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Social media and Content Studio</h2><p>Plan and review content, coordinate eligible LinkedIn, Facebook and Instagram activity, and connect permitted responses to CRM.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"social-marketing.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Social content and channel planning are intended capabilities, not a live publishing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"campaign-communications\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>WhatsApp and email marketing</h2><p>Prepare approved communications for eligible customers, with permissions, consent, suppression, delivery evidence and opt-out controls.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"customer-communications.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"campaign-communications\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>WhatsApp and email marketing</h2><p>Prepare approved communications for eligible customers, with permissions, consent, suppression, delivery evidence and opt-out controls.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"customer-communications.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Campaign communication is an intended capability, not a live messaging service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"growth-automation\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Audience management and marketing automation</h2><p>Define relevant CRM segments, lead response, renewal and retention sequences, with authorised triggers, limits and exception handling.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing-automation.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"growth-automation\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Audience management and marketing automation</h2><p>Define relevant CRM segments, lead response, renewal and retention sequences, with authorised triggers, limits and exception handling.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing-automation.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Audience management and automation are intended capabilities, not a live campaign service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"growth-measurement\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Marketing intelligence and revenue attribution</h2><p>Relate recorded campaign costs and outcomes to leads, won work, invoiced revenue and cash, distinguishing evidence from estimates.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing-intelligence.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">These are intended BusinessOS capabilities, not a live marketing service. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"growth-measurement\"><div class=\"eyebrow\">GROW YOUR BUSINESS</div><h2>Marketing intelligence and revenue attribution</h2><p>Relate recorded campaign costs and outcomes to leads, won work, invoiced revenue and cash, distinguishing evidence from estimates.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><p><a href=\"marketing-intelligence.html\">Explore the intended capability ↗</a></p><p class=\"capability-small-note\">Marketing measurement is an intended capability, not a guarantee of attributable revenue. Publishing, sending, spending, external integrations and financial outcomes depend on approved scope, provider rights and independent qualification.</p></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"full-grow\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete growth stack</h2><p>These intended capabilities belong to one operating model. Follow the relevant practical story for deeper scope and qualification boundaries.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>Business setup</h3><p>Start with identity, catalogue, roles and operating context.</p><a href=\"business-foundation.html\">Explore business setup ↗</a></article><article class=\"tile\"><h3>Marketing &amp; growth</h3><p>Plan customer acquisition and retention in one place.</p><a href=\"marketing.html\">Explore marketing &amp; growth ↗</a></article><article class=\"tile\"><h3>Website Studio</h3><p>Guided website design, content, review, publishing and maintenance.</p><a href=\"website-studio.html\">Explore website studio ↗</a></article><article class=\"tile\"><h3>Search &amp; SEO</h3><p>Technical search readiness, local discovery and search reporting.</p><a href=\"search-and-seo.html\">Explore search &amp; seo ↗</a></article><article class=\"tile\"><h3>Digital advertising</h3><p>Authorised Google Ads and paid campaigns, budgets and review.</p><a href=\"digital-advertising.html\">Explore digital advertising ↗</a></article><article class=\"tile\"><h3>Social &amp; Content Studio</h3><p>LinkedIn, Facebook, Instagram, content and creative approvals.</p><a href=\"social-marketing.html\">Explore social &amp; content studio ↗</a></article><article class=\"tile\"><h3>WhatsApp &amp; email</h3><p>Eligible messaging, campaigns, preferences, delivery and follow-up.</p><a href=\"customer-communications.html\">Explore whatsapp &amp; email ↗</a></article><article class=\"tile\"><h3>Marketing automation</h3><p>Audiences, lead nurture, retention and approved sequences.</p><a href=\"marketing-automation.html\">Explore marketing automation ↗</a></article><article class=\"tile\"><h3>Marketing intelligence</h3><p>Source, conversion, acquisition cost and revenue attribution.</p><a href=\"marketing-intelligence.html\">Explore marketing intelligence ↗</a></article><article class=\"tile\"><h3>CRM &amp; sales</h3><p>Relationships, opportunities, quotes, agreements and renewals.</p><a href=\"sales-and-crm.html\">Explore crm &amp; sales ↗</a></article></div></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"full-grow\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete growth stack</h2><p>Explore how the intended website, marketing, CRM and sales capabilities could bring customer discovery and accepted work into one business context.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>Business setup</h3><p>Start with identity, catalogue, roles and operating context.</p><a href=\"business-foundation.html\">Explore business setup ↗</a></article><article class=\"tile\"><h3>Marketing &amp; growth</h3><p>Plan customer acquisition and retention in one place.</p><a href=\"marketing.html\">Explore marketing &amp; growth ↗</a></article><article class=\"tile\"><h3>Website Studio</h3><p>Guided website design, content, review, publishing and maintenance.</p><a href=\"website-studio.html\">Explore website studio ↗</a></article><article class=\"tile\"><h3>Search &amp; SEO</h3><p>Technical search readiness, local discovery and search reporting.</p><a href=\"search-and-seo.html\">Explore search &amp; seo ↗</a></article><article class=\"tile\"><h3>Digital advertising</h3><p>Authorised Google Ads and paid campaigns, budgets and review.</p><a href=\"digital-advertising.html\">Explore digital advertising ↗</a></article><article class=\"tile\"><h3>Social &amp; Content Studio</h3><p>LinkedIn, Facebook, Instagram, content and creative approvals.</p><a href=\"social-marketing.html\">Explore social &amp; content studio ↗</a></article><article class=\"tile\"><h3>WhatsApp &amp; email</h3><p>Eligible messaging, campaigns, preferences, delivery and follow-up.</p><a href=\"customer-communications.html\">Explore whatsapp &amp; email ↗</a></article><article class=\"tile\"><h3>Marketing automation</h3><p>Audiences, lead nurture, retention and approved sequences.</p><a href=\"marketing-automation.html\">Explore marketing automation ↗</a></article><article class=\"tile\"><h3>Marketing intelligence</h3><p>Source, conversion, acquisition cost and revenue attribution.</p><a href=\"marketing-intelligence.html\">Explore marketing intelligence ↗</a></article><article class=\"tile\"><h3>CRM &amp; sales</h3><p>Relationships, opportunities, quotes, agreements and renewals.</p><a href=\"sales-and-crm.html\">Explore crm &amp; sales ↗</a></article></div></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"full-run\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete operational stack</h2><p>These intended capabilities belong to one operating model. Follow the relevant practical story for deeper scope and qualification boundaries.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>Customer service &amp; portals</h3><p>Cases, commitments, authorised customer/supplier access and service follow-up.</p><a href=\"customer-service.html\">Explore customer service &amp; portals ↗</a></article><article class=\"tile\"><h3>Commerce &amp; orders</h3><p>Product catalogue, ecommerce, POS, fulfilment and returns as qualified.</p><a href=\"commerce-and-orders.html\">Explore commerce &amp; orders ↗</a></article><article class=\"tile\"><h3>Procurement &amp; inventory</h3><p>Suppliers, purchases, approvals, receipts, stock, counts and cost.</p><a href=\"procurement-and-inventory.html\">Explore procurement &amp; inventory ↗</a></article><article class=\"tile\"><h3>Projects &amp; delivery</h3><p>Jobs, milestones, scheduling, reviewed time, changes and billing evidence.</p><a href=\"projects-and-delivery.html\">Explore projects &amp; delivery ↗</a></article><article class=\"tile\"><h3>Workforce</h3><p>People, roles, availability, leave, time and qualified payroll or statutory service exchange.</p><a href=\"workforce.html\">Explore workforce ↗</a></article><article class=\"tile\"><h3>Finance &amp; banking</h3><p>Receivables, payables, accounting, bank feeds, reconciliation and cash.</p><a href=\"finance-and-banking.html\">Explore finance &amp; banking ↗</a></article><article class=\"tile\"><h3>Manufacturing</h3><p>Material requirements, production, capacity, quality and costing as scoped.</p><a href=\"manufacturing.html\">Explore manufacturing ↗</a></article><article class=\"tile\"><h3>Assets &amp; field service</h3><p>Asset registers, maintenance, dispatch, service records and costs.</p><a href=\"assets-and-field-service.html\">Explore assets &amp; field service ↗</a></article><article class=\"tile\"><h3>Documents &amp; approvals</h3><p>Versioned records, decisions, acceptance and audit.</p><a href=\"documents-and-approvals.html\">Explore documents &amp; approvals ↗</a></article></div></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"full-run\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete operational stack</h2><p>Explore how intended service, delivery, workforce, purchasing and finance capabilities could keep the original commitment connected through fulfilment.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>Customer service &amp; portals</h3><p>Cases, commitments, authorised customer/supplier access and service follow-up.</p><a href=\"customer-service.html\">Explore customer service &amp; portals ↗</a></article><article class=\"tile\"><h3>Commerce &amp; orders</h3><p>Product catalogue, ecommerce, POS, fulfilment and returns as qualified.</p><a href=\"commerce-and-orders.html\">Explore commerce &amp; orders ↗</a></article><article class=\"tile\"><h3>Procurement &amp; inventory</h3><p>Suppliers, purchases, approvals, receipts, stock, counts and cost.</p><a href=\"procurement-and-inventory.html\">Explore procurement &amp; inventory ↗</a></article><article class=\"tile\"><h3>Projects &amp; delivery</h3><p>Jobs, milestones, scheduling, reviewed time, changes and billing evidence.</p><a href=\"projects-and-delivery.html\">Explore projects &amp; delivery ↗</a></article><article class=\"tile\"><h3>Workforce</h3><p>People, roles, availability, leave, time and qualified payroll or statutory service exchange.</p><a href=\"workforce.html\">Explore workforce ↗</a></article><article class=\"tile\"><h3>Finance &amp; banking</h3><p>Receivables, payables, accounting, bank feeds, reconciliation and cash.</p><a href=\"finance-and-banking.html\">Explore finance &amp; banking ↗</a></article><article class=\"tile\"><h3>Manufacturing</h3><p>Material requirements, production, capacity, quality and costing as scoped.</p><a href=\"manufacturing.html\">Explore manufacturing ↗</a></article><article class=\"tile\"><h3>Assets &amp; field service</h3><p>Asset registers, maintenance, dispatch, service records and costs.</p><a href=\"assets-and-field-service.html\">Explore assets &amp; field service ↗</a></article><article class=\"tile\"><h3>Documents &amp; approvals</h3><p>Versioned records, decisions, acceptance and audit.</p><a href=\"documents-and-approvals.html\">Explore documents &amp; approvals ↗</a></article></div></div></details></section>"
+    },
+    {
+      "path": "capabilities.html",
+      "before": "<section class=\"r5-chapter\" id=\"full-scale\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete scale and assurance stack</h2><p>These intended capabilities belong to one operating model. Follow the relevant practical story for deeper scope and qualification boundaries.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>TURBINE Today &amp; Flow</h3><p>Original business records, priorities and connected operating journeys.</p><a href=\"platform.html\">Explore turbine today &amp; flow ↗</a></article><article class=\"tile\"><h3>TURBINE Guide</h3><p>Guided onboarding, contextual help and controlled intelligence.</p><a href=\"guide.html\">Explore turbine guide ↗</a></article><article class=\"tile\"><h3>Workflow &amp; automation</h3><p>Triggers, approvals, reminders, exceptions and safe execution.</p><a href=\"workflow-and-automation.html\">Explore workflow &amp; automation ↗</a></article><article class=\"tile\"><h3>Business intelligence</h3><p>Operational and financial reporting, budgets, planning and insight.</p><a href=\"business-intelligence.html\">Explore business intelligence ↗</a></article><article class=\"tile\"><h3>DataPort</h3><p>Import, export, mapping, validation and customer data portability.</p><a href=\"migration.html\">Explore dataport ↗</a></article><article class=\"tile\"><h3>External services</h3><p>Governed providers, APIs, consent, credentials and connection health.</p><a href=\"integrations.html\">Explore external services ↗</a></article><article class=\"tile\"><h3>Security &amp; governance</h3><p>Identity, tenant isolation, permissions, audit and recovery.</p><a href=\"security.html\">Explore security &amp; governance ↗</a></article><article class=\"tile\"><h3>Adoption &amp; partners</h3><p>Discovery, blueprint, commercial lifecycle, referrals and offboarding.</p><a href=\"commercial-adoption.html\">Explore adoption &amp; partners ↗</a></article><article class=\"tile\"><h3>TURBINE Command</h3><p>Central commercial and operational control, entitlements and assurance.</p><a href=\"command.html\">Explore turbine command ↗</a></article></div></div></details></section>",
+      "after": "<section class=\"r5-chapter\" id=\"full-scale\"><div class=\"eyebrow\">YOUR BUSINESS, CONNECTED</div><h2>The complete scale and assurance stack</h2><p>Explore intended reporting, guidance, migration and access controls that support responsible growth. Follow the practical stories for scope and qualification boundaries.</p><details class=\"r5-chapter-detail\"><summary>Explore the steps and operating considerations</summary><div class=\"r5-disclosure-body\"><div class=\"three\"><article class=\"tile\"><h3>TURBINE Today &amp; Flow</h3><p>Original business records, priorities and connected operating journeys.</p><a href=\"platform.html\">Explore turbine today &amp; flow ↗</a></article><article class=\"tile\"><h3>TURBINE Guide</h3><p>Guided onboarding, contextual help and controlled intelligence.</p><a href=\"guide.html\">Explore turbine guide ↗</a></article><article class=\"tile\"><h3>Workflow &amp; automation</h3><p>Triggers, approvals, reminders, exceptions and safe execution.</p><a href=\"workflow-and-automation.html\">Explore workflow &amp; automation ↗</a></article><article class=\"tile\"><h3>Business intelligence</h3><p>Operational and financial reporting, budgets, planning and insight.</p><a href=\"business-intelligence.html\">Explore business intelligence ↗</a></article><article class=\"tile\"><h3>DataPort</h3><p>Import, export, mapping, validation and customer data portability.</p><a href=\"migration.html\">Explore dataport ↗</a></article><article class=\"tile\"><h3>External services</h3><p>Governed providers, APIs, consent, credentials and connection health.</p><a href=\"integrations.html\">Explore external services ↗</a></article><article class=\"tile\"><h3>Security &amp; governance</h3><p>Identity, tenant isolation, permissions, audit and recovery.</p><a href=\"security.html\">Explore security &amp; governance ↗</a></article><article class=\"tile\"><h3>Adoption &amp; partners</h3><p>Discovery, blueprint, commercial lifecycle, referrals and offboarding.</p><a href=\"commercial-adoption.html\">Explore adoption &amp; partners ↗</a></article><article class=\"tile\"><h3>TURBINE Command</h3><p>Central commercial and operational control, entitlements and assurance.</p><a href=\"command.html\">Explore turbine command ↗</a></article></div></div></details></section>"
+    },
+    {
+      "path": "product-stack.html",
+      "before": "<p>Establish your presence, attract the right customers and win business.</p>",
+      "after": "<p>Explore how the journey from visibility to an accepted customer commitment is intended to connect.</p>"
+    },
+    {
+      "path": "product-stack.html",
+      "before": "<p>Deliver promises, manage people and resources, and keep the money connected.</p>",
+      "after": "<p>Explore how delivery, purchasing, people and financial records are intended to remain connected.</p>"
+    },
+    {
+      "path": "product-stack.html",
+      "before": "<p>Use connected information, governed workflows and sustainable customer operations.</p>",
+      "after": "<p>Explore the intended controls and information that help businesses manage increasing responsibility.</p>"
+    }
+  ],
+  "reviewCriteria": {
+    "noteGapPx": 8,
+    "tileImageLeadingMarginPx": 8,
+    "consecutiveParagraphGapPx": 6,
+    "pairedHeightImbalancePx": 120,
+    "pairedHeightImbalanceRatio": 0.4
+  },
+  "policy": "No production activation, no price/asset/script/font changes, no qualification exceptions; previous R65H findings remain recorded. Repeated navigation and material local disclosures retained."
+}
