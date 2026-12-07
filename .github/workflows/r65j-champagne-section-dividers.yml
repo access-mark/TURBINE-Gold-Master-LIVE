@@ -1,0 +1,73 @@
+name: R65J Champagne section dividers qualification
+on:
+  push:
+    branches: [r65j-champagne-section-dividers]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Exact paint-only source and whole-site links SEO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r65j/source_guard.py
+          python3 .github/r58/seo.py
+  whole_site:
+    name: All-page render axe and existing interactions ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65j-venv
+          /tmp/r65j-venv/bin/pip install playwright==1.65.3
+          /tmp/r65j-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r65j-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r65j-venv/bin/python .github/r58/experience.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r65j-axe/node_modules/axe-core/axe.min.js --output /tmp/r65j-render
+      - run: /tmp/r65j-venv/bin/python .github/r58/experience.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r65j-axe/node_modules/axe-core/axe.min.js --output /tmp/r65j-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65j-whole-site-${{ matrix.viewport.width }}
+          path: |
+            /tmp/r65j-render
+            /tmp/r65j-interactions
+          retention-days: 14
+  dividers:
+    name: Chapter divider paint and isolation (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65j-venv
+          /tmp/r65j-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65j-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r65j-venv/bin/python .github/r65j/dividers.py --engine ${{ matrix.engine }} --output /tmp/r65j-dividers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65j-dividers-${{ matrix.engine }}
+          path: /tmp/r65j-dividers
+          retention-days: 14

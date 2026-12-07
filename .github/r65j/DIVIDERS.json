@@ -1,0 +1,50 @@
+{
+  "release": "R65J",
+  "base": "60607e06d15a4b016d3a6b30aea00fbe3bc27877",
+  "tree": "fbc1a8ea55ccf07caf04057e774f3aaf8ef7beb1",
+  "authority": "Founder approved trial of a fine gold line at major section transitions",
+  "selector": "main > :is(section, .page-hero, .content, .section):not(:first-child):not(.f500-hero)",
+  "colors": {
+    "dark": "#a88c5c",
+    "light": "#a38961"
+  },
+  "edits": [
+    {
+      "path": "styles.css",
+      "before": "  --line: #2b425b;\n  --accent: #71d3e5;",
+      "after": "  --line: #2b425b;\n  --section-divider: #a88c5c;\n  --accent: #71d3e5;"
+    },
+    {
+      "path": "styles.css",
+      "before": "  --line: #d5e1ec;\n  --accent: #056b89;",
+      "after": "  --line: #d5e1ec;\n  --section-divider: #a38961;\n  --accent: #056b89;"
+    },
+    {
+      "path": "styles.css",
+      "before": ".section {\n  border-top: 1px solid transparent;\n  padding: var(--section-space) 0;\n}",
+      "after": ".section {\n  border-top: 1px solid transparent;\n  padding: var(--section-space) 0;\n}\n/* One painted, full-width chapter boundary; no added layout space. */\nmain > :is(section, .page-hero, .content, .section):not(:first-child):not(.f500-hero) {\n  box-shadow: inset 0 1px 0 var(--section-divider);\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".narrative-next {\n  border-top: 1px solid var(--line);",
+      "after": ".narrative-next {\n  border-top: 1px solid transparent;"
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500-hero {\n  border-block: 1px solid #725934;",
+      "after": ".f500-hero {\n  border-block: 1px solid transparent;\n  border-block-start-color: #725934;"
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500-section {\n  padding: clamp(42px,5vw,86px) 0;\n  border-top: 1px solid #394653;",
+      "after": ".f500-section {\n  padding: clamp(42px,5vw,86px) 0;\n  border-top: 1px solid transparent;"
+    },
+    {
+      "path": "founding-500.css",
+      "before": "  border-top: 1px solid #b68d4a60;",
+      "after": "  border-top: 1px solid transparent;"
+    }
+  ],
+  "preserved": "All HTML, JavaScript, imagery, layout dimensions, padding, media constraints, functional card/control boundaries, existing background surfaces and launch holds. Old major border widths retained but neutralized to avoid double rules. Header and nested content/control separators retained.",
+  "scope": "Single 1 CSS px inset-painted line on major main-level content sections following the first; no individual cards or nested disclosure sections. Founding hero top border remains separate. No physical-device acceptance claimed."
+}
