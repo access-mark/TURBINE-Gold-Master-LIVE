@@ -1,0 +1,19 @@
+{
+  "release": "R65K",
+  "base": "21b51abb8e27f79b4b320e1991005b39d1ec0916",
+  "tree": "f63496c4ca50c89b24cd5e9ddbe602a53ce1ef19",
+  "edits": [
+    {
+      "path": "index.html",
+      "before": "<section class=\"hero\" id=\"r15-product-hero\"><div class=\"wrap hero-grid\">",
+      "after": "<section class=\"hero\" id=\"r15-product-hero\"><div class=\"wrap hero-grid hero-grid--media-first\">"
+    },
+    {
+      "path": "styles.css",
+      "before": ".hero-grid {\n  display: grid;\n  align-items: start;\n  gap: clamp(30px, 4.3vw, 70px);\n  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);\n}",
+      "after": ".hero-grid {\n  display: grid;\n  align-items: start;\n  gap: clamp(30px, 4.3vw, 70px);\n  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);\n}\n/* Alternating editorial composition; source and narrow-screen order stay copy-first. */\n@media (width > 1120px) {\n  .hero-grid--media-first {\n    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);\n  }\n  .hero-grid--media-first > .screen {\n    grid-area: 1 / 1;\n  }\n  .hero-grid--media-first > div {\n    grid-area: 1 / 2;\n  }\n}"
+    }
+  ],
+  "scope": "One homepage hero variant. Image left and copy right above the existing 1120px breakpoint; copy-first DOM and mobile reading order; identical desktop track proportions mirrored. No image, text, link, global layout, divider, spacing or commercial change.",
+  "authority": "Founder screenshot and request to alternate the Grow/Run/Scale image with surrounding right-hand imagery"
+}
