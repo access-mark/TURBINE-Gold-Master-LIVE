@@ -1,0 +1,44 @@
+name: R65K Homepage alternating hero
+on:
+  push:
+    branches: [r65k-homepage-alternating-hero]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Exact two-edit source and whole-site links SEO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r65k/source_guard.py
+          python3 .github/r58/seo.py
+  homepage:
+    name: Homepage responsive placement, media and native links (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65k-venv
+          /tmp/r65k-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65k-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r65k-venv/bin/python .github/r65k/hero.py --engine ${{ matrix.engine }} --output /tmp/r65k-home
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65k-home-${{ matrix.engine }}
+          path: /tmp/r65k-home
+          retention-days: 14

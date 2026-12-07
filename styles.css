@@ -967,6 +967,18 @@ h3 {
   gap: clamp(30px, 4.3vw, 70px);
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
 }
+/* Alternating editorial composition; source and narrow-screen order stay copy-first. */
+@media (width > 1120px) {
+  .hero-grid--media-first {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  }
+  .hero-grid--media-first > .screen {
+    grid-area: 1 / 1;
+  }
+  .hero-grid--media-first > div {
+    grid-area: 1 / 2;
+  }
+}
 .section {
   border-top: 1px solid transparent;
   padding: var(--section-space) 0;
