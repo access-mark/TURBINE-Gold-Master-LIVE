@@ -1,0 +1,75 @@
+{
+  "release": "R65I",
+  "authority": "Founder-requested homepage narrative/visual continuity and ordinary section transitions; candidate only",
+  "baseline": "05babd2b2a8d85acaa3ce0cf635c70d992f04066",
+  "baselineTree": "5fe58871e932c3d9fb4497bacda2dbc1132f2ed0",
+  "edits": [
+    {
+      "path": "index.html",
+      "reason": "Replace duplicate Today in product proposition with existing approved operating model illustration",
+      "before": "<figure class=\"screen\"><a aria-label=\"Open full-size Actual TURBINE BusinessOS — Turbine Today\" href=\"assets/today-dark.png\" rel=\"noopener\" target=\"_blank\"><img alt=\"Actual TURBINE BusinessOS — Turbine Today\" decoding=\"async\" fetchpriority=\"high\" height=\"900\" src=\"assets/today-dark.webp\" width=\"1440\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), 1440px\"/></a><figcaption>Actual TURBINE BusinessOS — Turbine Today · Click to enlarge</figcaption></figure>",
+      "after": "<figure class=\"screen\" data-homepage-visual=\"operating-model\"><a aria-label=\"Open full-size operating model illustration\" href=\"assets/turbine-r64-operating-model.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual TURBINE BusinessOS illustration with Grow, Run and Scale connected to one central operating environment. These are native working areas, not separate products or feature packs.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 1120px) 92vw, (max-width: 1920px) 58vw, 1100px\" src=\"assets/turbine-r64-operating-model.webp\" srcset=\"assets/turbine-r64-operating-model-840.webp 840w, assets/turbine-r64-operating-model-1120.webp 1120w, assets/turbine-r64-operating-model.webp 1600w\" width=\"1600\"/></a><figcaption>One native BusinessOS · Grow, Run and Scale are connected working areas · Click to enlarge</figcaption></figure>"
+    },
+    {
+      "path": "index.html",
+      "reason": "Replace repeated Today in operational explanation with existing genuine quotation example",
+      "before": "<figure class=\"screen\"><a aria-label=\"Open full-size Turbine Today — real CP12 qualification screen\" href=\"assets/today-dark.png\" rel=\"noopener\" target=\"_blank\"><img alt=\"Turbine Today — real CP12 qualification screen\" decoding=\"async\" height=\"900\" loading=\"lazy\" src=\"assets/today-dark.webp\" width=\"1440\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), 1440px\"/></a><figcaption>TURBINE Today — actual development interface · Sample business data · Click to enlarge</figcaption></figure>",
+      "after": "<figure class=\"screen\"><a aria-label=\"Open full-size Quotation preparation\" href=\"assets/quotation.png\" rel=\"noopener\" target=\"_blank\"><img alt=\"Actual TURBINE BusinessOS quotation preparation interface with sample business data\" decoding=\"async\" height=\"1021\" loading=\"lazy\" src=\"assets/quotation.webp\" width=\"2048\"/></a><figcaption>Actual quotation preparation · Sample business data · Click to enlarge</figcaption></figure>"
+    },
+    {
+      "path": "index.html",
+      "reason": "Connect priorities to quotation example, explicitly preserve development boundary",
+      "before": "Rather than another static dashboard, the experience is organised around real records and their operational consequences.",
+      "after": "Rather than another static dashboard, the intended experience connects priorities to real business records, such as preparing a quotation. The example shown is from the development environment."
+    },
+    {
+      "path": "index.html",
+      "reason": "Replace repeated Flow in adoption explanation with existing difference illustration",
+      "before": "<figure class=\"screen wide-shot\"><img alt=\"Actual TURBINE Flow showing connected customer, quotation, acceptance, work, invoice and payment stages\" decoding=\"async\" height=\"1021\" loading=\"lazy\" src=\"assets/flow.webp\" width=\"2048\"/><figcaption>Actual development interface · Sample business data</figcaption></figure>",
+      "after": "<figure class=\"screen\" data-homepage-visual=\"adoption\"><a aria-label=\"Open full-size difference illustration\" href=\"assets/turbine-r64-difference.webp\" rel=\"noopener\" target=\"_blank\"><img alt=\"Conceptual comparison: CRM, projects, stock and finance in separate tools create handoffs and separate records, while the intended BusinessOS connects these responsibilities in a single business context. No measured competitor or cost claim.\" decoding=\"async\" height=\"900\" loading=\"lazy\" fetchpriority=\"low\" sizes=\"(max-width: 1120px) 92vw, (max-width: 2200px) 50vw, 1100px\" src=\"assets/turbine-r64-difference.webp\" srcset=\"assets/turbine-r64-difference-840.webp 840w, assets/turbine-r64-difference.webp 1600w\" width=\"1600\"/></a><figcaption>Conceptual comparison · Fragmented work versus one connected context · Click to enlarge</figcaption></figure>"
+    },
+    {
+      "path": "styles.css",
+      "reason": "Remove visual content divider while preserving identical border geometry",
+      "before": ".section {\n  border-top: 1px solid var(--line);\n  padding: var(--section-space) 0;\n}",
+      "after": ".section {\n  border-top: 1px solid transparent;\n  padding: var(--section-space) 0;\n}"
+    },
+    {
+      "path": "styles.css",
+      "reason": "Soften alternating content section background",
+      "before": ".section.alt {\n  background: color-mix(in srgb,var(--panel) 25%,var(--bg));\n}",
+      "after": ".section.alt {\n  background: color-mix(in srgb,var(--panel) 15%,var(--bg));\n}"
+    },
+    {
+      "path": "styles.css",
+      "reason": "Remove ordinary page-hero separator without moving layout",
+      "before": ".page-hero {\n  background: radial-gradient(ellipse at 80% 20%,rgba(26,120,152,.16),transparent 45%);\n  border-bottom: 1px solid var(--line);\n  padding: clamp(50px, 5.5vw, 92px) 0;\n}",
+      "after": ".page-hero {\n  background: radial-gradient(ellipse at 80% 20%,rgba(26,120,152,.16),transparent 45%);\n  border-bottom: 1px solid transparent;\n  padding: clamp(50px, 5.5vw, 92px) 0;\n}"
+    }
+  ],
+  "originalMainImages": [
+    "assets/today-dark.webp",
+    "assets/founding-500-emblem.webp",
+    "assets/today-dark.webp",
+    "assets/turbine-r63-partner-1672.webp",
+    "assets/founding-500-kit-render.webp",
+    "assets/today-dark.webp",
+    "assets/flow.webp",
+    "assets/flow.webp"
+  ],
+  "expectedMainImages": [
+    "assets/today-dark.webp",
+    "assets/founding-500-emblem.webp",
+    "assets/turbine-r64-operating-model.webp",
+    "assets/turbine-r63-partner-1672.webp",
+    "assets/founding-500-kit-render.webp",
+    "assets/quotation.webp",
+    "assets/flow.webp",
+    "assets/turbine-r64-difference.webp"
+  ],
+  "nonMediaAnchorCount": 156,
+  "preserved": "All 99 other HTML pages, commercial terms, page anchors, controls, scripts, fonts, asset files, registration and indexing holds; existing R65H media rules; Founding 500-specific borders and functional control boundaries",
+  "review": "All 100 public page H1 and lead narrative reviewed, with targeted source scan for contradictory launch/pricing/acquisition claims. Not a proof of exhaustive paragraph or physical-device visual acceptance.",
+  "qualification": "Fixed-scope 8 jobs: exact source/whole-site SEO, two all-page render/axe plus established interactions, three homepage media/browser checks, two immediate-baseline homepage performance checks. Prior accepted residual issues recorded in PR59 remain outside this limited correction; no reclassification.",
+  "designDecision": "Interpret page breaks as hard full-width separators/alternating backgrounds; do not remove semantic sections, heading line breaks, controls or purposeful distinct Founding 500 branding."
+}
