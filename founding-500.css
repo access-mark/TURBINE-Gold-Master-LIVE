@@ -977,6 +977,8 @@
 }
 
 .f500 .f500-kit-art,.f500-art-panel {
+  width: min(100%, 768px);
+  justify-self: center;
   border: 1px solid #52606a;
   border-radius: 10px;
   overflow: hidden;
@@ -1391,6 +1393,8 @@
 }
 
 .f500-exec-stage {
+  width: min(100%, var(--media-landscape-max));
+  justify-self: center;
   position: relative;
   isolation: isolate;
   padding: 0 9% 8% 0;
@@ -1749,9 +1753,14 @@
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: clamp(10px,1.5vw,20px);
+  max-width: min(100%, 1120px);
+  margin-inline: auto;
+  align-items: start;
 }
 
 .f500-kit-details figure {
+  width: min(100%, 265px);
+  justify-self: center;
   margin: 0;
   overflow: hidden;
   border: 1px solid #4c5d68;

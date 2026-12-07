@@ -1,0 +1,117 @@
+{
+  "baseline": "b40fcf05eef0ebe6e7ac53b975e68da1ebd51063",
+  "baselineTree": "d67f26f336478abbcd58e9b10aa443b2a68481e4",
+  "status": "CANDIDATE_NOT_QUALIFIED",
+  "intent": "Founder media envelope: cap inline/contextual, hero, portrait and small founding artwork without changing image bytes or markup; preserve responsive containment, aspect ratios, and enlargement.; P2: correct Enterprise Today responsive sizes so the browser selects the original 1440px variant when the rendered slot exceeds 720px.; P3: remove ambiguous two-route heading in the sponsor-specific section without changing sponsorship terms.",
+  "limits": {
+    "landscapeFrameCssPx": 1100,
+    "articleFrameCssPx": 1000,
+    "portraitFrameCssPx": 412,
+    "foundingArtworkFrameCssPx": 768,
+    "foundingDetailFrameCssPx": 265
+  },
+  "edits": [
+    {
+      "path": "styles.css",
+      "before": "  --page-gutter: clamp(18px, 3vw, 76px);",
+      "after": "  --page-gutter: clamp(18px, 3vw, 76px);\n  --media-landscape-max: 1100px;\n  --media-context-max: 1000px;\n  --media-portrait-frame-max: 412px;"
+    },
+    {
+      "path": "styles.css",
+      "before": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: var(--grid-space);\n}\n.gallery figure {\n  margin: 0;\n}\n.gallery .screen {\n  height: 100%;\n}",
+      "after": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: var(--grid-space);\n  align-items: start;\n  max-width: min(100%, calc(2 * var(--media-landscape-max) + var(--grid-space)));\n  margin-inline: auto;\n}\n.gallery figure {\n  margin: 0 auto;\n}\n.gallery .screen:has(img[width=\"390\"][height=\"844\"]) {\n  --media-limit: var(--media-portrait-frame-max);\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": "img,svg,video,iframe {\n  max-width: 100%;\n  height: auto;\n}",
+      "after": "img {\n  max-width: min(100%, var(--media-landscape-max));\n  height: auto;\n}\nsvg,video,iframe {\n  max-width: 100%;\n  height: auto;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".wide-shot {\n  max-width: 1100px;\n  margin: 28px auto;\n}",
+      "after": ".wide-shot {\n  width: min(100%, var(--media-landscape-max));\n  margin: 28px auto;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".screen, .screen img, .wide-shot, .wide-shot img {\n  max-width: 100%;\n}\n",
+      "after": ""
+    },
+    {
+      "path": "styles.css",
+      "before": ".tile > * {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: anywhere;\n}",
+      "after": ".tile > * {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: anywhere;\n}\n.tile > a:has(> img) {\n  width: min(100%, var(--media-landscape-max));\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": "  min-width: 0;\n  margin: 0;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: var(--finish-rim),var(--finish-frame-shadow);",
+      "after": "  min-width: 0;\n  width: 100%;\n  max-width: min(100%, var(--media-limit, var(--media-landscape-max)));\n  margin: 0 auto;\n  padding: 10px;\n  border-radius: 12px;\n  box-shadow: var(--finish-rim),var(--finish-frame-shadow);"
+    },
+    {
+      "path": "styles.css",
+      "before": ".hero-grid > .screen,.split > .screen {\n  width: 100%;\n  margin: 0;\n}",
+      "after": ".hero-grid > .screen,.split > .screen {\n  margin: 0;\n  justify-self: center;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": ".article {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: break-word;\n  line-height: 1.7;\n}",
+      "after": ".article {\n  --media-limit: var(--media-context-max);\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: break-word;\n  line-height: 1.7;\n}"
+    },
+    {
+      "path": "styles.css",
+      "before": "  .hero-grid > .screen {\n    width: 100%;\n    max-width: 1466px;\n    justify-self: end;\n    margin-inline: 0;\n  }\n  .split > .screen {\n    max-width: 100%;\n  }\n",
+      "after": ""
+    },
+    {
+      "path": "styles.css",
+      "before": "  .hero-grid > .screen, .split > .screen {\n    margin-inline: 0;\n    width: 100%;\n  }\n",
+      "after": ""
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500 .f500-kit-art,.f500-art-panel {\n  border: 1px solid #52606a;",
+      "after": ".f500 .f500-kit-art,.f500-art-panel {\n  width: min(100%, 768px);\n  justify-self: center;\n  border: 1px solid #52606a;"
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500-exec-stage {\n  position: relative;",
+      "after": ".f500-exec-stage {\n  width: min(100%, var(--media-landscape-max));\n  justify-self: center;\n  position: relative;"
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500-kit-details {\n  display: grid;\n  grid-template-columns: repeat(4,minmax(0,1fr));\n  gap: clamp(10px,1.5vw,20px);\n}",
+      "after": ".f500-kit-details {\n  display: grid;\n  grid-template-columns: repeat(4,minmax(0,1fr));\n  gap: clamp(10px,1.5vw,20px);\n  max-width: min(100%, 1120px);\n  margin-inline: auto;\n  align-items: start;\n}"
+    },
+    {
+      "path": "founding-500.css",
+      "before": ".f500-kit-details figure {\n  margin: 0;\n  overflow: hidden;",
+      "after": ".f500-kit-details figure {\n  width: min(100%, 265px);\n  justify-self: center;\n  margin: 0;\n  overflow: hidden;"
+    },
+    {
+      "path": "enterprise.html",
+      "before": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), 720px\"",
+      "after": "src=\"assets/today-dark.webp\" srcset=\"assets/today-dark-r29-720.webp 720w, assets/today-dark.webp 1440w\" sizes=\"(max-width: 760px) calc(100vw - 36px), (max-width: 2156px) 50vw, 1078px\""
+    },
+    {
+      "path": "trade-partnerships.html",
+      "before": "<div class=\"eyebrow\">ONE PRODUCT. TWO ROUTES.</div>",
+      "after": "<div class=\"eyebrow\">ONE PRODUCT. INDEPENDENT BUSINESSES.</div>"
+    }
+  ],
+  "failedEvidence": {
+    "head": "135bfbc38d70fa4dcb3fd2ed333bc85219d33827",
+    "run": 47713648781,
+    "jobs": [
+      146284854959,
+      146284854985,
+      146284855009
+    ],
+    "result": "Each engine passed 184/192 cases. All eight failures per engine were Enterprise Today at 1920, 2560, 3440 and 3840, both themes. The authored 720px desktop sizes hint selected the 720px raster for rendered widths 868.4–1078px. Correct sizes only; retain all raster, geometry, performance and other gates."
+  },
+  "navigationEvidence": {
+    "failedRun": 47714854810,
+    "failedJob": 146288615779,
+    "diagnosticRun": 47716209612,
+    "independentAudit": 47717093406,
+    "disposition": "Intermittent native navigation failures on R65G and P2. Comparative diagnostic R65G 4/6, P2 6/6; original repeat audit R65C 3/3, R65G 3/3. Font/layout readiness suspected but not proven. Retain original gate and investigate early native clicks. No speculative product navigation changes."
+  }
+}
