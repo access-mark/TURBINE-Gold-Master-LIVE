@@ -1,0 +1,107 @@
+name: R65I Narrative and visual continuity qualification
+on:
+  push:
+    branches: [r65i-narrative-visual-continuity]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  source:
+    name: Exact source continuity and whole-site links SEO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 .github/r65i/source_guard.py
+          python3 .github/r58/seo.py
+  whole_site:
+    name: All-page render axe and existing interactions ${{ matrix.viewport.width }}x${{ matrix.viewport.height }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport:
+          - {width: 1920, height: 1080}
+          - {width: 390, height: 844}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65i-venv
+          /tmp/r65i-venv/bin/pip install playwright==1.65.3
+          /tmp/r65i-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r65i-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r65i-venv/bin/python .github/r58/experience.py --full-axe --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r65i-axe/node_modules/axe-core/axe.min.js --output /tmp/r65i-render
+      - run: /tmp/r65i-venv/bin/python .github/r58/experience.py --interactions --width ${{ matrix.viewport.width }} --height ${{ matrix.viewport.height }} --axe /tmp/r65i-axe/node_modules/axe-core/axe.min.js --output /tmp/r65i-interactions
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65i-whole-site-${{ matrix.viewport.width }}
+          path: |
+            /tmp/r65i-render
+            /tmp/r65i-interactions
+          retention-days: 14
+  homepage:
+    name: Homepage unique imagery geometry and native links (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65i-venv
+          /tmp/r65i-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65i-venv/bin/python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: /tmp/r65i-venv/bin/python .github/r65i/homepage.py --engine ${{ matrix.engine }} --output /tmp/r65i-home
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65i-home-${{ matrix.engine }}
+          path: /tmp/r65i-home
+          retention-days: 14
+  homepage_performance:
+    name: Direct accepted R65H-P3 homepage performance ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r65i-venv
+          /tmp/r65i-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r65i-venv/bin/python -m playwright install --with-deps chromium
+      - run: |
+          /tmp/r65i-venv/bin/python - <<'PY'
+          import importlib.util,sys
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location("perf",Path(".github/r65h/performance.py").resolve())
+          perf=importlib.util.module_from_spec(spec);spec.loader.exec_module(perf)
+          perf.BASE="05babd2b2a8d85acaa3ce0cf635c70d992f04066"
+          perf.PAGES=("index.html",)
+          sys.argv=["performance.py","--profile","${{ matrix.profile }}","--output","/tmp/r65i-perf"]
+          perf.main()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r65i-home-perf-${{ matrix.profile }}
+          path: /tmp/r65i-perf
+          retention-days: 14

@@ -561,7 +561,7 @@ p {
   display: block;
 }
 .section.alt {
-  background: color-mix(in srgb,var(--panel) 25%,var(--bg));
+  background: color-mix(in srgb,var(--panel) 15%,var(--bg));
 }
 .three {
   display: grid;
@@ -966,12 +966,12 @@ h3 {
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
 }
 .section {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid transparent;
   padding: var(--section-space) 0;
 }
 .page-hero {
   background: radial-gradient(ellipse at 80% 20%,rgba(26,120,152,.16),transparent 45%);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   padding: clamp(50px, 5.5vw, 92px) 0;
 }
 .section-head .lead {
