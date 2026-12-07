@@ -1,0 +1,82 @@
+[
+  {
+    "path": "industry-01.html",
+    "before": "<p class=\"lead-small\">A consultant receives a referral on Monday. Before Friday, a proposal has changed twice, a colleague has done work and the client wants an update. The point is not to open five systems. It is to see the original promise, the current work and the next decision together.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-02.html",
+    "before": "<p class=\"lead-small\">A technology client needs laptops, deployment support and an annual service renewal. Sales promises a date; procurement must confirm stock; delivery needs engineers; finance needs the right invoice. One customer request should remain recognisable all the way through.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-03.html",
+    "before": "<p class=\"lead-small\">A customer orders a custom product. The sales team quotes it, production needs materials, purchasing has a supplier delay and finance must protect margin. The end in mind is not another dashboard. It is a reliable answer to the customer and a truthful picture of the order.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-04.html",
+    "before": "<p class=\"lead-small\">A regular trade customer asks for 40 units. Sales needs a price, operations checks available stock, purchasing has 15 more on order and finance is watching overdue balances. Those are not four separate stories. They are one decision about whether to accept and fulfil the order.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-05.html",
+    "before": "<p class=\"lead-small\">A contractor prices a renovation. Two weeks later the client requests an additional room, the supplier changes a lead time and a subcontractor has not finished. TURBINE’s intended journey keeps the accepted scope, variations, programme, material costs and payments in context.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-06.html",
+    "before": "<p class=\"lead-small\">A wellness practice has bookings, consumables, staff availability and billing to manage. The experience should feel calm to a receptionist and accountable to the owner, while regulated clinical systems and sensitive records remain outside unqualified claims.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-07.html",
+    "before": "<p class=\"lead-small\">An industrial customer issues a site request. Pricing, access, equipment, subcontractors, completion evidence and invoicing all have to agree. The intended operating story is understandable to both the field supervisor and the commercial director.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-08.html",
+    "before": "<p class=\"lead-small\">An estate agent meets a buyer at a viewing while a landlord reports a maintenance problem. One person needs a follow-up, the other needs a contractor, and both need a clear history. TURBINE’s intended operating approach connects those commitments without pretending to replace specialist property regulatory systems.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-09.html",
+    "before": "<p class=\"lead-small\">A training provider sells a course to a company. Then it must coordinate trainers, seats, venue, materials and invoicing. Keeping the original agreement connected to the session plan gives the coordinator a trustworthy starting point.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-10.html",
+    "before": "<p class=\"lead-small\">A small agency wins a retainer. The client sends a revised brief, a freelancer is booked and production is behind schedule. The value is seeing the scope, next approval, delivery work and related costs in a single account story.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-11.html",
+    "before": "<p class=\"lead-small\">A field team has five jobs to complete today. One address changes, one vehicle has a problem, and a customer needs proof of completion. A useful BusinessOS should follow the job through scheduling, field execution and the invoice.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-12.html",
+    "before": "<p class=\"lead-small\">A guesthouse receives a group event enquiry. Before it confirms, it must understand staffing, supplier needs, room or event requirements and pricing. The website describes that business administration journey, not a live hotel reservation or booking engine.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-13.html",
+    "before": "<p class=\"lead-small\">An agribusiness supplies a seasonal customer order while managing seed, feed, repairs and labour. Demand is not constant and a missed delivery window matters. One connected operating view should clarify the relationship between seasonal promises, purchasing, work and receipts.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-14.html",
+    "before": "<p class=\"lead-small\">A repair technician receives a photo of a broken gate. She needs a diagnosis, a price, the right part, an appointment and proof that the client is satisfied. The intended journey connects the job instead of requiring the technician to manage each piece from memory.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-15.html",
+    "before": "<p class=\"lead-small\">A one-person business answers messages, travels to appointments, completes work and invoices late at night. Whether you are a bookkeeper, designer or gardener building a professional practice, the desired result is simple: less remembering, more finishing.</p>",
+    "after": ""
+  },
+  {
+    "path": "industry-16.html",
+    "before": "<p class=\"lead-small\">A community organisation receives a donation for a programme, schedules volunteers, orders supplies and reports progress to trustees. It needs a clear operating account of decisions and delivery, without claiming specialist grants compliance is already qualified.</p>",
+    "after": ""
+  }
+]
