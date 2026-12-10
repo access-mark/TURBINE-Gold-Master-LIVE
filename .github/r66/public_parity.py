@@ -1,10 +1,10 @@
-"""Independent public HTTPS parity against the currently merged R66-P1 tree.
+"""Independent public HTTPS parity against the currently merged R66-P2 tree.
 Only GET public content; no credentials, no deploy, no mutations.
 """
 import hashlib,json,subprocess,urllib.request,urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-BASE="8e2dd00951c29df8cdd4d0e5211ac08a71bf2c7e"
+BASE="15e41c54e7421fecc74618da124355d722e60ed3"
 URL="https://www.turbine-os.com/"
 paths=("index.html","r66-film.css","r66-film.js","assets/turbine-film-poster-r66.webp","assets/turbine-film-r66.mp4")
 rows=[]
@@ -26,4 +26,4 @@ for path in paths:
 fresh_ok=all(x["match"] for x in rows if x["variant"]=="fresh")
 ordinary_ok=all(x["match"] for x in rows if x["variant"]=="ordinary")
 print("R66_PUBLIC_PARITY "+json.dumps({"baseline":BASE,"freshMatch":fresh_ok,"ordinaryMatch":ordinary_ok,"rows":rows}),flush=True)
-if not fresh_ok:raise SystemExit("Public release does not match R66-P1 or HTTPS fetch failed")
+if not fresh_ok:raise SystemExit("Public release does not match R66-P2 or HTTPS fetch failed")

@@ -40,9 +40,16 @@
 .r66-film__note {margin:9px 0 0;font-size:.7rem;line-height:1.4;color:var(--r66-muted)}
 .r66-film__status {margin:6px 0 0;font-size:.74rem;line-height:1.4;color:var(--r66-muted)}
 .r66-film__fallback {margin-top:8px}
-/* Only the existing hero visual stage is used as the desktop docking area. */
+/* Non-modal desktop cinema: portalled to body, precisely centred in the
+   viewport, independent of page scrolling and hero-stage stacking contexts. */
 @media (min-width:1100px) and (min-height:640px) {
-  .r66-film.r66-film--docked {position:absolute;right:0;top:0;width:var(--r66-dock-width,240px);margin:0;}
+  .r66-film.r66-film--centred {
+    position:fixed; z-index:55; top:50%; left:50%;
+    transform:translate(-50%,-50%); margin:0;
+    width:min(272px,calc(100vw - 32px),calc(56.25dvh - 78px));
+    max-height:calc(100dvh - 32px); overflow-y:auto;
+    box-shadow:0 18px 55px #0009,inset 0 1px 0 #f4d69822;
+  }
 }
 @media (max-width:1099px), (max-height:639px) {
   .r66-film {width:min(100%,288px);}
