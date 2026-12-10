@@ -1,0 +1,76 @@
+name: R66 cinematic welcome qualification
+on:
+  push:
+    branches: [r66-cinematic-welcome]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  integrity:
+    name: Exact media and baseline integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r66/guard.py
+      - run: python3 .github/r58/seo.py
+  browser:
+    name: Integrated film and acquisition paths
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r66-venv
+          /tmp/r66-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r66-venv/bin/python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/r66-axe --ignore-scripts --no-audit --no-fund axe-core@4.14.1
+      - run: /tmp/r66-venv/bin/python .github/r66/browser.py /tmp/r66-evidence /tmp/r66-axe/node_modules/axe-core/axe.min.js
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r66-integrated-browser-evidence
+          path: /tmp/r66-evidence
+          retention-days: 14
+  performance:
+    name: R65L-P2 versus R66 cold load (${{ matrix.profile }})
+    needs: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/r66-venv
+          /tmp/r66-venv/bin/pip install playwright==1.65.3 Pillow==11.3.0
+          /tmp/r66-venv/bin/python -m playwright install --with-deps chromium
+      - run: |
+          /tmp/r66-venv/bin/python - <<'PY'
+          import importlib.util,sys
+          from pathlib import Path
+          spec=importlib.util.spec_from_file_location("perf",Path(".github/r65h/performance.py").resolve())
+          perf=importlib.util.module_from_spec(spec);spec.loader.exec_module(perf)
+          perf.BASE="96c60b9e98a4630b9c03cc76ef0ae25f47101a4f"
+          perf.PAGES=("index.html",)
+          sys.argv=["performance.py","--profile","${{ matrix.profile }}","--output","/tmp/r66-perf"]
+          perf.main()
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r66-performance-${{ matrix.profile }}
+          path: /tmp/r66-perf
+          retention-days: 14
