@@ -1,14 +1,14 @@
 name: R66 cinematic welcome qualification
 on:
   push:
-    branches: [r66-cinematic-welcome, r66-p2-visible-cinematic-welcome]
+    branches: [r66-cinematic-welcome, r66-p2-visible-cinematic-welcome, r66-p3-viewport-centred-film]
 permissions:
   contents: read
 env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   public_parity:
-    name: Live R66-P1 delivery diagnosis
+    name: Live R66-P2 predecessor parity
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

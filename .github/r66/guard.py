@@ -17,7 +17,7 @@ for name,(size,digest) in assets.items():
 old=subprocess.check_output(["git","show",BASE+":index.html"],cwd=ROOT)
 assert hashlib.sha256(old).hexdigest()=="29f98a7d03857a7a7f8c2e80b9b649bb2be710d39be99d90c69a8e3071b0c6fa"
 new=(ROOT/"index.html").read_bytes()
-for pattern in [rb'<link href="r66-film.css\?v=66p2" rel="stylesheet"/>',rb'<a class="r66-film-launch".*?</a>',rb'<section class="r66-film".*?</section>',rb'<script src="r66-film.js\?v=66p2" defer></script>']:
+for pattern in [rb'<link href="r66-film.css\?v=66p3" rel="stylesheet"/>',rb'<a class="r66-film-launch".*?</a>',rb'<section class="r66-film".*?</section>',rb'<script src="r66-film.js\?v=66p3" defer></script>']:
     new,count=re.subn(pattern,b"",new,flags=re.S)
     assert count==1,(pattern,count)
 assert new==old,"Protected homepage changed outside R66 insertion anchors"
