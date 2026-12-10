@@ -12,20 +12,22 @@
   const status=panel.querySelector('.r66-film__status');
   const fallback=panel.querySelector('.r66-film__fallback');
   const stage=panel.closest('.f500-exec-stage');
-  const wide=matchMedia('(min-width:1200px) and (min-height:800px)');
+  const wide=matchMedia('(min-width:1100px) and (min-height:640px)');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const sessionKey='turbine.r66.film.welcome';
-  let video=null, interacted=false;
-  function sessionSeen(){try{return sessionStorage.getItem(sessionKey)==='1'}catch{return true}}
-  function remember(){try{sessionStorage.setItem(sessionKey,'1')}catch{}}
+  const sessionKey='turbine.r66.p2.film.welcome';
+  let video=null, dismissed=false;
+  function sessionSeen(){if(dismissed)return true;try{return sessionStorage.getItem(sessionKey)==='1'}catch{return false}}
+  function remember(){dismissed=true;try{sessionStorage.setItem(sessionKey,'1')}catch{}}
   function clearVideo(){if(!video)return;const old=video;video=null;old.pause();old.removeAttribute('src');old.load();old.remove()}
   function reset(){clearVideo();poster.hidden=false;end.hidden=true;status.hidden=true;status.textContent='';fallback.hidden=true}
   function dock(){
     panel.classList.remove('r66-film--docked');
     if(!wide.matches||!stage)return false;
     const r=stage.getBoundingClientRect();
-    const w=Math.floor(Math.min(272,innerWidth*.18,r.width*.55,(r.height-138)*9/16+24));
-    if(w<218||r.width<330)return false;
+    const header=document.querySelector('.header')?.getBoundingClientRect();
+    const usable=Math.min(r.height,innerHeight-r.top-16);
+    const w=Math.floor(Math.min(272,innerWidth*.20,r.width*.55,(usable-122)*9/16+26));
+    if(w<178||r.width<330||r.top<(header?.bottom||0)+4)return false;
     panel.style.setProperty('--r66-dock-width',w+'px');panel.classList.add('r66-film--docked');return true;
   }
   function show(manual=false){
@@ -45,7 +47,12 @@
     screen.insertBefore(el,end);el.src=panel.dataset.video;el.focus({preventScroll:true});
     const attempt=el.play();if(attempt)attempt.catch(()=>{if(video===el)message('Press play in the video controls to start. Sound is off until you enable it.')});
   }
-  launch.addEventListener('click',()=>panel.hidden?show(true):hide(true));
+  // Static href remains a working media link even when this enhancement fails to load.
+  launch.setAttribute('role','button');
+  launch.setAttribute('aria-controls','r66-film');
+  launch.setAttribute('aria-expanded','false');
+  launch.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();panel.hidden?show(true):hide(true)});
+  launch.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();launch.click()}});
   close.addEventListener('click',()=>hide(true));poster.addEventListener('click',play);replay.addEventListener('click',play);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide(panel.contains(document.activeElement))});
   for(const id of ['website-guide-trigger','menu'])document.getElementById(id)?.addEventListener('click',()=>hide(false));
@@ -53,15 +60,18 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&video)video.pause()});
   window.addEventListener('resize',()=>{if(!panel.hidden)dock()});
   window.addEventListener('pagehide',()=>hide(false));
-  for(const type of ['pointerdown','keydown','wheel','touchstart'])window.addEventListener(type,()=>{interacted=true},{once:true,passive:true});
   function welcome(){
-    if(interacted||sessionSeen()||!wide.matches||reduce.matches||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'')||document.hidden||!stage)return;
+    if(!panel.hidden||sessionSeen()||!wide.matches||reduce.matches||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'')||document.hidden||!stage)return;
+    const focused=document.activeElement;
+    if(focused&&focused!==document.body&&focused!==document.documentElement)return;
+    if(document.getElementById('website-guide-panel')?.hidden===false||document.getElementById('menu')?.getAttribute('aria-expanded')==='true'||document.querySelector('.r5-product')?.open)return;
     const r=stage.getBoundingClientRect();
-    if(r.top<0||r.top>innerHeight*.45||r.width<330||r.height<445||r.bottom>innerHeight+100)return;
+    if(r.top<0||r.top>innerHeight*.55||r.width<330)return;
     if(dock())show();
   }
-  // Poster-first automatic welcome: never request video bytes before explicit play.
-  if(document.readyState==='complete')setTimeout(welcome,1200);
-  else window.addEventListener('load',()=>setTimeout(welcome,1200),{once:true});
-  launch.hidden=false;
+  // Bounded attempts after deferred script, plus load: a slow unrelated resource
+  // or incidental pointer movement no longer prevents the cinematic welcome.
+  // Video remains entirely click-to-play; small viewports retain the visible link.
+  setTimeout(welcome,600);setTimeout(welcome,1500);
+  if(document.readyState!=='complete')window.addEventListener('load',()=>setTimeout(welcome,200),{once:true});
 })();

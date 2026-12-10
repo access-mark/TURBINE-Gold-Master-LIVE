@@ -1,12 +1,22 @@
 name: R66 cinematic welcome qualification
 on:
   push:
-    branches: [r66-cinematic-welcome]
+    branches: [r66-cinematic-welcome, r66-p2-visible-cinematic-welcome]
 permissions:
   contents: read
 env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
+  public_parity:
+    name: Live R66-P1 delivery diagnosis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/r66/public_parity.py
   integrity:
     name: Exact media and baseline integrity
     runs-on: ubuntu-24.04
