@@ -40,7 +40,9 @@ with ExitStack() as stack,sync_playwright() as pw:
         page.add_script_tag(path=str(axe))
         audit=page.evaluate("async()=>{const r=await axe.run(document.querySelector('#r66-film'));return r.violations}")
         (out/(name+"-axe.json")).write_text(json.dumps(audit,indent=2))
-        assert not [v for v in audit if v["impact"] in ("critical","serious")],name+" film axe"
+        assert not [v for v in audit if v["impact"] in ("critical","serious")],name+" film axe: "+json.dumps([{"id":v["id"],"nodes":[{"target":n["target"],"failureSummary":n.get("failureSummary")} for n in v["nodes"]]} for v in audit if v["impact"] in ("critical","serious")])
+        from re import compile as regex
+        assert panel.get_by_role("button",name=regex(r"Play film.*35 seconds")).count()==1,name+" native visible play label"
         page.locator("[data-r66-play]").click()
         page.wait_for_function("document.querySelector('#r66-film video')?.currentTime>0.1",timeout=20000)
         assert page.locator("#r66-film video").evaluate("(v)=>v.controls&&v.muted&&v.playsInline")
